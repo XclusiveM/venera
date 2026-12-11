@@ -58,6 +58,37 @@
 #catalog .ideas-inspiration>summary:focus-visible{outline:2px solid #562c41;outline-offset:3px}
 #catalog .ideas-inspiration[open]{padding-bottom:10px}
 #catalog .ideas-inspiration .ideas-curated{margin-block:12px 0}
+</style><style id="ideas-v3-comparison">
+/* V3 editorial comparison. The catalog controller and try-on are unchanged. */
+#catalog {
+ --idea-v3-ink:#3a2332;--idea-v3-plum:var(--action-primary,#643247);--idea-v3-muted:#634a58;--idea-v3-line:#c9afb9;
+}
+#catalog .section-head h2,#catalog #ideasCompareHeading {color:var(--idea-v3-ink);letter-spacing:-.03em}
+#catalog :is(.ideas-collections-switch,.ideas-results) button[aria-pressed=true] {
+ background:var(--idea-v3-plum);color:#fff7f2;border-color:var(--idea-v3-plum);
+}
+#catalog .ideas-results {border-block-end:1px solid var(--idea-v3-line);padding-block-end:.35rem}
+#catalog .ideas-results #count {color:var(--idea-v3-muted);font-variant-numeric:tabular-nums}
+#catalog .ideas-results button {min-height:44px}
+#catalog .ideas-side-by-side {
+ background:transparent;border:0;border-bottom:1px solid var(--idea-v3-line);
+ color:var(--idea-v3-ink);padding:clamp(.65rem,1.8vw,1.5rem) 0;
+}
+#catalog .ideas-side-by-side[data-filled="0"] .ideas-compare-head .eyebrow {display:none}
+#catalog .ideas-side-by-side[data-filled="0"] #ideasCompareHeading {font-size:clamp(20px,2.1vw,30px)}
+#catalog .ideas-side-by-side #ideasCompareStatus {color:var(--idea-v3-muted)}
+#catalog .ideas-compare-slots article {
+ border:0;border-top:1px solid var(--idea-v3-line);background:#faf1ed;padding-top:.45rem;
+}
+#catalog .ideas-compare-slots article :is(h4,a,button) {color:var(--idea-v3-plum)}
+#catalog .ideas-compare-slots .ideas-compare-meta {color:var(--idea-v3-muted)}
+#catalog :is(a,button,summary,select):focus-visible,#catalog .ideas-side-by-side:focus-visible {
+ outline:2px solid #72445d;outline-offset:3px;
+}
+@media (max-width:680px){
+ #catalog .ideas-side-by-side {padding-block:.65rem}
+ #catalog .ideas-compare-slots article {padding:.3rem .28rem 0}
+}
 </style></head>
 <body data-journal-edition="folio">
 <a class="skip" href="#main">К содержанию</a>
