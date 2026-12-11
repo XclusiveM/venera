@@ -1495,6 +1495,9 @@
       });
     }
     if (cl && live) cl.addEventListener('click', function () {
+      // Unload the third-party document, rather than only hiding it.
+      var frame = $('iframe', live);
+      if (frame) frame.removeAttribute('src');
       live.hidden = true;
       if(btn){btn.setAttribute('aria-expanded','false');btn.focus();}
     });
