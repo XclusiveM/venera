@@ -1817,6 +1817,13 @@ body[data-venera-system="v3"][data-journal-edition="main"] #specialists .master-
 #specialists .master-price-core{margin-block:.35rem 0}
 #specialists .master-price-extra{margin-block:.08rem .4rem}
 #specialists .master-more .master-works-strip{margin-block:0 .45rem}
+#specialists .booking-v3-actions{column-gap:.5rem;row-gap:.22rem}
+#specialists .booking-v3-actions .master-sublinks{max-inline-size:100%;flex-wrap:wrap}
+#specialists .booking-v3-actions .master-sublinks a{min-block-size:44px}
+@media(max-width:399px),(min-width:900px) and (max-width:1199px){
+ #specialists .booking-v3-actions{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+
 </style>
 </head>
 <body data-journal-edition="main" data-venera-system="v3">
