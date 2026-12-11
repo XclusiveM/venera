@@ -65,3 +65,11 @@
 .vj-article .journal-article-body .vj-feature-photo figcaption {
   max-width: none;
 }
+
+/* Compact long article contents on phones; short practical lists stay directly visible. */
+.vj-toc-fold>summary{min-height:44px;display:list-item;padding:10px 0;align-content:center;color:#643247;font-weight:650;cursor:pointer}
+.vj-toc-fold>summary:focus-visible{outline:2px solid #643247;outline-offset:3px}
+.vj-toc-fold[open] ul{border-top:1px solid var(--vj-line)}
+.vj-toc:has(.vj-toc-fold){padding-bottom:0;margin-bottom:16px}
+body[data-journal-edition="folio"] main:has(#journalGrid)>.page-hero .actions>.btn:not(.btn-ghost){background:#643247;color:#fff;border-color:#643247}
+body[data-journal-edition="folio"] main:has(#journalGrid)>.page-hero .actions>.btn:not(.btn-ghost):hover{background:#462134;border-color:#462134}

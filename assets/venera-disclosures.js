@@ -1,5 +1,31 @@
 (function () {
   'use strict';
+  function adaptLongArticleContents() {
+    var nav=document.querySelector('main .vj-toc');
+    var list=nav?.querySelector(':scope > ul');
+    var label=nav?.querySelector(':scope > .vj-kicker');
+    if(!list||!label||list.children.length<5)return;
+    var media=matchMedia('(max-width:600px)'),fold=null;
+    function adapt(){
+      if(media.matches){
+        if(fold)return;
+        var active=nav.contains(document.activeElement)?document.activeElement:null;
+        fold=document.createElement('details');
+        fold.className='vj-toc-fold';
+        var summary=document.createElement('summary');summary.textContent='В этой статье · '+list.children.length+' разделов';
+        fold.append(summary,list);nav.append(fold);label.hidden=true;
+        if(active){fold.open=true;active.focus({preventScroll:true});}
+      } else if(fold){
+        var focus=fold.contains(document.activeElement);
+        fold.before(list);fold.remove();fold=null;label.hidden=false;
+        if(focus)list.querySelector('a')?.focus({preventScroll:true});
+      }
+    }
+    adapt();
+    media.addEventListener?.('change',adapt);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',adaptLongArticleContents,{once:true});
+  else adaptLongArticleContents();
   function targetFor(hash) {
     if (!hash || hash === '#') return null;
     try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
