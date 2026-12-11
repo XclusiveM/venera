@@ -1585,32 +1585,49 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 </style>
 <style id="hero-u-tablet-framing">
 @media(min-width:700px) and (max-width:899px){
- body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo{aspect-ratio:1/1;max-height:none;max-width:515px}
+ body[data-journal-edition="main"] main .home-hero .hero-diptych{
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.05fr);
+  gap:clamp(14px,2.4vw,22px);align-items:end
+ }
+ body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo{aspect-ratio:1/1;max-height:none;max-width:none}
  body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo picture{display:block;width:100%;height:100%}
  body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo img{width:100%;height:100%;object-position:50% 0}
+ body[data-journal-edition="main"] main .home-hero .hero-photo-accent{display:block!important;align-self:end;margin:0 0 42px}
+ body[data-journal-edition="main"] main .home-hero .hero-photo-accent .hero-photo{display:block;aspect-ratio:3/4;overflow:hidden}
+ body[data-journal-edition="main"] main .home-hero .hero-photo-accent .hero-photo img{width:100%;height:100%;object-fit:cover}
+ body[data-journal-edition="main"] main .home-hero .hero-photo-accent .hero-photo-caption{min-height:44px;padding-top:8px}
 }
 </style><style>
-/* Approved V3 mobile first-screen prices. No desktop changes. */
+/* First-screen price comparison: one source label, two equivalent links. */
 .venera-first-rates{display:none}
-@media (max-width:430px) {
-  .home-hero .venera-first-rates,.manicure-hero .venera-first-rates{
-    display:flex;flex-wrap:wrap;column-gap:.6rem;row-gap:0;margin-block:.6rem 0;
-    border-block:1px solid #d8c6c8;text-align:start
-  }
-  .home-hero .venera-first-rates{justify-content:center;text-align:center}
-  .venera-first-rates>a{
-    display:inline-flex;min-height:44px;min-width:0;align-items:center;gap:.32em;flex-wrap:wrap;
-    padding:.3em .2em;color:#562c41;text-underline-offset:.18em;font-size:.86rem;line-height:1.28
-  }
-  .venera-first-rates>a strong{white-space:nowrap;font-weight:650}
-  .home-hero+.quick-prices .quick-prices-inner>a[href^="manikyur.html#price-mani-"]{display:none}
+.home-hero .hero-actions .hero-primary,.home-hero .hero-actions .hero-textlink{
+ font-size:.9375rem;line-height:1.28;max-inline-size:100%;white-space:normal;
 }
-@media (max-width:360px) {
-  .home-hero .venera-first-rates,.manicure-hero .venera-first-rates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
-  .venera-first-rates>a {display:grid;align-content:center;justify-items:start;gap:.12em}
-  .home-hero .venera-first-rates>a {justify-items:center}
+@media(max-width:599px){
+ .home-hero .venera-first-rates{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  max-inline-size:26rem;margin:.5rem auto 0;
+  border-block:1px solid var(--border-hairline);text-align:center;
+ }
+ .home-hero .venera-rate-origin{
+  grid-column:1/-1;margin:0;padding:.42rem .25rem .1rem;
+  color:#604853;font-size:.81rem;line-height:1.3;text-align:center;
+ }
+ .venera-first-rates>a{
+  display:grid;justify-items:center;align-content:center;gap:.12em;
+  min-height:44px;min-width:0;padding:.22em .28em .34em;
+  color:var(--action-primary);font-size:.875rem;line-height:1.2;text-decoration:none;
+ }
+ .venera-first-rates>a span{text-decoration:underline;text-decoration-color:#9c7987;text-underline-offset:.21em}
+ .venera-first-rates>a+a{border-inline-start:1px solid var(--border-hairline)}
+ .venera-first-rates>a strong{
+  white-space:nowrap;font-family:var(--serif,Georgia,serif);font-size:1.4em;font-weight:600;
+  line-height:1.06;font-variant-numeric:lining-nums tabular-nums;
+ }
+ .venera-first-rates>a:focus-visible{outline:2px solid var(--action-primary);outline-offset:-2px;border-radius:var(--radius-control)}
+ .home-hero+.quick-prices .quick-prices-inner>a[href^="manikyur.html#price-mani-"]{display:none}
+ .home-hero+.quick-prices .quick-prices-inner>a:last-child{justify-content:space-between}
 }
-
 </style>
 </head>
 <body data-journal-edition="main" data-venera-system="v3">
@@ -1647,7 +1664,7 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <a class="btn hero-primary" href="#specialists">Выбрать мастера <span aria-hidden="true">↗︎</span></a>
 <a class="hero-textlink" href="ceny.html">Смотреть цены</a>
 </div>
-<nav class="venera-first-rates" aria-label="Цены по прайсу Венеры"><small class="venera-rate-origin">По прайсу мастера Венеры</small><a href="manikyur.html#price-mani-plain"><span>Без покрытия</span> <strong data-price-id="mani-plain">1 200 ₽</strong></a><a href="manikyur.html#price-mani-gel"><span>Гель-лак</span> <strong data-price-id="mani-gel">2 500 ₽</strong></a></nav>
+<nav class="venera-first-rates" aria-label="Цены по прайсу Венеры"><small class="venera-rate-origin">По прайсу мастера Венеры</small><a href="manikyur.html#price-mani-plain"><span>Без покрытия</span> <strong data-price-id="mani-plain">1 200 ₽</strong></a><a href="manikyur.html#price-mani-gel"><span>С гель-лаком</span> <strong data-price-id="mani-gel">2 500 ₽</strong></a></nav>
 </div>
 <div class="hero-diptych">
 <div class="hero-main-unit"><a class="hero-photo-frame hero-photo-main" href="raboty.html"><span class="hero-photo"><picture><source media="(max-width: 599px)" srcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-520.webp 520w" sizes="calc(100vw - 32px)"><img src="assets/brand/hero-u-620.webp" srcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-620.webp 620w" sizes="(max-width: 599px) calc(100vw - 32px), 424px" alt="Клиентка улыбается во время работы мастера; иллюстрация" width="620" height="775" fetchpriority="high"></picture></span><span class="hero-photo-caption"><b>Работы студии <span aria-hidden="true">↗︎</span><span class="sr-only"> — перейти в галерею</span></b></span></a><details class="hero-image-info"><summary aria-label="Об изображении"><span aria-hidden="true">ⓘ</span></summary><p>Обложка создана с помощью ИИ. Это не фотография студии или работ её мастеров.</p></details></div>
