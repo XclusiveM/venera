@@ -69,3 +69,28 @@
   outline:2px solid #f5f2ec;outline-offset:3px
  }
 }
+
+/* Warm brand accent on dark service heroes; no changes to prices or routes. */
+body[data-journal-edition="men"] main.men-editorial-pages .men-hero-copy .actions>a.btn:not(.btn-ghost){
+ background:#efd8e4;color:#47283a;border-color:#efd8e4
+}
+body[data-journal-edition="men"] main.men-editorial-pages .men-hero-copy .actions>a.btn:not(.btn-ghost):hover{
+ background:#fff1f7;border-color:#fff1f7
+}
+body[data-journal-edition="men"] main.men-editorial-pages .men-hero-media figcaption{
+ background:#202430;color:#f0dde5
+}
+body[data-journal-edition="men"] main.men-editorial-pages .men-hero-media .venera-image-credit :is(span,summary,p,a){
+ color:#f0dde5
+}
+body[data-journal-edition="men"] main.men-editorial-pages .men-hero-media .venera-image-credit summary:focus-visible{
+ outline-color:#efd8e4
+}
+body[data-journal-edition="men"] main.men-editorial-pages .men-care-note{
+ background:transparent;border-block:0;border-inline-end:0;box-shadow:none
+}
+@media(min-width:730px) and (max-width:860px){
+ body[data-journal-edition="men"] main.men-editorial-pages .men-hero-grid{
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(18px,4vw,36px)
+ }
+}
