@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#23141D">
 <link rel="preload" href="assets/fonts/tenor-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" media="(max-width: 899px)" imagesrcset="assets/photos/gallery/04-hero-412.webp 412w, assets/photos/gallery/04-hero-768.webp 768w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
+
 <link rel="preload" as="image" media="(min-width: 900px)" href="assets/photos/gallery/04-full.webp" fetchpriority="high">
 <style id="home-css">
 /* Венера, ногтевая студия — единый стиль всех страниц */
@@ -1501,6 +1501,22 @@ a[href^="tel:"]{white-space:nowrap}
 <link rel="stylesheet" href="assets/venera-premium.css">
 <link rel="stylesheet" href="assets/venera-disclosures.css"><script defer src="assets/venera-disclosures.js"></script>
 <script defer src="assets/venera-search-bootstrap.js"></script>
+<style id="hero-u-style">
+     body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo img{object-position:50% 22%}
+     body[data-journal-edition="main"] .home-hero .hero-u-disclosure{display:block;color:#625a57;font-size:12px;line-height:1.35;letter-spacing:0;font-weight:400;text-transform:none}
+     @media(max-width:599px){
+       body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo{aspect-ratio:1/1}
+       body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo img{object-position:50% 0%}
+       body[data-journal-edition="main"] .home-hero .hero-meta{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:5px}
+       body[data-journal-edition="main"] .home-hero .hero-meta li{white-space:nowrap}
+       body[data-journal-edition="main"] .home-hero .hero-meta li+li{display:flex;align-items:center;gap:12px}
+       body[data-journal-edition="main"] .home-hero .hero-meta li+li::before{content:"";height:1em;border-left:1px solid #a79891}
+       body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo-caption{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+     }
+     @media(max-width:359px){
+       body[data-journal-edition="main"] .home-hero .hero-meta li+li::before{content:none}
+     }
+    </style>
 </head>
 <body data-journal-edition="main">
 <a class="skip" href="#main">К содержанию</a>
@@ -1538,7 +1554,7 @@ a[href^="tel:"]{white-space:nowrap}
 </div>
 </div>
 <div class="hero-diptych">
-<a class="hero-photo-frame hero-photo-main" href="raboty.html"><span class="hero-photo"><picture><source media="(max-width: 899px)" srcset="assets/photos/gallery/04-hero-412.webp 412w, assets/photos/gallery/04-hero-768.webp 768w" sizes="calc(100vw - 32px)"><img src="assets/photos/gallery/04-full.webp" alt="Светлый френч на руке с браслетом — фото из альбома студии «Венера»" width="768" height="1024" fetchpriority="high" decoding="async"></picture></span><span class="hero-photo-caption"><small>Из альбома студии</small><b>Смотреть работы студии <span aria-hidden="true">↗︎</span><span class="sr-only"> — перейти в галерею</span></b></span></a>
+<a class="hero-photo-frame hero-photo-main" href="raboty.html"><span class="hero-photo"><picture><img src="assets/brand/hero-u-620.webp" srcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-620.webp 620w" sizes="(max-width: 599px) calc(100vw - 32px), 424px" alt="Клиентка улыбается во время работы мастера; иллюстрация" width="620" height="775" fetchpriority="high"></picture></span><span class="hero-photo-caption"><small class="hero-u-disclosure">Иллюстрация создана ИИ · не фото студии</small><b>Смотреть реальные работы студии <span aria-hidden="true">↗︎</span><span class="sr-only"> — перейти в галерею</span></b></span></a>
 <a class="hero-photo-frame hero-photo-accent" href="#color-photos"><span class="hero-photo"><img src="assets/photos/gallery/27-thumb.webp" srcset="assets/photos/gallery/27-thumb.webp 412w, assets/photos/gallery/27-full.webp 768w" sizes="(min-width:1000px) 18vw, 36vw" alt="Нюдовый маникюр из альбома студии «Венера»" width="768" height="1024" loading="lazy" decoding="async"></span><span class="hero-photo-caption"><small>Color Lab</small><b>Оттенки и палитра <span aria-hidden="true">↗︎</span></b></span></a>
 </div>
 </div></section>
