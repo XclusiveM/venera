@@ -59,3 +59,14 @@ body[data-journal-edition="main"] #moments-concierge #momentsConciergeResults .a
 }
 #calc #whenTime .chip:disabled{opacity:.64;text-decoration:line-through;cursor:not-allowed}
 #calc .booking-past-time{margin:.25rem 0 .65rem}
+
+/* Fallback: three calendar choices, then quiet local tools on one row. */
+body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions{grid-template-columns:repeat(6,minmax(0,1fr))}
+body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a[href^="https://bumpix.net/"]{grid-column:span 2}
+body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a.hero-textlink{grid-column:span 2;display:flex;justify-content:flex-start;justify-self:stretch;width:auto;min-width:0;margin:0;padding:4px 0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:.9rem;line-height:1.25;color:#763247;text-decoration:underline;text-underline-offset:3px}
+body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a.hero-textlink::after{content:none}
+@media(max-width:700px){
+ body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a[href^="https://bumpix.net/"]{grid-column:1/-1}
+ body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a.hero-textlink{grid-column:span 1}
+}

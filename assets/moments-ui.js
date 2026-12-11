@@ -114,12 +114,12 @@
       });
       actions.append(link);
     });
-    var draft = el('a', 'hero-textlink', 'Мой список услуг и пожелания');
+    var draft = el('a', 'hero-textlink', container.id === 'momentsConciergeResults' ? 'Список услуг' : 'Мой список услуг и пожелания');
     draft.href = selected ? 'index.html?master=' + encodeURIComponent(selected) + '#calc' : 'index.html#calc';
     draft.dataset.bookingFallback = 'draft';
     actions.append(draft);
     if (container.id === 'momentsConciergeResults') {
-      var price = el('a', 'hero-textlink', 'Посмотреть цены');
+      var price = el('a', 'hero-textlink', 'Цены');
       var priceMaster = selected || Ctx.get().masterId;
       price.href = Object.keys(Core.MASTER_URLS).includes(priceMaster) ? 'ceny.html#prices-' + encodeURIComponent(priceMaster) : 'ceny.html';
       price.dataset.bookingFallback = 'prices';
