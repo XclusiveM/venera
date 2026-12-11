@@ -1,0 +1,30 @@
+.venera-visit-tools{padding-block:clamp(34px,6vw,76px);background:#faf7f6;color:#30242c}
+.venera-visit-hub{margin:0 auto 18px}
+.venera-visit-heading{margin-bottom:18px}
+.venera-visit-heading h2{margin:.28em 0 .22em;line-height:1.04}
+.venera-visit-heading p{margin:0;color:#685461}
+.venera-visit-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.venera-visit-choices a,.venera-visit-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 15px;border:1px solid #e6d9df;border-radius:14px;background:#fff;color:#30242c;line-height:1.25;text-decoration:none}
+.venera-visit-choices strong,.venera-visit-disclosure>summary strong{display:block;font-weight:650}
+.venera-visit-choices small,.venera-visit-disclosure>summary small{display:block;margin-top:3px;color:#685461;font-size:.81rem}
+.venera-visit-choices a>span:last-child,.venera-visit-indicator{flex:none;color:#673554}
+.venera-visit-disclosure{width:min(100% - 2 * var(--gut,16px),var(--wrap,1200px) - 2 * var(--gut,16px));margin:0 auto 8px;isolation:isolate}
+.venera-visit-disclosure>summary{cursor:pointer;list-style:none}
+.venera-visit-disclosure>summary::-webkit-details-marker{display:none}
+.venera-visit-disclosure[open]>summary{background:#f4eaf0;border-color:#bf9ab0}
+.venera-visit-indicator{width:18px;height:18px;position:relative}
+.venera-visit-indicator::before,.venera-visit-indicator::after{content:"";position:absolute;background:currentColor;top:8px;left:2px;width:14px;height:1.5px}
+.venera-visit-indicator::after{transform:rotate(90deg)}
+.venera-visit-disclosure[open] .venera-visit-indicator::after{transform:none}
+.venera-visit-tools :is(a,summary):focus-visible{outline:2px solid #673554;outline-offset:3px}
+.venera-visit-disclosure>.section{padding-block:clamp(15px,3vw,32px);border:0}
+.venera-visit-disclosure>.section>.wrap{width:min(100% - 12px,100%);max-width:100%}
+.venera-visit-disclosure [id]{scroll-margin-top:94px}
+@media(max-width:700px){.venera-visit-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.venera-visit-choices a,.venera-visit-disclosure>summary{padding:10px 12px}.venera-visit-choices strong{font-size:.92rem}.venera-visit-disclosure>.section>.wrap{width:100%}}
+@media(max-width:360px){.venera-visit-choices a{gap:4px;padding-inline:8px}.venera-visit-choices a>span:last-child{font-size:.85rem}}
+
+.venera-visit-shortcuts{margin-top:14px;margin-bottom:14px}
+
+.venera-visit-commercial{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.venera-visit-commercial .btn{min-height:44px}
+
+.venera-visit-tools .venera-visit-commercial a.btn-soft{background:#fff;color:#673554;border:1px solid #bf9ab0}

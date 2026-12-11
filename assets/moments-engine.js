@@ -176,15 +176,15 @@
     },
 
     masterStatus: function (state, masterId) {
-      if (!state || !state.masters) return { code: 'UNKNOWN', text: 'Расписание уточняется' };
+      if (!state || !state.masters) return { code: 'UNKNOWN', text: 'Время можно выбрать в Bumpix' };
       var key = MASTER_REV[masterId];
       var m = state.masters[key];
-      if (state.disconnected) return { code: 'DISCONNECTED', text: 'Связь с расписанием потеряна' };
+      if (state.disconnected) return { code: 'DISCONNECTED', text: 'Посмотрите доступное время в Bumpix' };
       var status = m ? m.status : (state.masterStates || {})[key];
-      if (status === 'NO_PUBLISHED_SCHEDULE') return { code: 'UNPUBLISHED', text: 'Мастер пока не опубликовал расписание' };
-      if (status === 'STALE') return { code: 'STALE', text: 'Данные устарели · проверьте время в Bumpix' };
-      if (status === 'ERROR') return { code: 'ERROR', text: 'Bumpix не вернул расписание' };
-      if (!m || status !== 'OK') return { code: 'UNAVAILABLE', text: 'Расписание уточняется' };
+      if (status === 'NO_PUBLISHED_SCHEDULE') return { code: 'UNPUBLISHED', text: 'Проверьте календарь мастера в Bumpix' };
+      if (status === 'STALE') return { code: 'STALE', text: 'Посмотрите доступное время в Bumpix' };
+      if (status === 'ERROR') return { code: 'ERROR', text: 'Посмотрите доступное время в Bumpix' };
+      if (!m || status !== 'OK') return { code: 'UNAVAILABLE', text: 'Время можно выбрать в Bumpix' };
 
       var myOffers = state.offers.filter(function (o) { return o.master === masterId; });
       if (!myOffers.length) return { code: 'EMPTY', text: 'Свободных окон пока нет' };

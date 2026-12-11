@@ -176,14 +176,14 @@
 
   function availabilityNotice(state, masterId) {
     if (masterId) return Core.masterStatus(state, masterId).text;
-    if (state && state.disconnected) return 'Связь с расписанием потеряна';
+    if (state && state.disconnected) return 'Посмотрите доступное время в Bumpix';
     var statuses = Object.values(state ? state.masterStates || {} : {});
-    if (statuses.includes('ERROR')) return 'Bumpix не вернул расписание';
-    if (statuses.includes('STALE')) return 'Данные расписания устарели';
+    if (statuses.includes('ERROR')) return 'Посмотрите доступное время в Bumpix';
+    if (statuses.includes('STALE')) return 'Посмотрите доступное время в Bumpix';
     if (statuses.length && statuses.every(function (s) { return s === 'NO_PUBLISHED_SCHEDULE'; })) {
-      return 'Мастера пока не опубликовали расписание';
+      return 'Проверьте календари мастеров в Bumpix';
     }
-    return 'Актуальных расписаний сейчас нет';
+    return 'Выберите мастера и посмотрите его календарь в Bumpix';
   }
 
   function renderConcierge(state) {
@@ -226,7 +226,7 @@
     }
     if (!state || state.disconnected || (state.mode === 'sim' && !state.online)) {
       var msg = (state && state.running)
-        ? 'Обновляем актуальное расписание из Bumpix…'
+        ? 'Не хотите ждать? Выберите время в календаре мастера'
         : 'Выберите мастера. Свободное время видно в его календаре Bumpix.';
       bookingFallback(box, '', msg);
       return;
