@@ -1,0 +1,19 @@
+/* Editorial V3 contacts: a local entrance hint, separate from the route controls. */
+#main .venera-way-hero{background:#fbf6ef;border-bottom:1px solid #d8c6c8}
+#main .venera-way-hero>.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:end;column-gap:clamp(20px,5vw,86px)}
+#main .venera-way-hero .crumbs{grid-column:1/-1}
+#main .venera-way-primary h1{letter-spacing:-.043em;color:#3a2332}
+#main .venera-way-primary .venera-way-address strong{color:#562c41}
+#main .v3-contact-entry{min-width:0;padding:14px 0 0 18px;border:0;border-top:1px solid #bca3ae;border-left:3px solid #562c41;color:#3a2332;background:linear-gradient(90deg,#f3e5e6,transparent)}
+#main .v3-contact-entry p{margin:0}
+#main .v3-contact-entry .v3-contact-kicker{font-size:.77rem;letter-spacing:.07em;color:#67384b;text-transform:uppercase;font-weight:650}
+#main .v3-contact-entry .v3-contact-landmark{font:400 clamp(22px,3vw,34px)/1.14 var(--serif,Georgia,serif);margin-top:5px}
+#main .v3-contact-entry a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#67384b;text-underline-offset:.2em}
+#main .v3-contact-entry a:focus-visible{outline:2px solid #922b4f;outline-offset:3px}
+#main #walk-from-liner{scroll-margin-top:12px}
+@media(max-width:768px){
+ #main .venera-way-hero>.wrap{grid-template-columns:minmax(0,1fr)}
+ #main .v3-contact-entry{padding:9px 0 0 10px;margin-top:3px}
+ #main .v3-contact-entry .v3-contact-kicker{font-size:.72rem}
+ #main .v3-contact-entry .v3-contact-landmark{font-size:21px}
+}
