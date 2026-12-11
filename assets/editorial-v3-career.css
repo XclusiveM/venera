@@ -1,0 +1,29 @@
+/* VENERA Editorial V3: career only, with one application path. */
+.career-page {
+  --career-plum:#562c41;--career-ink:#3a2332;--career-rule:#d8c6c8;
+  --career-paper:#f3e5e6;--career-milk:#fbf6ef;
+}
+body[data-journal-edition=ledger] .career-page .page-hero {background:var(--career-paper);border-color:var(--career-rule)}
+.career-page .page-hero h1 {color:var(--career-ink);text-wrap:balance;letter-spacing:-.043em;max-width:17ch}
+.career-page .page-hero .lead {color:#5d4552}
+.career-page .page-hero .service-hero-frame {background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.career-page .page-hero .service-hero-frame img {border-radius:.32rem}
+.career-page .page-hero .service-hero-frame figcaption {font-size:.8rem;color:#654c57;padding:.55rem 0 0;background:transparent;text-align:start}
+.career-page .career-profiles {background:var(--career-milk)}
+.career-page .career-profiles h2,.career-page #career-form-section h2 {color:var(--career-ink);letter-spacing:-.035em}
+.career-page .career-track h3 {text-wrap:balance}
+.career-page #career-form-section {background:#f6eeeb}
+.career-page #career-form-section .wrap {max-width:var(--career-form-width,780px)!important}
+.career-page #careerForm .career-finish :is(#careerCopyBtn,#careerTgLink) {min-height:44px;color:var(--career-plum);border-color:#967282;background:transparent}
+.career-page #careerForm .career-finish #careerCopyBtn:not([hidden]) {color:var(--career-ink);background:var(--career-paper);border-color:#967282}
+.career-page #careerForm .career-finish :is(#careerCopyBtn,#careerTgLink):hover {background:#e8d5df}
+@media(min-width:1000px){
+  .career-page .career-profiles>.wrap {display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.58fr);gap:clamp(2rem,4vw,4.5rem);align-items:start}
+  .career-page .career-tracks {grid-template-columns:1fr}
+  .career-page .career-track {grid-template-columns:2rem minmax(0,1fr);column-gap:1rem;padding:1.05rem .25rem}
+  .career-page .career-track-meta {grid-row:1 / span 2;padding-top:.28rem}
+  .career-page .career-track :is(h3,p) {grid-column:2}
+  .career-page .career-track p {max-width:54ch}
+  .career-page .career-track+article {border-inline-start:0;border-top:1px solid var(--career-rule)}
+  .career-page #career-form-section .wrap {--career-form-width:1140px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.65fr);gap:clamp(2rem,4vw,4rem);align-items:start}
+}
