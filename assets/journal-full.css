@@ -11,8 +11,8 @@ body[data-journal-edition] .top .nav-drop-menu a{color:var(--text-on-dark)}
 body[data-journal-edition] .top .nav-drop-menu a:is(:hover,[aria-current="page"]){background:rgba(255,255,255,.10);color:var(--text-on-dark)}
 body[data-journal-edition] .top .nav-drop-menu a:focus-visible{outline:2px solid var(--text-on-dark);outline-offset:-2px}
 body[data-journal-edition] .top :focus-visible{outline-color:#141922}
-body[data-journal-edition] .btn:not(.btn-ghost),body[data-journal-edition] .top .btn{background:#ff6353;color:#141922;border-color:#ff6353;border-radius:1px;box-shadow:none}
-body[data-journal-edition] .btn:not(.btn-ghost):hover{background:#ff8376;color:#141922}
+body[data-journal-edition]:where(:not([data-venera-system])) .btn:not(.btn-ghost),body[data-journal-edition]:where(:not([data-venera-system])) .top .btn{background:#ff6353;color:#141922;border-color:#ff6353;border-radius:1px;box-shadow:none}
+body[data-journal-edition]:where(:not([data-venera-system])) .btn:not(.btn-ghost):hover{background:#ff8376;color:#141922}
 body[data-journal-edition] :is(h1,h2,h3){font-family:Georgia,"Times New Roman",serif;letter-spacing:-.043em}
 body[data-journal-edition] .eyebrow{letter-spacing:.13em}
 body[data-journal-edition] .page-hero{border-bottom:1px solid #d8d1c9}
