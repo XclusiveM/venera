@@ -869,6 +869,21 @@
     noteInput.placeholder='Например: хочу маникюр и педикюр в один визит';
     var idea = params.get('idea');
     if (idea && !mensManicurePage) noteInput.value = ('Идея маникюра: ' + idea).slice(0, noteInput.maxLength);
+    // Keep edits for this estimate's history entry, not in URL, shared storage, or analytics.
+    var noteScope=mensManicurePage?'men':'main';
+    try {
+      var noteState=history.state?.veneraEstimateNote;
+      if(noteState?.scope===noteScope && typeof noteState.value==='string')
+        noteInput.value=noteState.value.slice(0,noteInput.maxLength);
+    } catch (e) {}
+    function rememberEstimateNote() {
+      try {
+        history.replaceState(Object.assign({},history.state,{veneraEstimateNote:{
+          scope:noteScope,value:noteInput.value.slice(0,noteInput.maxLength)
+        }}),'');
+      } catch (e) {}
+    }
+
     // Keep an explicitly selected, known album photo with the local estimate.
     // The local path is not a booking payload and is never added to an external URL.
     var ideaPhoto = !mensManicurePage && idea ? params.get('ideaPhoto') : '';
@@ -1213,7 +1228,7 @@
       else{send.removeAttribute('href');send.setAttribute('aria-disabled','true');}
       copyButton.disabled=false;
     }
-    reset.addEventListener('click',function(){updateMasterTransferNotice([]);picks={};addons={};privateInput.checked=false;noteInput.value='';clearIdeaPhoto();if(window.VeneraMoments && window.VeneraMoments.VisitContext)window.VeneraMoments.VisitContext.clearOffer();timeGroups.forEach(function(id){$$('#'+id+' .chip',root).forEach(function(chip){chip.setAttribute('aria-pressed','false');});});saveOrder();render();var focusTab=$('[data-tab][aria-selected="true"]',root)||$('.tab',root);if(focusTab)focusTab.focus();});
+    reset.addEventListener('click',function(){updateMasterTransferNotice([]);picks={};addons={};privateInput.checked=false;noteInput.value='';rememberEstimateNote();clearIdeaPhoto();if(window.VeneraMoments && window.VeneraMoments.VisitContext)window.VeneraMoments.VisitContext.clearOffer();timeGroups.forEach(function(id){$$('#'+id+' .chip',root).forEach(function(chip){chip.setAttribute('aria-pressed','false');});});saveOrder();render();var focusTab=$('[data-tab][aria-selected="true"]',root)||$('.tab',root);if(focusTab)focusTab.focus();});
     var categoryTabs=$$('.tab[role="tab"]',root);
     if (!mensManicurePage) {
       list.setAttribute('role','tabpanel');
@@ -1233,7 +1248,7 @@
     });
     $$('.extra',root).forEach(function(el){el.addEventListener('click',function(){if(!canAddExtras())return;updateMasterTransferNotice([]);addons[el.dataset.extra]=!addons[el.dataset.extra];saveOrder();render();});});
     ['whenDay','whenTime'].forEach(function(id){$$('#'+id+' .chip').forEach(function(el){el.addEventListener('click',function(){var on=el.getAttribute('aria-pressed')!=='true';$$('#'+id+' .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});el.setAttribute('aria-pressed',String(on));refreshTimePreferences();saveOrder();recalc();});});});
-    noteInput.addEventListener('input',recalc);document.addEventListener('tryon:change',recalc);
+    noteInput.addEventListener('input',function(){rememberEstimateNote();recalc();});document.addEventListener('tryon:change',recalc);
     privateInput.addEventListener('change', function(){saveOrder();recalc();});
     function copyFallback() {
       var wasOpen=preview.open;
