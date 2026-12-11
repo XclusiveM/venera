@@ -306,9 +306,18 @@
     var masterFilter=$('#workMaster');
     var workStatus=$('#workMasterStatus');
     var urlMaster = new URLSearchParams(location.search).get('master');
+    var savedGallery=masterFilter ? history.state?.veneraGalleryFilter : null;
+    function rememberGallery() {
+      if(!masterFilter)return;
+      try {
+        history.replaceState(Object.assign({},history.state,{veneraGalleryFilter:{
+          master:masterFilter.value,category:category
+        }}),'');
+      } catch (e) {}
+    }
     function syncMasterOptions(first) {
       if (!masterFilter) return;
-      var previous=first ? urlMaster : masterFilter.value;
+      var previous=first ? (typeof savedGallery?.master==='string' ? savedGallery.master : urlMaster) : masterFilter.value;
       var visibleEntries=masters.map(function(m){return [m.id,m.label];});
       var signature=JSON.stringify(visibleEntries);
       if (masterFilter.dataset.catalogMasters===signature) return;
@@ -321,7 +330,9 @@
       if(previous&&masters.some(function(m){return m.id===previous;})) masterFilter.value=previous;
       filterWorks();
     }
-    var category='all';
+    var category=filterButtons.some(function(b){return b.dataset.workFilter===savedGallery?.category;})
+      ? savedGallery.category : 'all';
+    filterButtons.forEach(function (b) {b.setAttribute('aria-pressed',String(b.dataset.workFilter===category));});
     function filterWorks() {
       var master=masterFilter?masterFilter.value:'';
       cards.forEach(function(card){
@@ -334,7 +345,8 @@
         var shown=visibleIds().length;
         if(master==='diana'&&shown) workStatus.append('Диана · портфолио Bumpix. Работ в выборке: '+shown+'.');
         if(!shown){
-          workStatus.append(master?'Нет фотографий с подтверждённым авторством для этого мастера. ':'В этой категории пока нет фотографий. ');
+          var hasMasterPhotos=master&&items.some(function(item){return item.master===master;});
+          workStatus.append(hasMasterPhotos?'У этого мастера пока нет фотографий в выбранной категории. ':master?'Нет фотографий с подтверждённым авторством для этого мастера. ':'В этой категории пока нет фотографий. ');
           var url=master&&profileUrl(master);
           if(url){
             var link=document.createElement('a');link.href=url;link.textContent='Открыть профиль в Bumpix';
@@ -343,12 +355,13 @@
         }
       }
     }
-    if(masterFilter){masterFilter.addEventListener('change',filterWorks);}
+    if(masterFilter){masterFilter.addEventListener('change',function(){filterWorks();rememberGallery();});}
     filterButtons.forEach(function(b){
       b.addEventListener('click',function(){
         category=b.dataset.workFilter;
         filterButtons.forEach(function(other){other.setAttribute('aria-pressed',String(other===b));});
         filterWorks();
+        rememberGallery();
       });
     });
     refreshPortfolioMasters=function(){
