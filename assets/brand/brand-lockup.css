@@ -68,3 +68,41 @@ body[data-journal-edition] .top .brand.venera-brand {flex:none}
   body[data-journal-edition] .top .nav {display:none}
   body[data-journal-edition] .top .menu-btn {display:inline-grid}
 }
+
+/* VENERA shared shell: one primary action, quiet utilities, visible keyboard focus. */
+:root{--ve-action:#643247;--ve-action-hover:#462134;--ve-control-line:#b5a0a9;--ve-paper:#fffaf6}
+html body header.top .wrap>.btn[href*="#specialists"],
+html body header.top .wrap>.btn[href$="#calc"],
+html body header.top .wrap>.btn[href*="booking.html"]{
+  color:#fff;background:var(--ve-action);border-color:var(--ve-action);box-shadow:none;
+  min-height:44px;border-radius:7px;
+}
+html body header.top .wrap>.btn[href*="#specialists"]:hover,
+html body header.top .wrap>.btn[href$="#calc"]:hover,
+html body header.top .wrap>.btn[href*="booking.html"]:hover{
+  color:#fff;background:var(--ve-action-hover);border-color:var(--ve-action-hover);
+}
+html body header.top :is(.cta-short,.cta-full){color:inherit}
+html body header.top :is(.venera-search-trigger,.menu-btn,.call,:not(.nav-drop-menu)>.nav-drop-btn):focus-visible,
+html body header.top .wrap>.btn:focus-visible,
+html body :is(.nav-drop-menu,.menu-sheet) a:focus-visible{
+  outline:2px solid #fffaf6;outline-offset:1px;box-shadow:0 0 0 4px var(--ve-action);
+}
+html body :is(.nav-drop-menu,.menu-sheet) a:not(.btn){min-height:44px}
+html body :is(.nav-drop-menu,.menu-sheet) a[aria-current="page"]{
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;
+}
+@media(max-width:599px){
+  html body .menu-sheet a:not(.btn){display:flex;align-items:center}
+  html body .menu-sheet .menu-group-label{line-height:1.35}
+}
+
+/* Original image sources remain available without crowding the captions. */
+.venera-image-credit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:#62545a;font:400 .82rem/1.35 system-ui}
+.venera-image-credit details{min-width:0}
+.venera-image-credit details[open]{flex-basis:100%}
+.venera-image-credit summary{list-style:none;display:inline-grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer;color:#643247;vertical-align:middle}
+.venera-image-credit summary::-webkit-details-marker{display:none}
+.venera-image-credit summary:focus-visible{outline:2px solid #643247;outline-offset:-3px;border-radius:4px}
+.venera-image-credit details>p{margin:0 0 6px;max-width:60ch;color:inherit;font:inherit;overflow-wrap:anywhere}
+.venera-image-credit details>p>a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
