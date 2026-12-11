@@ -101,6 +101,7 @@
 </div>
 </details>
 <div class="ideas-results"><span id="count" role="status" aria-live="polite"></span><button class="ideas-reset" id="favoritesFilter" type="button" aria-pressed="false">Избранное</button><button class="ideas-reset" id="reset" type="button">Сбросить фильтры ↺</button></div>
+<p class="muted" id="ideaFavoritesNotice" role="status" hidden></p>
 <section class="ideas-side-by-side" id="ideasCompare" tabindex="-1" aria-labelledby="ideasCompareHeading"><div class="ideas-compare-head"><div><span class="eyebrow">От фотографии к выбору</span><h3 id="ideasCompareHeading">Сравните два образа</h3></div><details class="folio-pair-tools" open><summary>Действия с парой</summary><div class="ideas-compare-tools"><a id="ideasCompareBack" href="index.html#color-photos" hidden>Та же пара в Color Lab</a><button id="ideasCompareShare" type="button" hidden>Ссылка на пару</button><button id="ideasCompareClear" type="button" hidden>Очистить сравнение</button></div></details></div><p id="ideasCompareStatus" role="status">Нажмите «В сравнение» на двух карточках. Посмотрите, какая форма и длина вам ближе, а затем добавьте идею к расчёту.</p><div id="ideasCompareSlots" class="ideas-compare-slots" hidden></div><label class="ideas-compare-copy-url" id="ideasCompareUrlWrap" hidden>Ссылка на выбранные работы<input id="ideasCompareUrl" type="url" readonly></label><p class="ideas-compare-share-status" id="ideasCompareShareStatus" role="status"></p></section>
 <div class="idea-photo-filter" id="ideaPhotoFilter" hidden><p>Показана одна выбранная работа.</p><button class="link-btn" id="ideaPhotoFilterClear" type="button">Показать все идеи</button></div>
 <div class="ideas-grid" id="cards" tabindex="-1" role="region" aria-label="Подборка идей" aria-describedby="count"></div>
@@ -325,7 +326,7 @@ function readIdeaFavorites(){
     return Array.isArray(saved)?new Set(saved.filter(name=>typeof name==="string")):null;
   }catch{return null;}
 }
-let favorites=readIdeaFavorites()||new Set();
+let favorites=readIdeaFavorites()||new Set(), favoritesTemporary=false;
 function updateFavoriteButton(button,name){
   const saved=favorites.has(name);
   const text=saved?"Сохранено":"Сохранить";
@@ -518,9 +519,13 @@ function card(n){
   updateFavoriteButton(fav,n.name);
   fav.addEventListener("click",()=>{
     const save=fav.getAttribute("aria-pressed")!=="true";
-    favorites=readIdeaFavorites()||favorites;
+    if(!favoritesTemporary)favorites=readIdeaFavorites()||favorites;
     if(save)favorites.add(n.name);else favorites.delete(n.name);
-    try{localStorage.setItem(favoritesKey,JSON.stringify([...favorites]));}catch{}
+    try{localStorage.setItem(favoritesKey,JSON.stringify([...favorites]));favoritesTemporary=false;}
+    catch{favoritesTemporary=true;}
+    const notice=document.getElementById("ideaFavoritesNotice");
+    notice.hidden=!favoritesTemporary;
+    notice.textContent=favoritesTemporary?"Избранное сохранится только до закрытия или обновления этой страницы.":"";
     updateFavoriteButton(fav,n.name);
     if(favoritesOnly){
       const grid=document.getElementById("cards");
@@ -623,6 +628,7 @@ document.getElementById("vjOpenSourceIdea").addEventListener("click",event=>{
   grid.scrollIntoView({block:"start"});
 });
 function refreshIdeaFavorites(){
+  if(favoritesTemporary)return;
   const next=readIdeaFavorites();
   if(!next||(next.size===favorites.size&&[...next].every(name=>favorites.has(name))))return;
   favorites=next;
