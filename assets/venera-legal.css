@@ -1,0 +1,10 @@
+/* Document reading has its own hierarchy, separate from conversion pages. */
+body[data-journal-edition] main .legal-hero{background:#f4ece6;color:#33232b;padding-block:clamp(28px,5vw,68px);border-bottom:1px solid #d9c6c2}
+body[data-journal-edition] main .legal-hero h1{color:#33232b;max-width:23ch;overflow-wrap:anywhere;hyphens:auto}
+body[data-journal-edition] main .legal-hero :is(.lead,.crumbs){color:#5c4950}
+body[data-journal-edition] main .legal-hero .crumbs a{color:#643247;text-underline-offset:.2em}
+body[data-journal-edition] main .legal-hero .legal-read{background:#643247;border-color:#643247;color:#fff;min-height:44px}
+body[data-journal-edition] main .legal-hero .legal-read:hover{background:#462134;border-color:#462134;color:#fff}
+body[data-journal-edition] main .legal-hero .legal-contact{display:inline-flex;align-items:center;min-height:44px;color:#643247}
+#legal-document{scroll-margin-top:calc(var(--top-height,65px) + 18px);max-width:70ch;margin-inline:auto;overflow-wrap:anywhere}
+#legal-document:focus-visible,.legal-hero .legal-contact:focus-visible{outline:2px solid #643247;outline-offset:3px}
