@@ -1645,7 +1645,7 @@
     var giftMaster=document.createElement('select');
     masterLabel.append(giftMaster);
     $('#giftOpts').after(masterLabel);
-    giftMaster.addEventListener('change',function(){opts();draw();});
+    giftMaster.addEventListener('change',function(){opts();draw();rememberGiftPreview();});
     var G = { her: [byName('Маникюр с гель-лаком'), byName('Педикюр с гель-лаком'), byName('Смарт-педикюр'), ['Сумма 3 000 ₽', 3000, 1], ['Сумма 5 000 ₽', 5000, 1]],
       him: [['Мужской маникюр', null], ['Мужской педикюр', null], ['Сумма 3 000 ₽', 3000, 1], ['Сумма 5 000 ₽', 5000, 1]] };
     var who = (location.hash === '#him' || location.search.indexOf('for=him') !== -1) ? 'him' : 'her', idx = 0;
@@ -1655,6 +1655,26 @@
       burgundy: { bg: '#23141D', panel: '#2F1C27', accent: '#E8B68A', bar: '#8F163B', ink: '#FAF5F3', muted: '#D4C2CB', line: 'rgba(232,182,138,.36)', subline: 'rgba(250,245,243,.14)', mono1: '#E8B68A', mono2: '#FAF5F3' },
       graphite: { bg: '#171A1E', panel: '#20242A', accent: '#D6B484', bar: '#7A5429', ink: '#F5F2EC', muted: '#C2BDB4', line: 'rgba(214,180,132,.36)', subline: 'rgba(245,242,236,.14)', mono1: '#D6B484', mono2: '#F5F2EC' }
     };
+    var giftFields=['gTo','gFrom','gWish'];
+    var savedGift=history.state?.veneraGiftPreview;
+    if(savedGift){
+      if(savedGift.who==='her'||savedGift.who==='him')who=savedGift.who;
+      if(Number.isInteger(savedGift.idx)&&G[who][savedGift.idx])idx=savedGift.idx;
+      if(Object.prototype.hasOwnProperty.call(THEMES,savedGift.theme))theme=savedGift.theme;
+      giftFields.forEach(function(id){
+        var field=$('#'+id), value=savedGift.fields?.[id];
+        if(typeof value==='string')field.value=value.slice(0,field.maxLength);
+      });
+    }
+    function rememberGiftPreview(){
+      try {
+        var fields={};
+        giftFields.forEach(function(id){fields[id]=$('#'+id).value;});
+        history.replaceState(Object.assign({},history.state,{veneraGiftPreview:{
+          who:who,idx:idx,theme:theme,master:giftMaster.value,fields:fields
+        }}),'');
+      } catch (e) {}
+    }
     function syncThemeButtons() {
       $$('[data-gift-theme]', root).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.giftTheme === theme)); });
     }
@@ -1688,7 +1708,7 @@
         var s = document.createElement('small');
         var tariff = giftPrice(g);
         s.textContent = g[2] ? 'на любые услуги' : (tariff == null ? 'стоимость уточнит мастер' : giftIsEstimate(g) ? '≈ '+fmt(tariff)+' · уточнит мастер' : fmt(tariff));
-        b.append(t, s); b.addEventListener('click', function () { var focused = document.activeElement === b; idx = i; opts(focused); draw(); }); box.appendChild(b);
+        b.append(t, s); b.addEventListener('click', function () { var focused = document.activeElement === b; idx = i; opts(focused); draw(); rememberGiftPreview(); }); box.appendChild(b);
       });
       if (restoreFocus) box.children[idx].focus();
     }
@@ -1703,6 +1723,7 @@
       event.preventDefault();
       opts(true);
       draw();
+      rememberGiftPreview();
     });
     function wrap(t, x, y, max, lh) { var w = t.split(' '), line = '', n = 0; w.forEach(function (word) { var test = line ? line + ' ' + word : word; if (ctx.measureText(test).width > max && line) { ctx.fillText(line, x, y + n * lh, max); n++; line = word; } else line = test; }); if (line) { ctx.fillText(line, x, y + n * lh, max); n++; } return n; }
     function draw() {
@@ -1774,9 +1795,9 @@
         '. Как оформить и оплатить?';
       $('#gOrder').href = tgUrl(t);
     }
-    $$('[data-gift]', root).forEach(function (b) { b.addEventListener('click', function () { who = b.dataset.gift; theme = who === 'him' ? 'graphite' : 'burgundy'; syncTabState(); idx = 0; opts(); draw(); }); });
-    $$('[data-gift-theme]', root).forEach(function (b) { b.addEventListener('click', function () { theme = b.dataset.giftTheme; syncThemeButtons(); draw(); }); });
-    ['gTo', 'gFrom', 'gWish'].forEach(function (id) { $('#' + id).addEventListener('input', draw); });
+    $$('[data-gift]', root).forEach(function (b) { b.addEventListener('click', function () { who = b.dataset.gift; theme = who === 'him' ? 'graphite' : 'burgundy'; syncTabState(); idx = 0; opts(); draw(); rememberGiftPreview(); }); });
+    $$('[data-gift-theme]', root).forEach(function (b) { b.addEventListener('click', function () { theme = b.dataset.giftTheme; syncThemeButtons(); draw(); rememberGiftPreview(); }); });
+    giftFields.forEach(function (id) { $('#' + id).addEventListener('input', function(){draw();rememberGiftPreview();}); });
     $('#gDownload').addEventListener('click', function () {
       var status = $('#giftPngStatus');
       try {
@@ -1801,6 +1822,9 @@
     });
     $('#gOrder').addEventListener('click', function () { goal('gift_order'); });
     opts();
+    if(savedGift?.master && Array.from(giftMaster.options).some(function(o){return o.value===savedGift.master;})){
+      giftMaster.value=savedGift.master;opts();
+    }
     var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('58px Tenor'), document.fonts.load('30px Golos'), document.fonts.load('600 24px Golos')]) : Promise.resolve();
     draw(); ready.then(draw, draw);
   });
