@@ -45,6 +45,14 @@
     var pairBox=$('.venera-palette-pairs'), pairButtons=$$('[data-palette-pair]');
     var share=$('#vjCompareShare'), shareUrl=$('#vjCompareShareUrl'), shareStatus=$('#vjCompareShareStatus'), sharedPair='';
     function shade(id){return swatches.find(function(b){return b.dataset.editorialShade===id;});}
+    function rememberPalette(){
+      try{
+        history.replaceState(Object.assign({},history.state,{veneraPaletteChoice:{
+          active:active.dataset.editorialShade,pinned:pinned?.dataset.editorialShade||''
+        }}),'');
+      }catch{}
+    }
+
     function applyPair(a,b) {
       if(!a||!b||a===b)return;
       var byFinish=$('#veneraFinishFilter'), all=$('[data-palette-filter="all"]');
@@ -83,8 +91,8 @@
         if (compareCredit) compareCredit.textContent=pinned.dataset.credit || 'Из альбома студии';
       }
     }
-    if(pin)pin.addEventListener('click',function(){pinned=active;updateCompare();(active.hidden ? swatches.find(function(b){return !b.hidden;}) || pin : active).focus();});
-    if(clear)clear.addEventListener('click',function(){pinned=null;updateCompare();pin.focus();});
+    if(pin)pin.addEventListener('click',function(){pinned=active;updateCompare();rememberPalette();(active.hidden ? swatches.find(function(b){return !b.hidden;}) || pin : active).focus();});
+    if(clear)clear.addEventListener('click',function(){pinned=null;updateCompare();rememberPalette();pin.focus();});
     if(share&&shareUrl&&shareStatus)share.addEventListener('click',async function(){
       var pair=sharedPair;
       if(!pair)return;
@@ -133,9 +141,10 @@
       });
     }
     swatches.forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (event) {
         var opensPair=!!pinned&&pinned===active&&btn!==active;
         activate(btn);
+        if(event.isTrusted)rememberPalette();
         if(opensPair)revealMobilePair();
       });
     });
@@ -145,6 +154,7 @@
         button.addEventListener('click',function(){
           var ids=button.dataset.palettePair.split(',');
           applyPair(shade(ids[0]),shade(ids[1]));
+          rememberPalette();
           revealMobilePair();
         });
       });
@@ -162,6 +172,15 @@
         }
       }
     }
+    try{
+      var previous=history.state?.veneraPaletteChoice;
+      var previousActive=previous&&shade(previous.active), previousPinned=previous&&shade(previous.pinned);
+      if(previousActive){
+        if(previousPinned&&previousPinned!==previousActive)applyPair(previousPinned,previousActive);
+        else{pinned=previousPinned||null;activate(previousActive);}
+        photo.closest('[data-venera-module="color-lab"]')?.setAttribute('data-palette-history-restored','');
+      }
+    }catch{}
   });
 
   /* ---------- Отзывы мастеров с Bumpix ---------- */

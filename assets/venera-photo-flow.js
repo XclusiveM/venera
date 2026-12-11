@@ -59,7 +59,7 @@
       note.textContent=href?'Откроется карточка с тем же фото.':'Для этой работы отдельной карточки в «Идеях» пока нет.';
     }
     var requested=new URLSearchParams(location.search);
-    if(!requested.has('palettePair')&&!requested.has('palettePhotos')&&relatedColor(requested.get('palettePhoto'))){
+    if(!lab.hasAttribute('data-palette-history-restored')&&!requested.has('palettePair')&&!requested.has('palettePhotos')&&relatedColor(requested.get('palettePhoto'))){
       // Wait for the comparison initializer only if it has not exposed the controls yet.
       var readyControl=lab.querySelector('.venera-palette-pairs');
       var openLinkedPhoto=function(){byPhoto.get(requested.get('palettePhoto'))?.click();};
