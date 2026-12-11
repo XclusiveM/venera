@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29",
+  "source": "Bumpix: 188382, 463374, 561250; ранее согласованные условия мужского ухода отдельно",
+  "publicationStatus": "migration-draft",
+  "categories": [
+    {
+      "id": "mani",
+      "title": "Маникюр",
+      "page": "manikyur.html"
+    },
+    {
+      "id": "pedi",
+      "title": "Педикюр",
+      "page": "pedikyur.html"
+    },
+    {
+      "id": "podo",
+      "title": "Подология",
+      "page": "podolog-novye-vatutinki.html"
+    },
+    {
+      "id": "men",
+      "title": "Мужской",
+      "page": "muzhskoj-manikyur.html"
+    }
+  ],
+  "services": [
+    {
+      "id": "mani-gel",
+      "cat": "mani",
+      "name": "Маникюр с гель-лаком",
+      "price": 2500,
+      "min": 90,
+      "note": "Снятие, маникюр, укрепление, покрытие",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "mani-plain",
+      "cat": "mani",
+      "name": "Маникюр без покрытия",
+      "price": 1200,
+      "min": 30,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "ext",
+      "cat": "mani",
+      "name": "Наращивание ногтей",
+      "price": 4000,
+      "min": 90,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "corr-gel",
+      "cat": "mani",
+      "name": "Коррекция гелем",
+      "price": 3000,
+      "min": 90,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "corr-poly",
+      "cat": "mani",
+      "name": "Коррекция полигелем",
+      "price": 3000,
+      "min": 90,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "smart",
+      "cat": "pedi",
+      "name": "Смарт-педикюр",
+      "price": 2800,
+      "min": 60,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "pedi-toes",
+      "cat": "pedi",
+      "name": "Педикюр пальчиков с гель-лаком",
+      "price": 2800,
+      "min": 60,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "pedi-gel",
+      "cat": "pedi",
+      "name": "Педикюр с гель-лаком",
+      "price": 3300,
+      "min": 60,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-pedi",
+      "cat": "podo",
+      "name": "Подологический педикюр",
+      "price": 3300,
+      "min": 60,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "ingrown",
+      "cat": "podo",
+      "name": "Обработка вросшего ногтя",
+      "price": 1000,
+      "min": 60,
+      "note": "Один ноготь, без установки системы. Состав уточняйте у мастера",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "feet",
+      "cat": "podo",
+      "name": "Обработка стоп",
+      "price": 1700,
+      "min": 60,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "toes",
+      "cat": "podo",
+      "name": "Обработка пальчиков",
+      "price": 1700,
+      "min": 60,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "callus",
+      "cat": "podo",
+      "name": "Обработка мозоли",
+      "price": 300,
+      "min": 30,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "system",
+      "cat": "podo",
+      "name": "Коррекционная система",
+      "price": 3000,
+      "min": 60,
+      "note": "Если ноготь врастает снова",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "consult",
+      "cat": "podo",
+      "name": "Консультация",
+      "price": 700,
+      "min": 30,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "men-mani",
+      "cat": "men",
+      "name": "Мужской маникюр",
+      "price": 1700,
+      "min": 45,
+      "note": "Без лака и блеска. Запись через Telegram Венеры. Цена и время предварительные",
+      "status": "published",
+      "master": "venera",
+      "priceStatus": "verify-with-master"
+    },
+    {
+      "id": "men-pedi",
+      "cat": "men",
+      "name": "Мужской педикюр",
+      "price": 3000,
+      "min": 75,
+      "note": "Стопы, ногти, натоптыши. Запись через Telegram Венеры. Цена и время предварительные",
+      "status": "published",
+      "master": "venera",
+      "priceStatus": "verify-with-master"
+    },
+    {
+      "id": "men-both",
+      "cat": "men",
+      "name": "Мужской маникюр и педикюр",
+      "price": 4700,
+      "min": 120,
+      "note": "За один визит. Запись через Telegram Венеры. Цена и время предварительные",
+      "status": "published",
+      "master": "venera",
+      "priceStatus": "verify-with-master"
+    },
+    {
+      "id": "julia-mani",
+      "cat": "mani",
+      "name": "Маникюр",
+      "price": 1000,
+      "min": 30,
+      "note": "",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "published"
+    },
+    {
+      "id": "julia-gel",
+      "cat": "mani",
+      "name": "Маникюр с гель-лаком",
+      "price": 2200,
+      "min": 90,
+      "note": "",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "published"
+    },
+    {
+      "id": "julia-hard-gel",
+      "cat": "mani",
+      "name": "Укрепление гелем",
+      "price": 2300,
+      "min": 90,
+      "note": "",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "published"
+    },
+    {
+      "id": "julia-hard-poly",
+      "cat": "mani",
+      "name": "Укрепление полигелем",
+      "price": 2500,
+      "min": 150,
+      "note": "",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "published"
+    },
+    {
+      "id": "julia-ext",
+      "cat": "mani",
+      "name": "Наращивание ногтей",
+      "price": 3000,
+      "min": 180,
+      "note": "",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "published"
+    },
+    {
+      "id": "julia-toes",
+      "cat": "pedi",
+      "name": "Педикюр пальчиков",
+      "price": 1800,
+      "min": 60,
+      "note": "В открытом профиле Юлии не подтверждено",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "draft"
+    },
+    {
+      "id": "julia-remove",
+      "cat": "mani",
+      "name": "Снятие покрытия без последующего покрытия",
+      "price": 600,
+      "min": 30,
+      "note": "",
+      "master": "julia",
+      "priceStatus": "verify-with-master",
+      "status": "published"
+    },
+    {
+      "id": "diana-mani",
+      "master": "diana",
+      "cat": "mani",
+      "name": "Маникюр",
+      "price": 1200,
+      "min": 60,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "diana-gel",
+      "master": "diana",
+      "cat": "mani",
+      "name": "Маникюр с гель-лаком",
+      "price": 2500,
+      "min": 120,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "diana-gel-correction",
+      "master": "diana",
+      "cat": "mani",
+      "name": "Коррекция ногтей гелем",
+      "price": 3000,
+      "min": 150,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "diana-remove",
+      "master": "diana",
+      "cat": "mani",
+      "name": "Снятие гель-лака",
+      "price": 500,
+      "min": 30,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "diana-pedi-toes",
+      "master": "diana",
+      "cat": "pedi",
+      "name": "Педикюр пальчиков с гель-лаком",
+      "price": 2800,
+      "min": 60,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "diana-pedi-gel",
+      "master": "diana",
+      "cat": "pedi",
+      "name": "Педикюр с гель-лаком",
+      "price": 3300,
+      "min": 90,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "diana-smart",
+      "master": "diana",
+      "cat": "pedi",
+      "name": "Смарт-педикюр без покрытия",
+      "price": 2800,
+      "min": 60,
+      "status": "published",
+      "priceStatus": "verify-with-master",
+      "note": "По прайсу Bumpix"
+    },
+    {
+      "id": "podo-dressing",
+      "cat": "podo",
+      "name": "Перевязка",
+      "price": 500,
+      "min": 30,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-taping",
+      "cat": "podo",
+      "name": "Тейпирование",
+      "price": 300,
+      "min": null,
+      "note": "Длительность уточняется",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-sampling",
+      "cat": "podo",
+      "name": "Забор материала на анализ",
+      "price": 300,
+      "min": null,
+      "note": "Длительность и стоимость самого анализа уточняются",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-tamponade",
+      "cat": "podo",
+      "name": "Тампонада",
+      "price": 100,
+      "min": null,
+      "note": "Длительность уточняется",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-callus-relief",
+      "cat": "podo",
+      "name": "Разгрузка мозоли",
+      "price": 300,
+      "min": 30,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-onycholysis",
+      "cat": "podo",
+      "name": "Обработка ногтя при онихолизисе",
+      "price": 400,
+      "min": 30,
+      "note": "Цена за один ноготь",
+      "status": "published",
+      "master": "venera"
+    },
+    {
+      "id": "podo-onychomycosis",
+      "cat": "podo",
+      "name": "Обработка ногтя при онихомикозе",
+      "price": 500,
+      "min": 30,
+      "note": "",
+      "status": "published",
+      "master": "venera"
+    }
+  ],
+  "extras": [
+    {
+      "id": "french",
+      "name": "Френч",
+      "price": 500,
+      "from": false,
+      "status": "published",
+      "master": "venera",
+      "appliesTo": [
+        "mani-gel"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Дизайн",
+      "price": 100,
+      "from": true,
+      "status": "published",
+      "master": "venera",
+      "appliesTo": [
+        "mani-gel"
+      ]
+    },
+    {
+      "id": "julia-french",
+      "name": "Френч",
+      "price": 300,
+      "from": false,
+      "master": "julia",
+      "status": "published",
+      "appliesTo": [
+        "julia-gel",
+        "julia-hard-gel",
+        "julia-hard-poly",
+        "julia-ext"
+      ]
+    },
+    {
+      "id": "julia-design",
+      "name": "Дизайн",
+      "price": 100,
+      "from": true,
+      "master": "julia",
+      "status": "published",
+      "appliesTo": [
+        "julia-gel",
+        "julia-hard-gel",
+        "julia-hard-poly",
+        "julia-ext"
+      ]
+    },
+    {
+      "id": "julia-rub",
+      "name": "Втирка",
+      "price": 300,
+      "from": false,
+      "master": "julia",
+      "status": "published",
+      "appliesTo": [
+        "julia-gel",
+        "julia-hard-gel",
+        "julia-hard-poly",
+        "julia-ext"
+      ]
+    },
+    {
+      "id": "diana-french",
+      "master": "diana",
+      "name": "Френч",
+      "price": 500,
+      "min": 30,
+      "status": "published",
+      "appliesTo": [],
+      "note": "Совместимость уточняет мастер"
+    },
+    {
+      "id": "diana-design",
+      "master": "diana",
+      "name": "Дизайн",
+      "price": null,
+      "min": null,
+      "status": "published",
+      "appliesTo": [],
+      "note": "Стоимость и длительность уточняются"
+    }
+  ],
+  "pricingNote": "Цены и длительности Юлии требуют проверки у мастера. Мужские цены и длительности восстановлены из переданного фрагмента чата от 22.10.2026 как предварительные ориентиры до утверждения Венерой. Мужская запись — только через Telegram Венеры.",
+  "individualVisit": {
+    "mode": "maximum-time-rate",
+    "masters": [
+      {
+        "id": "venera",
+        "label": "Венера"
+      },
+      {
+        "id": "julia",
+        "label": "Юлия"
+      }
+    ],
+    "reviewRequired": true,
+    "reviewReason": "Состав команды изменился. До подтверждения расчёта для нового состава доплату уточняет Венера."
+  },
+  "masters": [
+    {
+      "id": "venera",
+      "label": "Венера",
+      "bookingName": "Венере",
+      "bookingUrl": "https://bumpix.net/188382",
+      "specialties": [
+        "Маникюр",
+        "Педикюр",
+        "Подологический уход",
+        "Мужской уход"
+      ],
+      "requestChannel": "studio",
+      "availability": "listed",
+      "portfolio": "unattributed",
+      "reviewSource": "profile"
+    },
+    {
+      "id": "julia",
+      "label": "Юлия",
+      "bookingName": "Юлии",
+      "bookingUrl": "https://bumpix.net/463374",
+      "specialties": [
+        "Маникюр",
+        "Укрепление",
+        "Наращивание"
+      ],
+      "requestChannel": "studio",
+      "availability": "listed",
+      "portfolio": "unattributed",
+      "reviewSource": "profile"
+    },
+    {
+      "id": "diana",
+      "label": "Диана",
+      "bookingName": "Диане",
+      "bookingUrl": "https://bumpix.net/561250",
+      "specialties": [
+        "Маникюр",
+        "Педикюр",
+        "Коррекция гелем"
+      ],
+      "requestChannel": "profile",
+      "availability": "listed",
+      "portfolio": "profile-only",
+      "reviewSource": null
+    }
+  ]
+}

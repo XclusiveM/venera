@@ -1,0 +1,70 @@
+/* Shared light/dark lockup; inherited color, no decorative pseudo-mark. */
+body[data-journal-edition] :is(.top,.foot-site) .brand.venera-brand {
+ display:inline-flex !important; flex-direction:row; align-items:center;
+ gap:clamp(3px,1vw,8px); width:max-content; max-width:100%;
+ padding:0; justify-self:start; min-height:44px;
+}
+body[data-journal-edition] .brand.venera-brand::before,
+body[data-journal-edition] .brand.venera-brand::after {display:none!important;content:none!important}
+body[data-journal-edition] :is(.top,.foot-site) .venera-brand svg {
+ display:block; height:auto; flex:none; overflow:visible;
+}
+body[data-journal-edition] :is(.top,.foot-site) .venera-brand .venera-monogram {width:clamp(24px,3vw,34px)}
+body[data-journal-edition] :is(.top,.foot-site) .venera-brand .venera-wordmark {width:clamp(100px,10.5vw,150px)}
+body[data-journal-edition] .foot-site .venera-brand {color:var(--text-on-dark)}
+@media(max-width:350px) {
+ body[data-journal-edition] :is(.top,.foot-site) .venera-brand .venera-wordmark {width:87px}
+}
+
+/* Editorial light article surfaces: ensure outline actions and focus remain visible. */
+body[data-journal-edition] .journal-standalone .actions .btn-ghost {
+ color:#74302a;background:#fffdf9;border-color:#96756e;
+}
+body[data-journal-edition] .journal-standalone .actions .btn-ghost:hover,
+body[data-journal-edition] .journal-standalone .actions .btn-ghost:focus-visible {
+ color:#61281f;background:#f6e5e1;border-color:#74302a;
+}
+body[data-journal-edition] .journal-standalone .actions .btn-ghost:focus-visible {
+ outline:2px solid #61281f;outline-offset:3px;
+}
+.journal-standalone .journal-cover-pedicure img { object-position:50% 27%; }
+
+/* visual-refinement-pass-2: structure and emphasis, not new features */
+body[data-journal-edition] #gift .btn#gDownload {
+  background:transparent;color:var(--text-primary);border-color:var(--border-control);
+}
+body[data-journal-edition] #gift .btn#gDownload:hover {
+  background:var(--bg-subtle);border-color:var(--text-primary);
+}
+body[data-journal-edition] #route-from-me > div:first-child {
+  grid-column:1 / -1;
+}
+@media(min-width:1000px){
+  #gallery-intro .folio-page-head {
+    max-width:none;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    column-gap:clamp(28px,5vw,76px);align-items:center;
+  }
+  #gallery-intro .folio-page-head > :not(.vj-gallery-cover) {grid-column:1;}
+  #gallery-intro .vj-gallery-cover {grid-column:2;grid-row:1 / span 4;max-width:none;margin:0;}
+}
+
+/* visual-refinement-pass-3: simplify existing action emphasis */
+.price-service-top{display:flex;align-items:center;gap:4px;max-width:100%}
+.price-service-top .price-service-link{min-width:0}
+.price-service-top .info-btn{display:grid;min-width:44px;width:44px;height:44px;flex:none}
+body[data-journal-edition] #calc .calc-compare-card .btn {
+  background:transparent;color:var(--text-primary);border-color:var(--border-control);
+}
+body[data-journal-edition] #calc .calc-compare-card .btn:hover {
+  background:var(--bg-subtle);border-color:var(--text-primary);
+}
+body[data-journal-edition] #vjAdvisorPicks .vj-advisor-option.is-main b {
+ color:#ffd0c0;text-decoration:underline;text-underline-offset:.2em;
+}
+
+/* Shared medium-width lockup: do not squeeze the SVG into the nav. */
+body[data-journal-edition] .top .brand.venera-brand {flex:none}
+@media(min-width:900px) and (max-width:999px) {
+  body[data-journal-edition] .top .nav {display:none}
+  body[data-journal-edition] .top .menu-btn {display:inline-grid}
+}

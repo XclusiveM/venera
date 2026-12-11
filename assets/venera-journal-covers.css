@@ -1,0 +1,35 @@
+/* Journal index: restrained cover art, keyed by approved article subject. */
+body[data-journal-edition] .journal-card-media{
+  --journal-cover-focus: 50% 43%;
+}
+body[data-journal-edition] .journal-card-media img{
+  object-position:var(--journal-cover-focus);
+}
+body[data-journal-edition] .journal-card[data-journal-cover="vybor-formy-nogtej-po-kisti"]{--journal-shape-focus:50% 52%}
+body[data-journal-edition] .journal-card[data-journal-cover="vybor-formy-nogtej-po-kisti"] .journal-card-media{--journal-cover-focus:var(--journal-shape-focus)}
+body[data-journal-edition] .journal-card[data-journal-cover="pedikyur-dlya-zakrytoj-obuvi"] .journal-card-media{--journal-cover-focus:50% 35%}
+body[data-journal-edition] .journal-card[data-journal-cover="ukreplenie-gelem-ili-poligelem"] .journal-card-media{--journal-cover-focus:50% 39%}
+body[data-journal-edition] .service-hero-frame img{object-position:50% 48%}
+body[data-journal-edition] .journal-editorial-cover{
+  background:#262a31;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:.65rem;
+  padding:2.55rem 1rem 1rem;
+  aspect-ratio:auto;
+  min-height:100%;
+  line-height:1.04;
+}
+body[data-journal-edition] .journal-editorial-cover small{
+  font:700 .65rem/1.35 system-ui,sans-serif;
+  letter-spacing:.18em;
+}
+body[data-journal-edition] [data-journal-cover="smart-pedikyur-bez-lezvij"] .journal-editorial-cover{
+  background:#e9dfd0;
+  color:#241d20;
+}
+body[data-journal-edition] [data-journal-cover="nuzhen-li-pereryv-mezhdu-pokrytiyami"] .journal-editorial-cover{
+  background:#632f37;
+  color:#fff9f3;
+}

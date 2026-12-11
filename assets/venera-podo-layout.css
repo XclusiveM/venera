@@ -1,0 +1,36 @@
+/* One compact services ledger and a readable visit guide; independent of booking and map. */
+.podo-page .podo-guide-grid{display:grid;align-items:start;gap:clamp(24px,4vw,58px);grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.podo-page .podo-guide-grid>*{min-width:0}
+.podo-page .podo-more-prices{margin-top:-1px;border-block-start:1px solid var(--border-hairline)}
+.podo-page .podo-more-prices summary{min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding-block:9px;color:var(--text-primary);font-weight:650;cursor:pointer;list-style:none}
+.podo-page .podo-more-prices summary::-webkit-details-marker{display:none}
+.podo-page .podo-more-prices summary::after{content:"＋";color:var(--accent);font-weight:400}
+.podo-page .podo-more-prices[open] summary::after{content:"−"}
+.podo-page .podo-more-prices summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.podo-page .podo-more-prices .prices{margin-block:0}
+.podo-page .podo-guide-rail{display:grid;gap:clamp(18px,2.7vw,34px)}
+.podo-page .podo-guide-rail h2{margin-bottom:10px}
+.podo-page .podo-guide-rail> :not(:first-child) h2{font-size:clamp(27px,2.25vw,35px)}
+.podo-page .podo-guide-rail> *{min-width:0}
+.podo-page .podo-guide-rail> * p:last-child{margin-bottom:0}
+.podo-page .podo-guide-consult{background:var(--bg-surface);border:1px solid var(--border-hairline);padding:clamp(14px,2.3vw,26px)}
+.podo-page .podo-guide-after,.podo-page .podo-guide-compare{border-top:1px solid var(--border-hairline);padding-top:clamp(16px,2.3vw,26px)}
+.podo-page .podo-guide-rail>.route-info{margin:0}
+@media(min-width:861px){
+ .podo-page .podo-rate-ledger{border:1px solid var(--border-hairline);padding:clamp(18px,2.5vw,36px);background:var(--bg-surface)}
+}
+@media(max-width:860px){.podo-page .podo-guide-grid{grid-template-columns:minmax(0,1fr)}}
+
+.podo-page .podo-guide-rail>.route-info .btn{min-height:44px}
+
+.podo-page .podo-guide-rail>.route-info a.btn{display:inline-flex!important;min-height:48px!important;align-items:center;justify-content:center}
+.podo-page .podo-guide-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,55px);margin-top:clamp(24px,4.2vw,58px)}
+.podo-page .podo-guide-secondary h2{margin-bottom:10px;font-size:clamp(27px,2.25vw,35px)}
+.podo-page .podo-repeat-callout{margin:clamp(18px,3vw,40px) 0 0}
+.podo-page .podo-repeat-callout a.btn{min-height:44px}
+@media(min-width:861px){
+ .podo-page .podo-repeat-callout{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 24px;align-items:center}
+ .podo-page .podo-repeat-callout p{margin:0;grid-column:1}
+ .podo-page .podo-repeat-callout a.btn{grid-column:2;grid-row:1 / span 2}
+}
+@media(max-width:860px){.podo-page .podo-guide-secondary{grid-template-columns:minmax(0,1fr)}}

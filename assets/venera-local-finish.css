@@ -1,0 +1,37 @@
+/* Three independent finishing panels for advisor, gift and career. */
+#advisor-result.advisor-finish-panel .advisor-finish-next{margin-top:16px;padding:12px;border:1px solid #736577;background:#212630;border-radius:4px}
+#advisor-result.advisor-finish-panel .advisor-finish-next h4{margin:0 0 8px;color:#fff4ea;font-size:1rem;font-weight:650}
+#advisor-result.advisor-finish-panel .advisor-actions{margin-top:0;gap:8px}
+#advisor-result.advisor-finish-panel .advisor-actions .btn{min-height:44px;text-align:left;white-space:normal}
+#advisor-result.advisor-finish-panel #advisorCopy:not(:disabled){background:#f1d7cd;color:#30212a;border-color:#f1d7cd}
+#advisor-result.advisor-finish-panel #advisorCopy:not(:disabled):hover{background:#fff4ee}
+#gift .gift-settings h2,.career-finish h3{margin:0 0 12px;font:400 clamp(23px,3vw,34px)/1.07 var(--serif)}
+#gift .gift-step{margin-top:12px;border:1px solid #e1cec5;padding:clamp(10px,1.8vw,22px);background:#fffaf6;min-width:0}
+#gift .gift-step h3{margin:0 0 10px;color:#472e38;font:400 clamp(18px,2.1vw,24px)/1.13 var(--serif)}
+#gift .gift-step h3 span{color:#74394a;font-size:.77rem;line-height:1.1;letter-spacing:.07em;margin-right:3px}
+#gift .gift-preview-kicker{display:block;color:#74394a;font-size:.73rem;letter-spacing:.07em;text-transform:uppercase;font-weight:650;margin-bottom:8px}
+#gift-preview{scroll-margin-top:14px}
+#gift .gift-finish{margin-top:12px;padding:12px;border:1px solid #dfcec5;background:#f1e8e2}
+#gift .gift-finish .actions{margin-top:3px}
+#gift .gift-review{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#67384b;text-underline-offset:3px}
+#gift .gift-step select{min-height:44px;height:44px;padding-inline:8px 26px;max-width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#603243 50%),linear-gradient(135deg,#603243 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 13px) center,calc(100% - 8px) center;background-repeat:no-repeat}
+#careerForm .career-finish{margin-top:14px;padding:clamp(12px,2.2vw,24px);background:#f8efea;border:1px solid #dac5bd}
+#careerForm .career-finish h3{margin:5px 0 8px}
+#careerForm .career-finish-note{margin:0 0 8px;color:#635057}
+#careerForm .career-finish .career-actions{gap:8px}
+#careerForm .career-finish .career-finish-send:has(>[hidden]+[hidden]){display:none}
+#careerForm .career-finish #careerDraftLabel{padding-top:8px}
+#careerForm #careerCopyBtn:not([hidden]){background:#f1d7cd;color:#30212a;border-color:#b28283}
+#careerForm #careerCopyBtn:not([hidden]):hover{background:#fff4ee}
+@media(min-width:900px){#gift-preview{position:sticky;top:calc(var(--top-height,65px) + 18px);align-self:start}}
+@media(max-width:480px){#gift .gift-step .field-label{overflow-wrap:anywhere}#gift .gift-finish{padding:9px}#careerForm .career-finish h3{font-size:23px}}
+#careerForm .career-finish #careerStatus:not(:empty){margin-top:8px}
+#careerForm .career-finish .career-finish-send{margin-top:10px}
+
+#advisor-result .advisor-photo-reference:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin:10px 0 14px;padding:12px 14px;border-inline-start:2px solid #986054;background:#fbf0e9;color:#35202a}
+#advisor-result .advisor-photo-reference>div{flex:1 1 14rem;min-width:0}
+#advisor-result #advisorPhotoCredit{margin:4px 0 0;color:#674855;font-size:.88rem}
+#advisor-result #advisorPhotoLink{color:#733449;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+#advisor-result #advisorPhotoLink:focus-visible{outline:2px solid #733449;outline-offset:3px}
+
+#gift-settings{scroll-margin-top:calc(var(--top-height,68px) + 18px)}

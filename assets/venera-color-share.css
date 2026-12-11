@@ -1,0 +1,8 @@
+/* Local Color Lab comparison: accessible fallback when the clipboard is unavailable. */
+#vjCompareShareUrl:not([hidden]){
+  box-sizing:border-box;width:100%;min-width:0;min-height:44px;
+  padding:.55rem .65rem;background:var(--bg,#fffdf9);color:var(--text-primary,#241a20);
+  border:1px solid var(--border-control,#967c73);border-radius:4px;
+  font:inherit;font-size:.86rem;
+}
+#vjCompareShareStatus:not(:empty){width:100%;margin:0;color:#4d535e}

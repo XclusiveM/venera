@@ -1,0 +1,87 @@
+/* Детальная схема ориентиров VENERA. */
+.route-tabs.vj-map-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:510px;margin:0 0 14px;padding:5px;border:1px solid #d6cec5;border-radius:12px;background:#eeeae4}
+.route-tabs.vj-map-tabs .route-tab{min-width:0;width:100%;min-height:44px;white-space:normal;margin:0;justify-content:center;text-align:center;padding:8px 7px;border:1px solid transparent;border-radius:8px;background:transparent;color:#292d35;font-size:clamp(13px,3.8vw,15px);line-height:1.2}
+.route-tabs.vj-map-tabs .route-tab[aria-selected="true"]{background:#141922;color:#fffdf9;border-color:#141922}
+.route-tabs.vj-map-tabs .route-tab i{display:none}
+.map-box.vj-map{position:relative;background:#141922;border:1px solid #404855;border-radius:14px;overflow:hidden;padding:0;aspect-ratio:auto;min-height:0}
+.vj-map .vj-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #424b57;color:#f7f6f3;font-size:13px;font-weight:650}
+.vj-map .vj-map-head small{color:#e5cdc3;font-size:12px}
+.map-box.vj-map svg.route-illustration{aspect-ratio:640/422;display:block;position:static;width:100%;height:auto;max-height:none;min-height:0;margin:0}
+.vj-map .vj-street{fill:#e2dce0;font:600 19px system-ui,sans-serif}
+.vj-map .vj-landmark{fill:#fffdf9;font:700 23px system-ui,sans-serif}
+.vj-map .vj-destination{fill:#141922;font:700 25px Georgia,serif;letter-spacing:1px}
+.vj-map .vj-address{fill:#252b36;font:650 22px system-ui,sans-serif}
+.vj-map .vj-street{paint-order:stroke;stroke:#141922;stroke-width:2.5;stroke-linejoin:round}
+.vj-map .vj-route-shadow{fill:none;stroke:#141922;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.vj-map .vj-route-path{fill:none;stroke:#ff7666;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.vj-map .vj-number-ring{fill:#ff7666;stroke:#232a35;stroke-width:2}
+.vj-map .vj-number{fill:#141922;font:750 17px system-ui,sans-serif}
+.vj-map[data-route="liner"] .vj-drive,.vj-map[data-route="car"] .vj-walk,.vj-map[data-route="liner"] .vj-car-head,.vj-map[data-route="car"] .vj-walk-head{display:none}
+.vj-map .vj-map-foot{padding:9px 14px;border-top:1px solid #414a55;color:#e3dee1;font-size:12px}
+.vj-map .map-live{z-index:3}
+.vj-steps{list-style:none;padding:0;margin:12px 0 16px;counter-reset:vj-step}
+.vj-steps li{display:grid;grid-template-columns:28px 1fr;gap:9px;margin:.55em 0;align-items:baseline;line-height:1.45}
+.vj-steps li:before{counter-increment:vj-step;content:counter(vj-step);display:grid;place-items:center;background:#ffded6;color:#3c211d;border-radius:50%;width:24px;height:24px;font-weight:700;font-size:13px}
+@media(max-width:420px){.vj-map .vj-map-head,.vj-map .vj-map-foot{padding-inline:10px}}
+
+.vj-map-tabs + .visit .visit-map-links{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:2px;margin-top:12px}
+.vj-map-tabs + .visit .visit-map-links>*{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){
+ .vj-map-tabs + .visit .route-info .btn{width:100%;justify-content:center;text-align:center}
+ .vj-map-tabs + .visit .facts{margin-top:16px;padding:0 3px}
+}
+
+#iz-okrugi{scroll-margin-top:90px;background:#eeeae4}.vj-geo p{max-width:62ch}.vj-geo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vj-geo-grid a{display:grid;gap:7px;min-width:0;padding:16px;border:1px solid #d6cec5;border-radius:12px;background:#fffdf9;color:#141922;text-decoration:none}.vj-geo-grid strong{font-size:clamp(16px,2.4vw,20px)}.vj-geo-grid a span{color:#4d535e}.vj-geo-grid a small{font-weight:650;color:#84382f;text-decoration:underline;text-underline-offset:3px}.vj-geo-grid a:focus-visible{outline:2px solid #84382f;outline-offset:3px}@media(max-width:520px){.vj-geo-grid{grid-template-columns:minmax(0,1fr)}}
+
+#route-from-me{scroll-margin-top:82px}
+.vj-route-start{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 18px;max-width:760px;margin:0 0 16px;padding:14px 16px;border:1px solid #d6cec5;border-radius:12px;background:#fffdf9;color:#141922}
+.vj-route-start strong,.vj-route-start small{display:block}
+.vj-route-start strong{font-family:var(--serif,Georgia,serif);font-size:clamp(20px,4.6vw,27px);line-height:1.15}
+.vj-route-start small,.vj-route-status{color:#4d535e}
+.vj-route-start .vj-route-quick{min-height:44px;text-align:center;justify-content:center}
+.vj-route-planner{grid-column:1/-1;border-top:1px solid #e3dad3;margin-top:2px}
+.vj-route-planner summary{display:list-item;padding:12px 0;min-height:44px;color:#84382f;font-weight:650;cursor:pointer}
+.vj-route-fields[hidden]{display:none}
+.vj-route-fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+.vj-route-fields label{display:grid;gap:5px;font-weight:600;min-width:0}
+.vj-route-fields :is(input,select){min-height:44px;width:100%;min-width:0;font:inherit;border:1px solid #a69b92;border-radius:6px;padding:8px;color:#141922;background:#fff}
+.vj-route-status{margin:8px 0 12px;font-size:13px}
+.vj-route-locate:not([hidden]){min-height:44px}
+.vj-route-locate[hidden]{display:none!important}
+@media(max-width:560px){.vj-route-start{grid-template-columns:minmax(0,1fr);padding:12px}.vj-route-fields{grid-template-columns:minmax(0,1fr)}.vj-route-result{width:100%;text-align:center;justify-content:center}}
+
+/* P18: verified wayfinding, scoped to home demo. */
+.venera-way-intro{scroll-margin-top:90px}
+.venera-way-intro h1,.venera-way-intro h2{line-height:1.04;margin:0 0 .45em}
+.venera-way-intro h1{font-size:clamp(34px,6vw,67px)}
+.venera-way-address{margin:0 0 7px;font-size:clamp(16px,2vw,20px)}
+.venera-way-appointment{margin:0 0 16px;color:#4d535e}
+.venera-way-actions{display:flex;flex-wrap:wrap;gap:8px 10px}
+.venera-way-actions .btn{min-height:48px;display:inline-flex;justify-content:center;text-align:center}
+.page-hero.vj-contact-hero.venera-way-hero{padding-block:clamp(20px,4vw,47px);color:#141922}
+.page-hero.venera-way-hero :is(h1,.venera-way-address,.venera-way-address strong){color:#141922}
+.page-hero.venera-way-hero .crumbs,.page-hero.venera-way-hero .crumbs a{color:#4d535e}
+.venera-way-intro .venera-way-actions .btn.btn-line{color:#141922;background:transparent;border:1px solid #6f6b65}
+.venera-way-intro .venera-way-actions .btn.btn-line:hover{background:#ffded6;border-color:#91372d}
+.venera-way-actions .btn:focus-visible{outline:2px solid #141922;outline-offset:3px}
+.venera-way-section{scroll-margin-top:70px;padding-block:clamp(23px,4vw,52px);background:#eeeae4}
+.venera-way-section h2{margin-bottom:15px}
+.venera-way-section .eyebrow{margin-bottom:4px}
+.venera-way-grid{display:grid;grid-template-columns:1.43fr 1fr;gap:clamp(12px,2.4vw,27px);align-items:start}
+.venera-way-panel{margin:0;min-width:0;background:#fffdf9;border:1px solid #d6cec5;border-radius:13px;overflow:hidden}
+.venera-way-panel img{display:block;width:100%;height:auto;background:#161b24}
+.venera-way-panel figcaption{padding:10px 14px;line-height:1.38;color:#232a35}
+.venera-way-panel figcaption p{margin:5px 0 7px}
+.venera-way-panel figcaption a{font-size:13px;color:#404754;text-decoration:underline}
+.venera-way-key{display:inline-block;width:25px;height:4px;background:#a23428;border-radius:3px;vertical-align:middle;margin-right:8px}
+.venera-way-entry{display:grid;gap:10px;min-width:0}
+.venera-way-photo{display:grid;grid-template-columns:minmax(74px,108px) minmax(0,1fr);align-items:center;gap:14px;min-width:0;margin:0;background:#fffdf9;border:1px solid #d6cec5;border-radius:13px;overflow:hidden}
+.venera-way-photo img{display:block;width:100%;height:auto}
+.venera-way-photo figcaption{padding-right:10px;line-height:1.35}
+.venera-way-photo figcaption a{display:block;width:fit-content;padding-block:10px;text-decoration:underline;text-underline-offset:3px}
+.venera-way-interactive{padding-top:10px}
+.venera-way-interactive .link-btn,.venera-way-more a{min-height:44px;display:inline-flex;align-items:center}
+.venera-way-live iframe{display:block;width:100%;min-height:320px;border:0;border-radius:12px}
+.venera-way-more{margin:4px 0 0}
+@media(max-width:710px){.venera-way-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.venera-way-actions .btn{flex:1 1 100%}}

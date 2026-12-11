@@ -1,0 +1,200 @@
+/* VENERA / Ideas folio. Scoped to this page's visual collection. */
+#catalog{background:#f5eee8}
+#catalog .section-head{max-width:49rem}
+#catalog:not(.ideas-enhanced) .ideas-filter-panel,#catalog:not(.ideas-enhanced) .ideas-results{display:none}
+.ideas-editorial-board{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:end;gap:clamp(10px,2.4vw,36px);margin:clamp(20px,4vw,54px) 0}
+.ideas-editorial-shot{position:relative;display:grid;grid-template-rows:auto 1fr;min-width:0;background:#fff9f3;color:#2f2428;border:1px solid #ddcec7;text-decoration:none}
+.ideas-editorial-shot[data-tone=red]{background:#4a2633;color:#fff4ef;border-color:#4a2633;box-shadow:0 12px 26px #36182523}
+.ideas-editorial-shot img{width:100%;height:auto;aspect-ratio:4/4.5;object-fit:cover;display:block}
+.ideas-editorial-shot[data-tone=red] img{aspect-ratio:4/4.9}
+.ideas-editorial-shot>span{display:grid;align-content:start;gap:5px;padding:clamp(10px,1.9vw,24px)}
+.ideas-editorial-shot strong{font-family:var(--font-heading,"Tenor Sans",serif);font-size:clamp(16px,2.3vw,32px);line-height:1.04;font-weight:400}
+.ideas-editorial-shot small,#catalog .idea-origin{font-size:.68rem;letter-spacing:.07em;color:#6b4850;text-transform:uppercase}
+.ideas-editorial-shot[data-tone=red] small{color:#ffded7}
+.ideas-editorial-shot>span>span{font-size:.82rem;text-decoration:underline;text-underline-offset:.2em}
+#catalog .idea{background:#fffaf6;border-radius:4px;box-shadow:none;border:1px solid #e4d7cf}
+#catalog .idea-origin{margin:0 0 5px}
+#catalog .idea:nth-child(6n+1) .preview,#catalog .idea:nth-child(6n+5) .preview{aspect-ratio:4/4.05}
+#catalog .idea:nth-child(6n+2) .preview,#catalog .idea:nth-child(6n+4) .preview{aspect-ratio:4/5.15}
+#catalog .idea-actions{justify-content:flex-start;column-gap:12px}
+#catalog .idea-actions>a:first-child{color:#7a2c46}
+#catalog .idea-actions>a:first-child:hover{text-decoration:underline}
+#catalog .idea-body summary{min-height:44px;padding-block:10px}
+#catalog .ideas-filter-panel{background:#fffaf6;border-color:#d8c6bd}
+#catalog :is(a,button,summary,select):focus-visible,#atelier-concepts :is(a,figure):focus-visible{outline:2px solid #be4351;outline-offset:3px}
+#atelier-concepts{padding:clamp(48px,8vw,104px) 0;background:#f8f2ed}
+.atelier-concepts-head{max-width:50rem}
+.atelier-concepts-head>p:first-child,.atelier-concepts-info>p:first-child{color:#6b4850;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.atelier-concepts-head h2{margin-block:8px 12px}
+.atelier-concepts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,42px);margin-top:24px}
+.atelier-concepts-grid article{min-width:0;border:1px solid #ddcec7;background:#fffaf6}
+.atelier-concepts-grid figure{margin:0;scroll-margin-top:100px}
+.atelier-concepts-grid figure:target{outline:2px solid #be4351;outline-offset:-2px}
+.atelier-concepts-grid svg{display:block;width:100%;height:auto}
+.atelier-concepts-info{padding:clamp(14px,2vw,28px)}
+.atelier-concepts-info h3{margin-block:5px}
+.atelier-concepts-actions{display:flex;flex-wrap:wrap;gap:4px 16px}
+.atelier-concepts-actions a{display:inline-flex;align-items:center;min-height:44px;color:#693046;text-underline-offset:3px}
+.atelier-concepts-actions .atelier-concepts-primary{font-weight:700}
+@media(max-width:680px){
+  .ideas-editorial-board{grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+  .ideas-editorial-shot[data-tone=red]{grid-column:1/-1;grid-row:1;grid-template-columns:1fr 1fr;align-items:center}
+  .ideas-editorial-shot[data-tone=red] img{aspect-ratio:4/4}
+  .ideas-editorial-shot>span{padding:10px}
+  .ideas-editorial-shot[data-tone=red] strong{font-size:clamp(20px,6vw,32px)}
+  .atelier-concepts-grid{grid-template-columns:1fr}
+}
+
+.ideas-editorial-shot [aria-hidden="true"] {display:inline}
+
+/* Browse distinct editorial collections without duplicating their portfolio cards. */
+#catalog:not(.ideas-enhanced) .ideas-collections-switch{display:none}
+.ideas-collections-switch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ideas-collections-switch button{min-height:44px;padding:8px 14px;border:1px solid #d5beb6;border-radius:4px;background:#fff9f3;color:#603243;line-height:1.24;font:inherit;cursor:pointer}
+.ideas-collections-switch button[aria-pressed=true]{border-color:#4a2633;background:#4a2633;color:#fff4ef}
+.ideas-collections-switch button:hover:not([aria-pressed=true]){border-color:#773c51}
+@media(max-width:680px){.ideas-collections-switch{gap:6px}.ideas-collections-switch button{font-size:.875rem;padding-inline:9px}}
+#catalog .ideas-filter-panel summary{min-height:44px;padding-block:10px}
+#catalog .ideas-filter-panel select{min-height:44px}
+#catalog .ideas-filter-panel select{appearance:none;display:block;height:44px;padding-inline:10px 28px;background-image:linear-gradient(45deg,transparent 50%,#603243 50%),linear-gradient(135deg,#603243 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-repeat:no-repeat}
+
+/* Pair actual portfolio photos and hand the chosen reference to the existing calculation. */
+#catalog:not(.ideas-enhanced) .ideas-side-by-side{display:none}
+.ideas-side-by-side{scroll-margin:88px 0 0;padding:clamp(14px,2.1vw,28px);margin:0 0 clamp(16px,3vw,34px);border:1px solid #d5beb6;background:#fff9f3;color:#2f2428}
+.ideas-side-by-side:focus{outline:2px solid #922b4f;outline-offset:3px}
+.ideas-compare-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px}
+.ideas-compare-head h3{margin:3px 0;font:400 clamp(22px,3vw,35px)/1.07 var(--serif)}
+#ideasCompareStatus{margin:5px 0 0;max-width:70ch}
+.ideas-compare-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,24px);margin-top:16px}
+.ideas-compare-slots article{min-width:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-content:start;border:1px solid #ded0c7;background:#f8f0ea}
+.ideas-compare-slots img{display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover}
+.ideas-compare-copy{min-width:0;padding:clamp(9px,1.5vw,16px)}
+.ideas-compare-copy h4{font:400 clamp(17px,2vw,24px)/1.05 var(--serif);margin:4px 0 8px;overflow-wrap:anywhere}
+.ideas-compare-copy .ideas-compare-meta{font-size:.875rem;line-height:1.3}
+.ideas-compare-copy .ideas-compare-detail{font-size:.875rem;margin:6px 0 0;line-height:1.42}
+.ideas-card-compare{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:3px}
+.ideas-side-by-side button,.ideas-side-by-side a,.ideas-card-compare button,.ideas-card-compare a{display:inline-flex;align-items:center;min-height:44px;background:transparent;color:#67384b;border:0;text-underline-offset:3px}
+.ideas-side-by-side button,.ideas-card-compare button{cursor:pointer;padding:0 5px;text-align:left;text-decoration:underline}
+.ideas-compare-copy a{font-weight:650;margin-right:8px}
+.ideas-card-compare button[aria-pressed=true]{color:#fff4ef;background:#4a2633;padding-inline:8px;border-radius:4px;text-decoration:none}
+@media(max-width:850px){.ideas-compare-slots article{grid-template-columns:1fr}}
+@media(max-width:480px){.ideas-compare-copy .ideas-compare-detail{font-size:.79rem}.ideas-card-compare button,.ideas-card-compare a{font-size:.83rem}}
+
+@media (min-width:1100px){
+  #catalog .ideas-controls{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (min-width:651px) and (max-width:1099px){
+  #catalog .ideas-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Keep the selected works together when handing off a comparison. */
+.ideas-compare-tools{display:flex;flex-wrap:wrap;gap:4px 12px}
+#ideasCompare .ideas-compare-tools button[hidden],#ideasCompare .ideas-compare-copy-url[hidden]{display:none}
+#ideasCompare .ideas-compare-copy-url{display:grid;gap:6px;margin:10px 0 0;font-weight:650;color:#5d333b}
+#ideasCompare .ideas-compare-copy-url input{width:100%;min-width:0;min-height:44px;background:#fff9f3;color:#35202a;border:1px solid #987069;border-radius:4px;padding:8px 10px}
+#ideasCompare .ideas-compare-share-status:not(:empty){margin:.5rem 0 0;color:#603243}
+#ideasCompare .ideas-compare-share-status:empty{position:absolute;width:1px;height:1px;overflow:hidden}
+
+/* The shared link still lands immediately before the fallback gallery without JS. */
+#catalog:not(.ideas-enhanced) .ideas-side-by-side:target{display:block;position:relative;height:0;min-height:0;margin:0;padding:0;border:0;overflow:hidden}
+#catalog:not(.ideas-enhanced) .ideas-side-by-side:target>*{display:none}
+
+/* Editorial comparisons reuse exact photos, without loading another set of thumbnails. */
+.ideas-curated{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:0 0 16px;padding:8px 14px;border:1px solid #d5beb6;background:#fff9f3;color:#4a2633}
+.ideas-curated strong{font:400 1.15rem/1.2 var(--serif)}
+.ideas-curated a{display:inline-flex;align-items:center;min-height:44px;color:#603243;text-underline-offset:3px}
+#catalog:not(.ideas-enhanced) .ideas-curated{display:none}
+@media(max-width:480px){.ideas-curated{display:grid;gap:0}.ideas-curated strong{padding:5px 0}}
+
+#ideasCompareBack[hidden]{display:none}
+
+/* A single comparison photo does not need an empty second column on a phone. */
+@media(max-width:480px){
+ .ideas-side-by-side[data-filled="1"] .ideas-compare-slots{grid-template-columns:minmax(0,1fr)}
+ .ideas-side-by-side[data-filled="1"] .ideas-compare-slots article{grid-template-columns:minmax(0,35%) minmax(0,1fr)}
+ .ideas-side-by-side[data-filled="1"] .ideas-compare-slots img{aspect-ratio:auto;object-fit:contain;align-self:start}
+}
+
+/* Photo-first folio: visible two-state choices, native disclosure for secondary actions. */
+#catalog svg.folio-icon{display:inline-block;width:20px;height:20px;vertical-align:middle;flex:none}
+.folio-card-tools{display:flex;align-items:flex-start;gap:4px 10px;flex-wrap:wrap}
+.folio-details{max-width:100%;margin:0}
+.folio-secondary{padding:10px 0}
+.folio-secondary .idea-actions{margin-top:8px}
+.folio-compare-actions{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.folio-compare-bio{margin-top:2px}
+.folio-compare-bio summary,.folio-pair-tools summary{cursor:pointer;min-height:44px;align-content:center;color:#64364a}
+.folio-pair-tools[hidden]{display:none}
+@media(min-width:681px){.folio-pair-tools>summary{display:none}.folio-pair-tools>.ideas-compare-tools{display:flex}}
+@media(max-width:680px){
+ #catalog .ideas-grid:not([data-photo-target]){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;align-items:start}
+ #catalog .ideas-enhanced .ideas-grid{align-items:start}
+ #catalog #cards>.idea{position:relative;min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+ #catalog #cards>.idea .preview{border-radius:8px;aspect-ratio:4/4.7;background:#e8d9d2;overflow:hidden}
+ #catalog #cards>.idea .preview img{object-fit:cover}
+ #catalog #cards .idea-body{padding:7px 0 0}
+ #catalog #cards .idea-body h3{margin:0 2px 3px;min-height:2.25em;font:400 clamp(15px,4.2vw,18px)/1.125 var(--serif);overflow-wrap:anywhere}
+ #catalog #cards .folio-card-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;border-top:1px solid #d8c6bc}
+ #catalog #cards .ideas-card-compare{display:contents}
+ #catalog #cards .folio-card-tools :is(button,summary){display:grid;place-items:center;min-height:44px;min-width:44px;width:100%;padding:0;margin:0;color:#663a49;background:transparent;border:0;border-radius:5px;text-decoration:none}
+ #catalog #cards .folio-card-tools :is(button,summary)[aria-pressed=true],#catalog #cards .folio-card-tools details[open]>summary{color:#5d263d;background:#ecdbd5}
+ #catalog #cards .folio-card-tools .idea-favorite[aria-pressed=true] svg{fill:currentColor}
+ #catalog #cards .folio-card-tools .folio-control-label,.folio-compare-actions button .folio-control-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #catalog #cards .folio-details{display:contents}
+ #catalog #cards .folio-details>summary{grid-column:3;grid-row:1;list-style:none}
+ #catalog #cards .folio-details>summary::-webkit-details-marker{display:none}
+ #catalog #cards .folio-secondary{grid-column:1/-1;background:#fff9f3;padding:10px 9px;border-radius:0 0 7px 7px}
+ #catalog #cards .folio-details:not([open]) .folio-secondary{display:none}
+ #catalog #cards .folio-secondary a{display:flex;align-items:center;min-height:44px;color:#693046;overflow-wrap:anywhere}
+ #catalog #cards .folio-secondary .idea-actions{display:block}
+ #catalog #cards .ideas-card-compare>a:not([hidden]){position:absolute;top:auto;bottom:calc(100% + 50px);left:6px;min-height:44px;padding:0 9px;color:#fff4ef;background:#4a2633;border-radius:24px;font-weight:650;font-size:.73rem;text-decoration:none;z-index:1}
+ #catalog #cards .ideas-card-compare>a[hidden]{display:none}
+ #catalog .ideas-side-by-side{padding:16px 0 6px;border:0;border-top:1px solid #b99698;background:transparent;margin:0 0 18px}
+ #catalog .ideas-compare-head{display:block}
+ #catalog .ideas-compare-head .eyebrow{display:none}
+ #catalog .ideas-compare-head h3{margin:0 0 4px;font-size:clamp(23px,6.6vw,29px)}
+ #catalog .ideas-side-by-side #ideasCompareStatus{font-size:.875rem;line-height:1.35;margin-top:3px}
+ #catalog .folio-pair-tools>summary{font-size:.84rem;margin:0}
+ #catalog .folio-pair-tools .ideas-compare-tools{gap:0 9px}
+ #catalog .ideas-compare-slots{gap:10px;margin-top:12px}
+ #catalog .ideas-compare-slots article{border:0;background:transparent;overflow:visible}
+ #catalog .ideas-compare-slots img{border-radius:7px;aspect-ratio:4/5}
+ #catalog .ideas-compare-copy{padding:7px 1px 0}
+ #catalog .ideas-compare-copy h4{margin:0 0 4px;line-height:1.12;font-size:clamp(15px,4.3vw,20px)}
+ #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-copy h4{min-height:2.24em}
+ #catalog .ideas-compare-copy .ideas-compare-meta{margin:0;font-size:.75rem;line-height:1.22}
+ #catalog .ideas-compare-copy a{margin:0;font-size:.8rem}
+ #catalog .folio-compare-actions button{width:44px;justify-content:center;flex:none}
+ #catalog .folio-compare-bio summary{font-size:.78rem}
+ #catalog .ideas-side-by-side[data-filled="1"] .ideas-compare-slots{grid-template-columns:1fr}
+ #catalog .ideas-side-by-side[data-filled="1"] .ideas-compare-slots article{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px}
+ #catalog .ideas-side-by-side[data-filled="1"] .ideas-compare-slots img{aspect-ratio:auto;object-fit:contain}
+}
+.folio-compare-legend{display:inline-flex;align-items:center;gap:4px;font-weight:650;color:#603243}
+.ideas-side-by-side:focus:not(:focus-visible){outline:none}
+@media(max-width:680px){
+ #catalog #cards .folio-details{display:block;position:static;grid-column:1/-1;min-width:0;width:100%}
+ #catalog #cards .folio-details>summary{position:absolute;inset:0 0 auto auto;width:33.333%}
+ #catalog #cards .folio-secondary{width:100%;min-width:0}
+ #catalog #cards .folio-secondary .tag{white-space:normal;overflow-wrap:anywhere}
+}
+
+@media(max-width:680px){
+ #catalog .ideas-editorial-shot>span{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Comparison action is readable in place; pair images retain full framing. */
+@media(max-width:680px){
+ #catalog #cards .folio-card-tools{grid-template-columns:minmax(48px,1.12fr) repeat(2,minmax(44px,1fr))}
+ #catalog #cards .folio-details>summary{width:max(44px,calc((100% - 48px)/2));max-width:32%}
+ #catalog #cards .folio-card-tools button[data-idea-compare]{align-content:center;justify-items:center;gap:1px}
+ #catalog #cards .folio-card-tools button[data-idea-compare] .folio-icon{width:17px;height:17px}
+ #catalog #cards .folio-card-tools button[data-idea-compare] .folio-control-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:10px;line-height:1.15;font-weight:650}
+ #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-slots img{object-fit:contain;background:#eaddd6}
+}
+
+@media(min-width:900px){
+ #catalog #cards:not([data-photo-target])>.idea>.preview{aspect-ratio:3/4;background:#eae0d7}
+ #catalog #cards:not([data-photo-target])>.idea>.preview>img{object-fit:contain;object-position:center}
+ #catalog #cards:not([data-photo-target])>.idea>.idea-body>.folio-card-tools{margin-block-start:auto}
+}

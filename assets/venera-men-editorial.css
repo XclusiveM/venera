@@ -1,0 +1,35 @@
+/* Two male-service pages; not loaded on other routes. */
+.men-editorial-pages .men-hero-editorial{padding-block:clamp(24px,4.2vw,58px)}
+.men-editorial-pages .men-hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,4.8vw,64px)}
+.men-editorial-pages .men-hero-copy h1{max-width:16ch;margin-block:0 .45em}
+.men-editorial-pages .men-hero-copy h1 em{display:block;color:#e6c49c;font-size:.57em;line-height:1.15;font-style:normal;letter-spacing:0;margin-top:.32em}
+.men-editorial-pages .men-hero-copy .lead{max-width:39ch;margin-block:0 .8em}
+.men-editorial-pages .men-place{display:flex;flex-wrap:wrap;column-gap:12px;align-items:center;margin-block:0 12px}
+.men-editorial-pages .men-place a{display:inline-flex;align-items:center;min-height:44px;color:#ffe1b9;text-underline-offset:.2em}
+.men-editorial-pages .men-hero-copy .actions{gap:8px;margin-block:0}
+.men-editorial-pages .men-hero-copy .actions .btn{min-height:44px;white-space:normal;text-align:center}
+.men-editorial-pages .men-hero-media{border-radius:8px;box-shadow:none}
+.men-editorial-pages .men-hero-media figcaption{letter-spacing:0;line-height:1.45}
+.men-editorial-pages .men-care-note{background:transparent;border:0;border-left:1px solid #aa8b64;border-radius:0;padding:16px 0 16px clamp(18px,3vw,42px)}
+.men-editorial-pages .men-care-note ul{padding-top:.75rem;margin-top:.75rem}
+.men-editorial-pages :is(.men-editorial-guide,.men-editorial-rates){padding-block:clamp(30px,5.6vw,74px)}
+.men-editorial-pages .men-editorial-rates .grid-2{align-items:start}
+.men-editorial-pages .men-editorial-rates h3{margin-top:0;font:400 clamp(1.45rem,2.4vw,2rem)/1.2 var(--display, Georgia, serif)}
+.men-editorial-pages :is(.men-treatment-lines,.men-first-visit-notes){border-top:1px solid var(--border-hairline,#d9cbc3)}
+.men-editorial-pages .men-treatment-lines article{padding:16px 0;border-bottom:1px solid var(--border-hairline,#d9cbc3)}
+.men-editorial-pages .men-treatment-lines article h3{margin:0 0 .35em;font-size:1.25rem}
+.men-editorial-pages .men-treatment-lines article p{margin:0;max-width:54ch}
+.men-editorial-pages .men-treatment-lines article a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.men-editorial-pages .men-care-caution{margin:20px 0 0;padding-inline-start:14px;border-inline-start:2px solid #b68b65;max-width:66ch}
+.men-editorial-pages .men-first-visit-notes details{border-bottom:1px solid var(--border-hairline,#d9cbc3)}
+.men-editorial-pages .men-first-visit-notes summary{padding:12px 0;min-height:44px;font-weight:650;cursor:pointer}
+.men-editorial-pages .men-first-visit-notes p{margin:0;padding-bottom:14px;max-width:64ch}
+@media(min-width:861px){
+ .men-editorial-pages .men-treatment-lines article{display:grid;grid-template-columns:minmax(180px,.35fr) minmax(0,1fr);align-items:baseline;column-gap:24px}
+ .men-editorial-pages .men-treatment-lines article a{grid-column:2;justify-self:start}
+}
+@media(max-width:860px){
+ .men-editorial-pages .men-hero-grid{grid-template-columns:minmax(0,1fr)}
+ .men-editorial-pages .men-care-note{padding:0 0 0 14px}
+ .men-editorial-pages .men-care-note h2{font-size:clamp(1.25rem,5vw,1.65rem)}
+}

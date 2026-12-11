@@ -1,0 +1,22 @@
+/* Quiet secondary links under real service photographs; booking remains the hero CTA. */
+figcaption.service-real-photo-caption{display:flex;flex-direction:column;align-items:flex-start}
+.service-real-photo-caption a{
+  display:inline-flex;align-items:center;gap:.24em;min-height:44px;
+  max-width:100%;font-size:.875rem;line-height:1.28;font-weight:600;
+  color:#73312e;text-decoration:underline;text-underline-offset:.2em;
+}
+.arch-diptych .service-real-photo-caption a{color:#f7d8c6}
+.service-real-photo-caption a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+@media(max-width:860px){
+  :is(body[data-journal-edition="atelier"],body[data-journal-edition="care"]) .service-hero-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  :is(body[data-journal-edition="atelier"],body[data-journal-edition="care"]) .service-hero-grid h1{
+    overflow-wrap:normal;
+    hyphens:manual;
+  }
+}
+
+/* In the two-column service layout, the visit note need not match the height of the tips. */
+@media (min-width:900px){.grid-2 > .service-repeat-card{align-self:start}}

@@ -1,0 +1,206 @@
+/* Studio journey 02: одна навигация, фото и выбор работают вместе. */
+.vj-look-rail{margin:16px 0 24px;padding-top:12px;border-top:1px solid #c9c1b6;color:#141922}
+.vj-look-rail>.eyebrow{font-size:.72rem;color:#70463e;margin-bottom:8px;letter-spacing:.13em}
+.vj-look-rail>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.vj-look-rail a{min-width:0;display:grid;align-content:stretch;min-height:54px;border:1px solid #d5ccc2;background:#fffdf9;border-radius:4px;text-decoration:none;color:#141922;overflow:hidden}
+.vj-look-rail a[aria-current]{background:#141922;color:#fffdf9;border-color:#141922}
+.vj-look-copy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 7px;align-content:start;padding:9px 10px}
+.vj-look-copy .vj-index{color:#8d382e;font-size:11px;font-weight:720;line-height:1.55}.vj-look-copy strong{font-size:.97rem;line-height:1.2}.vj-look-copy small{grid-column:2;font-size:.75rem;line-height:1.25;color:#52535b}
+.vj-look-rail a[aria-current] :is(.vj-index,small){color:#fbd6cc}
+.vj-look-editorial{padding-top:14px}.vj-look-editorial a{grid-template-rows:auto 1fr}.vj-look-art{display:block;position:relative;overflow:hidden;background:#272b35;aspect-ratio:1.95}
+.vj-look-art img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.vj-appointment-graphic{display:grid;place-items:center;width:100%;height:100%;background:#272b35;color:#f4cfc3}.vj-appointment-graphic svg{width:42px}
+#vjTryWork:not([hidden]){display:inline-flex!important;align-items:center;min-height:44px;background:#ff6353;color:#141922;padding:7px 10px;margin:6px 6px 5px 0;border-radius:3px;font-weight:750;text-decoration:none}
+.vj-inspiration:not([hidden]){display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;padding:12px;background:#fffdf9;border:1px solid #c9c1b6;border-radius:6px;margin:14px 0;color:#141922}
+.vj-inspiration img{width:76px;height:84px;object-fit:cover;border-radius:4px}.vj-inspiration h3,.vj-inspiration p{margin:0 0 5px}.vj-inspiration p{font-size:.86rem}
+@media(max-width:640px){.vj-look-rail>div{grid-template-columns:repeat(2,minmax(0,1fr))}.vj-look-copy strong{font-size:.91rem}.vj-look-art{aspect-ratio:2.55}}
+
+/* VENERA · iPhone feedback: color, care, reviews. */
+#tryon .editorial-media{grid-template-columns:minmax(0,1fr);max-width:100%}
+#tryon .editorial-figure-frame{aspect-ratio:5/4;border-radius:14px}
+#tryon .editorial-media img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 55%}
+#tryon .editorial-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#tryon .editorial-swatch{display:grid;place-items:center;gap:6px;min-width:0;width:100%;height:auto;min-height:60px;background:transparent;border:0;border-radius:8px;box-shadow:none;padding:4px 0;color:#141922}
+#tryon .editorial-swatch:hover{transform:none}
+#tryon .vj-tone-dot{width:clamp(24px,8vw,37px);aspect-ratio:1;border-radius:50%;background:var(--swatch-color);border:2px solid #fffdf9;box-shadow:0 0 0 1px #91847c}
+#tryon .editorial-swatch[aria-pressed=true] .vj-tone-dot{box-shadow:0 0 0 2px #87382d}
+#tryon .editorial-swatch[aria-pressed=true] .vj-tone-name{font-weight:750;color:#87382d}
+#tryon .vj-tone-name{font-size:clamp(10px,2.7vw,12px);white-space:nowrap;line-height:1.2}
+@media(max-width:700px){
+ #podo .foot-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
+ #podo .foot-choices .podo-card{padding:16px;margin:0 0 4px;border-left:3px solid #87382d}
+ #podo .foot-choices .podo-card h3{margin:0 0 8px;line-height:1.15}
+ #reviews #reviewsGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #reviews .review-featured{padding:8px 0 8px 14px;gap:12px}
+ #reviews .review-featured blockquote{font-size:clamp(18px,5vw,22px);line-height:1.44}
+ #reviews .reviews-stream{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:6px;padding:0;overflow:visible}
+ #reviews .reviews-stream::after{display:none;content:none}
+ #reviews .review-stream-item{padding:11px 0;border:0;border-bottom:1px solid #ded5ce;border-radius:0;background:transparent}
+ #reviews .review-editorial-meta a{margin-left:0}
+}
+
+#podo .podo-card .meta[hidden],#podo .podo-quote-note[hidden]{display:none!important}
+#podo .podo-quote-note{margin:12px 0 16px;padding:10px 12px;border-radius:8px;background:#f4ece6;font-size:14px;line-height:1.5;color:#4e4b46}
+#podo .podo-card .meta{flex-wrap:wrap;gap:12px 22px}
+
+/* The Lookbook opens with photographs, not a second menu. */
+#gallery-intro{padding-block:clamp(22px,5vw,56px)}
+#gallery-intro .folio-page-head{margin-bottom:14px}
+#gallery-intro .folio-page-head .crumbs{margin-bottom:12px}
+#gallery-intro .folio-page-head p.lead{margin-bottom:12px}
+.vj-gallery-cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;position:relative;overflow:hidden;border-radius:12px;max-width:760px;margin-top:12px;background:#141922;color:#fff;text-decoration:none}
+.vj-gallery-cover img{display:block;width:100%;height:clamp(142px,28vw,250px);object-fit:cover;object-position:center 55%;border:0}
+.vj-gallery-cover span{position:absolute;left:10px;bottom:10px;background:#141922;color:#fff;padding:9px 12px;border-radius:5px;font-size:13px;font-weight:650}
+.vj-gallery-next{margin-block:24px 36px}
+#gallery-photos{scroll-margin-top:85px}
+
+.vj-look-options{border-top:1px solid #796573;padding:10px 0;margin-top:8px}.vj-look-options summary{display:list-item;min-height:44px;padding:11px 0;cursor:pointer;font-weight:650}.vj-look-options .note,.vj-saved-looks small{color:#edddd9}.vj-saved-looks{list-style:none;padding:0;display:grid;gap:8px}.vj-saved-looks li{border:1px solid #796573;padding:6px 12px;border-radius:8px}.vj-saved-looks a{display:flex;align-items:center;min-height:44px;color:#fff4ea;text-underline-offset:3px}.vj-saved-looks small{display:block;padding-bottom:6px}
+
+#tryon .editorial-swatches{grid-template-columns:repeat(6,minmax(0,1fr))}
+#tryon .vj-compare-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
+#tryon .vj-compare-tools button{min-height:44px}
+#tryon .vj-compare-tools [hidden],#tryon .vj-compare-figure[hidden]{display:none!important}
+#tryon #vjCompareStatus:not(:empty){width:100%;margin:0;color:#4d535e}
+#tryon .editorial-media.vj-is-comparing{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+@media(max-width:540px){#tryon .editorial-swatches{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#color-photos,#color-ideas{scroll-margin-top:94px}
+.vj-color-paths{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 12px}
+.vj-color-paths a{display:inline-flex;align-items:center;min-height:44px;color:#84382f;font-weight:650;text-underline-offset:3px}
+.vj-color-ideas{margin-top:clamp(28px,5vw,60px);padding-top:20px;border-top:1px solid #d6cec5}
+.vj-color-ideas p{max-width:65ch;color:#4d535e}
+.vj-ideas-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vj-idea-list{display:grid;gap:8px}
+.vj-idea-card{display:flex;align-items:center;gap:13px;padding:12px;min-height:65px;min-width:0;background:#fffdf9;border:1px solid #d6cec5;border-radius:10px;color:#141922;text-decoration:none}
+.vj-idea-card strong,.vj-idea-card small,.vj-idea-card b{display:block}
+.vj-idea-card small{margin:3px 0;color:#4d535e;line-height:1.35}
+.vj-idea-card b{font-size:.875rem;color:#84382f;text-underline-offset:3px;text-decoration:underline}
+.vj-idea-sample{display:block;position:relative;overflow:hidden;flex:0 0 30px;height:44px;border-radius:16px 16px 10px 10px;background:var(--idea);border:1px solid #887476;box-shadow:inset 4px 0 7px #fff3}
+.vj-idea-sample[data-accent="microfrench"]{border-top:5px solid white}
+.vj-idea-sample[data-finish="chrome"]{background:linear-gradient(115deg,#66697b,var(--idea) 40%,#fff 49%,var(--idea) 57%,#737487)}
+.vj-idea-sample[data-finish="pearl"]{background:linear-gradient(140deg,#d9ccd8,var(--idea),#fff6f5,#eee1ee)}
+.vj-idea-sample[data-finish="magnetic"]{background:linear-gradient(150deg,#361f36,var(--idea) 36%,#c07197 48%,var(--idea) 63%,#31182d)}
+@media(max-width:670px){.vj-ideas-groups{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+.vj-design-intro{margin-bottom:18px}
+.vj-design-intro h2{margin:5px 0 8px}
+.vj-design-intro p{max-width:60ch;margin:0}
+.vj-design-workspace{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(16px,4vw,36px);margin-bottom:20px}
+.vj-design-stage{background:#fffaf6;border:1px solid #d6cec5;border-radius:12px;overflow:hidden;min-width:0}
+.vj-design-view{position:relative;display:grid;place-items:center;min-height:0;background:#f5ebe4}
+.vj-design-view :is(canvas,img){display:block;width:100%;height:auto;max-height:490px;object-fit:contain}
+.vj-design-view #vjDesignOriginal{position:absolute;inset:0;height:100%}
+.vj-design-view #vjDesignOriginal[hidden],.vj-design-panel[hidden]{display:none!important}
+.vj-design-caption{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:4px 10px;font-size:13px;font-weight:650;color:#141922}
+.vj-design-caption button{min-height:44px;white-space:nowrap}
+.vj-design-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border:1px solid #d6cec5;border-radius:9px;background:#eeeae4}
+.vj-design-tab{min-height:44px;padding:5px 2px;border:0;border-radius:6px;color:#141922;background:transparent;font:650 clamp(11px,3vw,15px) system-ui;cursor:pointer}
+.vj-design-tab[aria-pressed=true]{color:#fff8f1;background:#141922}
+.vj-design-panel{padding-block:12px;min-width:0}
+.vj-design-panel .preview-fields{margin:5px 0}
+.vj-design-panel .shade-library-grouped{margin:0}
+.vj-design-panel .shape-pick-btn{min-height:52px}
+.vj-design-cta a{min-height:44px;text-align:center;justify-content:center;white-space:normal}
+.vj-design-next{margin-top:24px}
+@media(max-width:700px){
+ .vj-design-workspace{grid-template-columns:minmax(0,1fr);gap:10px}
+ .vj-design-view :is(canvas,img){max-height:clamp(138px,29svh,240px)}
+ .vj-design-cta a{width:100%}
+}
+@media(max-width:800px) and (min-height:700px){
+ .vj-design-stage{position:sticky;top:calc(var(--top-height,60px) + 3px);z-index:2}
+}
+
+.vj-design-error{padding:9px 10px;margin:0;color:#84382f;font-size:13px}.vj-design-error[hidden]{display:none}.vj-design-schedule{margin-bottom:20px}.vj-design-schedule summary{min-height:44px;font-weight:650;padding:10px 0;cursor:pointer}
+
+/* Лаковая проба: свет и цвет фото не меняются при смене интерфейса. */
+#vjLacquerStage{background:#fffcf5;border:1px solid #cfc0b6;box-shadow:0 12px 35px #3b251615}
+.vj-lacquer-masthead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:11px;letter-spacing:.085em;font-weight:750;color:#5e3540;border-bottom:1px solid #dfcec3}
+.vj-lacquer-label{display:flex;align-items:center;gap:9px;min-width:0}
+.vj-lacquer-label span:nth-child(2){min-width:0}
+#vjLacquerDot{display:block;width:27px;height:27px;border:1px solid #7e6067;border-radius:50%;flex:none;box-shadow:inset 4px 3px 8px #fff3}
+.vj-lacquer-label strong,.vj-lacquer-label small{display:block;min-width:0;overflow-wrap:anywhere}
+.vj-lacquer-label strong{font:650 clamp(14px,2.4vw,20px) system-ui}
+.vj-lacquer-label small{font-size:11px;color:#504652}
+.vj-lacquer-jump{display:flex;align-items:center;min-height:44px;text-align:right;font-size:12px;color:#84382f;text-underline-offset:3px}
+.vj-lacquer-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 8px 8px}
+.vj-lacquer-tools button{border:1px solid #d6c6bd;border-radius:6px;min-height:44px;font:650 clamp(10px,2.7vw,13px) system-ui;background:#f9eee8;color:#2e1d23;padding:4px 1px;cursor:pointer}
+.vj-lacquer-tools button[aria-pressed=true]{background:#573449;color:#fff4ea}
+.vj-lacquer-tools button:disabled{opacity:.52}
+#vjSampleImage{position:absolute;inset:0;height:100%}
+#vjSampleImage[hidden],.vj-design-panel label[hidden]{display:none!important}
+.vj-quick-setting{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.vj-quick-setting strong{width:100%;margin-bottom:3px}
+.vj-quick-setting button{padding-inline:10px;border:1px solid #d6c6bd;background:#fffaf6}
+#tryon .shade-pill[aria-pressed=true] .shade-nail{outline:2px solid #6c3b4c;outline-offset:3px}
+#tryon .shade-pill[aria-pressed=true]{font-weight:750}
+@media(min-width:801px){
+ .vj-design-workspace{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+ .vj-design-stage{position:sticky;top:calc(var(--top-height,60px) + 10px)}
+}
+@media(max-width:800px) and (min-height:645px){
+ .vj-design-stage{position:sticky;top:calc(var(--top-height,60px) + 3px);z-index:2}
+ .vj-design-view :is(canvas,img){max-height:clamp(136px,27svh,228px)}
+}
+/* Compact touch screens: keep controls below the stage, never underneath it. */
+#tryon:has(.vj-design-workspace){scroll-margin-top:58px}
+@media(max-width:800px){
+ #vjLacquerStage{position:relative;top:auto;z-index:auto}
+ .vj-design-intro{margin-bottom:10px}
+ .vj-design-intro p{font-size:.92rem;line-height:1.45}
+}
+
+/* Result-first stage: crop the composite, not the hand, to keep polish aligned. */
+.vj-stage-compare{border-top:1px solid #e6d9d0}
+.vj-stage-compare summary{padding:10px 12px;min-height:44px;font-size:13px;font-weight:650;color:#5e3540;cursor:pointer}
+.vj-zoom-trigger{gap:5px;border:0;background:transparent;padding:4px 6px;font-weight:700;font-family:inherit;white-space:nowrap;cursor:pointer}
+.vj-zoom-trigger:disabled{opacity:.55;cursor:default}
+.vj-zoom-dialog{box-sizing:border-box;width:min(760px,calc(100% - 24px));max-width:none;max-height:92dvh;border:1px solid #cfc0b6;border-radius:12px;padding:12px;background:#fffaf6;color:#141922;overflow:auto}
+.vj-zoom-dialog::backdrop{background:#141922b8}
+.vj-zoom-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 0 8px}
+.vj-zoom-dialog header h2{margin:0;font:400 clamp(23px,6vw,32px) Georgia,serif}
+.vj-zoom-dialog header p{margin:3px 0 0;font-size:13px;color:#504652}
+.vj-zoom-dialog button{min-width:44px;min-height:44px;border:1px solid #9a8175;border-radius:50%;background:#fffaf6;color:#141922;font-size:24px;line-height:1;cursor:pointer}
+.vj-zoom-dialog canvas{display:block;width:100%;height:auto;max-height:74dvh;object-fit:contain;background:#f1e4d8;border-radius:6px}
+.vj-zoom-note{font-size:12px;color:#504652;margin:8px 0 0}
+@media(max-width:800px){
+ #tryon .vj-lacquer-masthead{display:none}
+ #tryon .vj-design-view{height:clamp(224px,67vw,278px);overflow:hidden}
+ #tryon .vj-design-view :is(#nailCanvas,#vjDesignOriginal,#vjSampleImage){
+  position:absolute;inset:auto;left:50%;top:-3%;width:118%;height:auto;max-height:none;max-width:none;
+  transform:translateX(-50%);object-fit:fill;
+ }
+ #tryon .vj-design-caption{padding-inline:9px}
+}
+
+@media(max-width:800px){
+ .vj-zoom-dialog{width:calc(100% - 6px);max-height:96dvh;padding:9px}
+}
+@media(max-width:380px){
+ #tryon .vj-design-intro .eyebrow{display:none}
+}
+
+/* The page already reserves space for the sticky header. */
+#tryon:target:has(.vj-design-workspace){scroll-margin-top:0;padding-block-start:clamp(22px,3vw,34px)}
+
+@media(max-width:640px){
+ .vj-look-copy :is(strong,small){overflow-wrap:anywhere}
+}
+
+@media(max-width:680px){
+ #color-photos .editorial-swatch .vj-tone-name{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+ #tryon #color-comparison{scroll-margin-top:94px}
+ #tryon #color-comparison.vj-is-comparing .editorial-figure-frame{aspect-ratio:3/4;background:#eaddd6}
+ #tryon #color-comparison.vj-is-comparing img{object-fit:contain;object-position:center}
+}
+
+/* The mobile deep link should introduce the preview once and show controls sooner. */
+@media(max-width:600px){
+ #tryon:target:has(.vj-design-workspace){padding-block-start:8px}
+ #tryon .vj-design-intro{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+ #tryon .vj-design-intro :is(.eyebrow,p:not(.venera-virtual-note)){display:none}
+ #tryon .vj-design-intro h2{order:-1;margin:0}
+ #tryon .vj-design-intro .venera-virtual-note{font-size:.875rem;line-height:1.35;text-wrap:pretty}
+}

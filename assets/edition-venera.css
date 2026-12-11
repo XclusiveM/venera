@@ -1,0 +1,32 @@
+/* VENERA EDITION: visual layer only; original controls, photos, and routes preserved. */
+body{--bg-canvas:#f8f2ed;--bg-surface:#fffdf9;--bg-subtle:#efe5df;--bg-tint:#f5e4e9;--bg-dark:#311b2a;--bg-dark-2:#3e2336;--accent:#791b46;--accent-hover:#581335;--accent-soft:#eeb1c8;--header-cta-bg:#f3e0e8;--border-hairline:#dacbc5;--border-control:#8d657b;--radius-editorial:4px;--radius-card:12px}
+.top{border-bottom:1px solid rgba(255,244,246,.16)} 
+.home-hero{position:relative;background:#f8f2ed;border-bottom:1px solid var(--border-hairline)}
+.home-hero .hero-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(34px,6vw,90px);align-items:center}
+.home-hero .hero-copy{position:relative}
+.home-hero .hero-location{color:var(--accent);font-size:12px;letter-spacing:.13em}
+.home-hero h1{font-family:Georgia,var(--font-display),serif;font-size:clamp(46px,6.6vw,93px);line-height:.95;letter-spacing:-.07em;margin:12px 0 18px;font-weight:400;text-wrap:initial}
+.home-hero h1 em{display:block;color:#791b46;font-size:.57em;line-height:1.04;font-style:italic;letter-spacing:-.055em}
+.home-hero .lead{max-width:37ch;margin-bottom:16px}
+.home-hero .hero-meta{margin:0 0 18px;padding-block:10px}
+.home-hero .hero-photo-main .hero-photo{border-radius:46% 46% 3px 3px / 23% 23% 3px 3px}
+.home-hero .hero-photo-accent .hero-photo{border-radius:3px}
+.home-hero .hero-photo-caption{font-size:13px;border-bottom:1px solid var(--border-hairline)}
+.home-hero .hero-primary{border-radius:7px}
+.quick-prices{border-bottom:1px solid var(--border-hairline)}
+.folio-heading :is(h2,h3),.section-head :is(h2,h3){font-family:Georgia,var(--font-display),serif;letter-spacing:-.048em}
+.folio-card{border:1px solid var(--border-hairline);border-radius:var(--radius-editorial);overflow:hidden}
+.route-tabs .route-tab{border-color:var(--border-control)}
+.map-box{border-color:var(--border-control)}
+@media(max-width:899px){
+  .home-hero .hero-grid{grid-template-columns:1fr;gap:14px}
+  .home-hero{padding-block:17px 22px}
+  .home-hero .hero-location{margin-bottom:7px}
+  .home-hero h1{font-size:clamp(40px,11vw,61px);margin:7px 0 10px}
+  .home-hero h1 em{font-size:.64em}
+  .home-hero .lead{margin:0 0 8px;line-height:1.4}
+  .home-hero .hero-meta{margin:0 0 12px;padding-block:7px}
+  .home-hero .hero-photo-main .hero-photo{border-radius:32% 32% 3px 3px / 24% 24% 3px 3px}
+}
+@media(min-width:900px){.home-hero{padding-block:clamp(36px,5.6vw,82px)}}
+

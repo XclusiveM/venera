@@ -1,0 +1,67 @@
+/* VENERA / journal editorial v1. Scoped to article or journal. */
+.journal-standalone .vj-article{--vj-ink:#28232a;--vj-muted:#665d62;--vj-line:#d8cbc3;--vj-paper:#fbf6f0;--vj-accent:#823d42;max-width:1080px;margin-inline:auto;color:var(--vj-ink);overflow-wrap:anywhere}
+.vj-article .vj-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,60px);align-items:center;margin-bottom:clamp(22px,4vw,46px);padding-bottom:clamp(16px,3vw,32px);border-bottom:1px solid var(--vj-line)}
+.vj-article .vj-hero>header,.vj-article .vj-hero>figure{min-width:0;margin:0}
+.vj-article .vj-hero h1{font-size:clamp(2rem,4.1vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:.4em 0;max-width:24ch;color:var(--vj-ink)}
+.vj-article .vj-hero .lead{font-size:clamp(1rem,1.45vw,1.22rem);line-height:1.58;color:var(--vj-muted);max-width:45ch;margin:0 0 1rem}
+.vj-article .vj-byline{font-size:.82rem;color:var(--vj-muted);margin:0}
+.vj-article .vj-hero .journal-article-cover img{display:block;width:100%;height:auto;aspect-ratio:16/11;max-height:none;object-fit:cover;background:var(--vj-paper)}
+.vj-article .journal-article-cover figcaption{font-size:.82rem;color:var(--vj-muted);margin:0;padding:9px 12px;line-height:1.45}
+.vj-article .vj-editorial-panel{display:flex;flex-direction:column;justify-content:center;min-height:260px;gap:14px;padding:clamp(24px,4vw,48px);background:#29242c;color:#f8f2ed;border-radius:3px}
+.vj-editorial-panel small{font-size:.75rem;letter-spacing:.14em}.vj-editorial-panel>span{font:400 clamp(2.4rem,4.5vw,4.8rem)/1 Georgia,serif;letter-spacing:-.04em}.vj-editorial-panel p{margin:0;font-size:1rem;color:#e5d6cd;line-height:1.5}
+.vj-article :is(.vj-quick,.vj-toc,.journal-article-body,.vj-sources,.actions,.journal-issue-bridge,.vj-related){width:100%;max-width:730px;margin-inline:auto;box-sizing:border-box}
+.vj-article .vj-quick{padding:18px 22px;background:#efe6dd;border:1px solid var(--vj-line);margin-block:0 24px}.vj-quick p:last-child{font-size:1.05rem;line-height:1.55;margin:.4em 0 0}
+.vj-kicker{font-size:.78rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--vj-accent);margin:0 0 10px}
+.vj-article .vj-toc{border-bottom:1px solid var(--vj-line);padding:0 0 14px;margin-block:0 26px}.vj-toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;list-style:none;margin:0;padding:0}.vj-toc a{display:flex;align-items:center;min-height:44px;color:var(--vj-ink);text-underline-offset:.2em;font-size:.95rem;line-height:1.4;padding-block:4px}
+.vj-article .journal-article-body{font-size:1.0625rem;line-height:1.72;margin-block:0 28px;color:var(--vj-ink)}
+.vj-article .journal-article-body h2{font-size:clamp(1.55rem,2.7vw,2.25rem);line-height:1.17;letter-spacing:-.035em;margin:1.7em 0 .55em;scroll-margin-top:100px}
+.vj-article .journal-article-body p{margin:0 0 1em}.vj-article .journal-article-body a,.vj-article .vj-sources a,.vj-safety-link a{color:var(--vj-accent,#823d42);text-underline-offset:.2em;text-decoration-thickness:1px}
+.vj-article .journal-article-body figure{margin:1.4em auto;max-width:100%}.vj-article .journal-article-body figure img{display:block;max-width:100%;width:auto;height:auto;max-height:540px;object-fit:contain;aspect-ratio:auto;margin-inline:auto;background:#f1ebe4;border-radius:3px}.vj-article .journal-article-body figcaption{max-width:62ch;margin:.7em auto 0;color:var(--vj-muted);font-size:.87rem;line-height:1.5}
+.vj-article .vj-table{margin:1.35em 0 1.65em;width:100%;}.vj-table table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.94rem;line-height:1.48;overflow-wrap:anywhere}.vj-table th,.vj-table td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--vj-line,#d8cbc3);font-weight:400}.vj-table thead th{background:#eee5dd;font-weight:650;color:#30292d}.vj-table tbody th{font-weight:600}.vj-table tbody tr:nth-child(even){background:#fbf6f0}.vj-list{padding-left:1.2em;margin:0 0 1.1em}.vj-list li{padding-left:.2em}
+.vj-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vj-article .vj-sources{border-block:1px solid var(--vj-line);padding:10px 0;margin-block:26px 22px;font-size:.91rem;line-height:1.5}.vj-sources summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600;color:var(--vj-accent)}.vj-sources summary span{color:var(--vj-muted);font-size:.82em}.vj-sources p{color:var(--vj-muted)}.vj-sources ul{padding-left:1.15em}.vj-sources li{margin:.65em 0}.vj-sources li span{display:block;color:var(--vj-muted);font-size:.88em}
+.vj-article .vj-related{border-top:1px solid var(--vj-line);padding-top:22px;margin-top:32px}.vj-related>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vj-related a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px;padding:14px;border:1px solid var(--vj-line);color:var(--vj-ink);font:400 1.14rem/1.35 Georgia,serif;text-decoration:none;background:#f9f3ed}.vj-related a:hover{text-decoration:underline}.vj-related a:focus-visible,.vj-toc a:focus-visible,.vj-sources summary:focus-visible{outline:2px solid #823d42;outline-offset:3px}
+.vj-safety-link{margin-top:16px}
+@media(max-width:740px){.vj-article .vj-hero{grid-template-columns:minmax(0,1fr);gap:18px}.vj-article .vj-hero h1{font-size:clamp(1.9rem,8vw,2.7rem);max-width:100%;line-height:1.09}.vj-article .vj-hero .journal-article-cover img{aspect-ratio:16/10}.vj-article .vj-editorial-panel{min-height:160px;padding:22px}.vj-article .vj-quick{padding:15px 16px}.vj-toc ul{grid-template-columns:1fr;gap:0}.vj-toc a{border-bottom:1px solid #e8ded6}.vj-toc li:last-child a{border-bottom:0}.vj-article .journal-article-body{font-size:1rem;line-height:1.65}.vj-table table{font-size:.9375rem;line-height:1.45}.vj-table th,.vj-table td{padding:10px 7px}.vj-related>div{grid-template-columns:1fr}.vj-article .actions{gap:10px}.vj-article .actions .btn{min-height:44px}.vj-article .journal-article-body h2{scroll-margin-top:88px}}
+@media(max-width:360px){.vj-table th,.vj-table td{padding:9px 6px}}
+
+/* Keep comparisons readable in the article column and allow headings to receive anchor focus. */
+.vj-table tr > :first-child:nth-last-child(2) {
+  width: 42%;
+}
+.vj-article .journal-article-body h2:focus-visible {
+  outline: 2px solid var(--vj-accent);
+  outline-offset: 4px;
+}
+.vj-article .vj-sources a:hover,
+.vj-article .journal-article-body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.vj-table :is(th, td) {
+  hyphens: auto;
+}
+
+.vj-article .journal-article-body .vj-feature-photo {
+  max-width: min(100%, 35.25rem);
+  margin: clamp(20px, 4vw, 36px) auto;
+}
+
+.vj-article .journal-article-body .vj-feature-photo--portrait {
+  max-width: min(100%, 26rem);
+}
+
+.vj-article .journal-article-body .vj-feature-photo--detail {
+  max-width: min(100%, 24rem);
+}
+
+.vj-article .journal-article-body .vj-feature-photo img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 6px;
+}
+
+.vj-article .journal-article-body .vj-feature-photo figcaption {
+  max-width: none;
+}

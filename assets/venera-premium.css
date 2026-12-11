@@ -1,0 +1,270 @@
+/* Refinements to the existing editorial layouts and controls. */
+:root {
+  --vp-ink: #271f26;
+  --vp-accent: #763247;
+  --vp-paper: #fffaf5;
+  --vp-line: #d7c5bd;
+  --vp-tint: #f3e7df;
+}
+
+/* The diptych remains a pair of existing links and photographs. */
+body[data-journal-edition="main"] .home-hero h1 {
+  line-height: .96;
+  letter-spacing: -.045em;
+}
+body[data-journal-edition="main"] .home-hero h1 em {
+  color: var(--vp-accent);
+  letter-spacing: -.038em;
+}
+body[data-journal-edition="main"] .home-hero .hero-photo-caption {
+  font-family: var(--sans);
+  text-underline-offset: .22em;
+}
+body[data-journal-edition="main"] .home-hero .hero-photo-frame:is(:hover, :focus-visible) .hero-photo-caption b {
+  text-decoration: underline;
+}
+@media (min-width: 1000px) {
+  body[data-journal-edition="main"] .home-hero .hero-grid {
+    grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+  body[data-journal-edition="main"] .home-hero .hero-diptych {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  body[data-journal-edition="main"] .home-hero .hero-photo-accent {
+    margin-bottom: clamp(38px, 5vw, 78px);
+  }
+}
+@media (max-width: 600px) {
+  body[data-journal-edition="main"] .home-hero .hero-grid {
+    gap: 13px;
+  }
+  body[data-journal-edition="main"] .home-hero .hero-location {
+    font-size: .705rem;
+    margin-bottom: 8px;
+    letter-spacing: .075em;
+  }
+  body[data-journal-edition="main"] .home-hero h1 {
+    margin-block: 0 9px;
+  }
+  body[data-journal-edition="main"] .home-hero .lead {
+    margin-bottom: 8px;
+  }
+  body[data-journal-edition="main"] .home-hero .hero-meta {
+    margin-bottom: 8px;
+    padding-block: 6px;
+    gap: 3px 11px;
+  }
+}
+
+/* Service names carry the headline; the existing location remains in the heading. */
+body[data-journal-edition] main .page-hero h1:has(.premium-locality) {
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 4.65vw, 4.65rem);
+  line-height: .99;
+  letter-spacing: -.037em;
+  text-wrap: balance;
+}
+.premium-locality {
+  display: block;
+  margin-top: .65em;
+  font: 400 clamp(.95rem, 1.6vw, 1.23rem)/1.3 var(--sans);
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+body[data-journal-edition] .page-hero .service-hero-frame figcaption {
+  border-top: 1px solid var(--vp-line);
+  text-wrap: pretty;
+}
+body[data-journal-edition] .page-hero--arch .service-hero-grid {
+  align-items: center;
+}
+body[data-journal-edition="men"] .men-hero-copy h1 {
+  line-height: .98;
+  letter-spacing: -.046em;
+}
+body[data-journal-edition="men"] .men-hero-copy h1 em {
+  margin-top: .42em;
+  letter-spacing: -.025em;
+}
+body[data-journal-edition="men"] .men-hero-media figcaption {
+  line-height: 1.5;
+}
+body.podo-page .page-hero .lead {
+  max-width: 53ch;
+}
+body.podo-page .page-hero .hero-copy,
+body.podo-page .page-hero > .wrap {
+  min-width: 0;
+}
+@media (max-width: 620px) {
+  body[data-journal-edition] main .page-hero h1:has(.premium-locality) {
+    font-size: clamp(2rem, 9.2vw, 2.85rem);
+    max-width: 17ch;
+  }
+  body[data-journal-edition] main .page-hero h1:has(.premium-locality) + .lead {
+    margin-block: 9px 10px;
+  }
+  body[data-journal-edition="men"] .men-hero-copy h1 {
+    font-size: clamp(2.25rem, 10.1vw, 3.25rem);
+  }
+  body[data-journal-edition="men"] .men-hero-media figcaption {
+    padding: 8px 10px;
+  }
+  body.podo-page .page-hero .actions {
+    gap: 9px;
+  }
+}
+
+/* Use the existing ledger and its 44px information buttons. */
+.rates-page .rate-master table.prices td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.rates-page .rate-master .prices caption {
+  border-block-start: 1px solid var(--vp-line);
+}
+.rates-page .rate-master .price-service-link:focus-visible {
+  outline: 2px solid var(--vp-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  .rates-page .rate-master {
+    padding-inline: 8px;
+  }
+  .rates-page .rate-master table.prices td:last-child {
+    width: 70px;
+    padding-inline-end: 4px;
+  }
+  .rates-page .rate-master .price-jump {
+    column-gap: 13px;
+  }
+  .rates-page .rate-master .prices td > small {
+    color: #5e5156;
+    line-height: 1.38;
+  }
+}
+
+/* Real-photo comparisons retain equal frames and align the actions below them. */
+#catalog .ideas-editorial-shot[data-tone="red"] {
+  box-shadow: none;
+}
+#catalog #cards .idea .preview {
+  background: var(--vp-tint);
+}
+#catalog #ideasCompare[data-filled="2"] .ideas-compare-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#catalog #ideasCompare[data-filled="2"] .folio-compare-actions {
+  margin-top: auto;
+}
+@media (max-width: 600px) {
+  #catalog #cards .folio-card-tools button[data-idea-compare] .folio-control-label {
+    font-size: .69rem;
+  }
+  #catalog .ideas-compare-copy .ideas-compare-meta {
+    font-size: .8125rem;
+    line-height: 1.28;
+  }
+  #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-copy h4 {
+    min-block-size: 2.24em;
+  }
+}
+
+/* Tabs and swatches are UI around the renderer. The stage is unchanged. */
+#tryon .vj-design-controls .vj-design-tab {
+  font: 600 clamp(.72rem, 3.2vw, .92rem)/1.15 var(--sans);
+}
+#tryon .vj-design-controls .vj-design-tab[aria-pressed="true"] {
+  background: #472535;
+}
+#tryon .vj-design-controls .vj-design-tab:focus-visible {
+  outline: 2px solid var(--vp-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 430px) {
+  #tryon .vj-design-panel .shade-library-grouped .shade-library {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #tryon .vj-design-panel .shade-pill {
+    min-block-size: 56px;
+    min-inline-size: 44px;
+    padding-inline: 3px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep human-readable swatch names and ready-made pairs within reach. */
+#color-photos .venera-palette-pairs button {
+  text-align: start;
+}
+#color-photos .editorial-swatch .vj-tone-name {
+  line-height: 1.18;
+}
+@media (max-width: 540px) {
+  #color-photos .venera-palette-pairs > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #color-photos .venera-palette-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The advisor retains the native radio inputs and keyboard behavior. */
+#style-advisor .advisor-form legend {
+  margin-bottom: 8px;
+}
+#style-advisor .advisor-options span {
+  font-family: var(--sans);
+  line-height: 1.24;
+}
+#style-advisor .advisor-options input:checked + span {
+  background: #472535;
+  border-color: #472535;
+}
+@media (max-width: 540px) {
+  #style-advisor .advisor-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #style-advisor .advisor-options span {
+    display: flex;
+    height: 100%;
+    padding: 5px 8px;
+    border-radius: 6px;
+  }
+}
+
+/* Retain a prominent, photo-led issue instead of adding another banner. */
+#journalGrid .journal-issue-feature h3 {
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+#journalFilters button:focus-visible {
+  outline: 2px solid var(--vp-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  #journalGrid .journal-issue-feature .journal-card-body {
+    padding: 14px;
+  }
+  #journalGrid .journal-issue-feature p {
+    line-height: 1.48;
+  }
+}
+
+body[data-journal-edition="care"] .page-hero .premium-care-note {
+  max-width: 57ch;
+  padding: 9px 12px;
+  border: 1px solid var(--vp-line);
+  background: var(--vp-paper);
+  color: #522b32;
+  line-height: 1.45;
+}

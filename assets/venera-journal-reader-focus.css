@@ -1,0 +1,3 @@
+/* Expose the inline article title and return target below the sticky navigation. */
+#journalReader,#journalListWrap{scroll-margin-top:calc(var(--top-height,68px) + 1rem)}
+#journalReaderTitle:focus-visible{outline:2px solid currentColor;outline-offset:4px}

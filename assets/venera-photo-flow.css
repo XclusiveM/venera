@@ -1,0 +1,34 @@
+/* Same-photo handoff, scoped to Ideas and Color Lab. */
+.venera-photo-flow:not([hidden]), .idea-photo-filter:not([hidden]){
+  display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:.75rem 0 1rem;
+  padding:.65rem .85rem;border-inline-start:2px solid #986054;background:#f1e7df;color:#32262b;
+}
+.venera-photo-flow p,.idea-photo-filter p{margin:0;font-size:.86rem}
+.venera-photo-flow a,.idea-photo-filter button{min-height:44px;display:inline-flex;align-items:center}
+.ideas-photo-jump{display:inline-flex;align-items:center;min-height:44px;color:#69333b;text-decoration:underline;text-underline-offset:.2em}
+.ideas-photo-jump:focus-visible,.idea-photo-filter button:focus-visible,.venera-photo-flow a:focus-visible{outline:2px solid #69333b;outline-offset:3px}
+#cards[data-photo-target]{grid-template-columns:minmax(0,1fr);max-width:28rem}
+
+/* A source photo is optional in the estimate, never part of a booking request. */
+.booking-idea-reference:not([hidden]){display:grid;gap:4px;padding:12px 14px;margin:0 0 12px;background:#fbf0e9;border-inline-start:2px solid #986054;color:#35202a}
+.booking-idea-reference p{margin:0;color:#674855;font-size:.88rem}
+.booking-idea-reference-actions{display:flex;flex-wrap:wrap;gap:0 16px}
+.booking-idea-reference-actions :is(a,button){min-height:44px;display:inline-flex;align-items:center;color:#733449;text-decoration:underline;text-underline-offset:3px}
+.booking-idea-reference-actions button{background:transparent;border:0;padding:0;cursor:pointer}
+.booking-idea-reference-actions :is(a,button):focus-visible{outline:2px solid #733449;outline-offset:3px}
+
+#veneraPhotoFlowPair[hidden]{display:none}
+
+.palette-mobile-preview{display:none}
+#color-full-photo{scroll-margin-top:calc(var(--top-height,65px) + 10px)}
+#color-full-photo:focus-visible{outline:2px solid #69333b;outline-offset:3px}
+@media(max-width:600px){
+ #tryon .palette-mobile-preview:not([hidden]){display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:10px;min-height:68px;padding:4px 8px 4px 4px;margin:6px 0 8px;border:1px solid #d5beb6;border-radius:8px;background:#fff9f3;color:#4a2633;text-decoration:none}
+ #tryon .palette-mobile-preview img{display:block;width:62px;height:62px;object-fit:contain;background:#f1e7df;border-radius:5px}
+ .palette-preview-title,.palette-preview-credit,.palette-preview-action{display:block;line-height:1.16}
+ .palette-preview-title{font-size:.875rem;overflow-wrap:anywhere}
+ .palette-preview-credit,.palette-preview-action{font-size:.75rem}
+ .palette-preview-credit{color:#655057}
+ .palette-preview-action{margin-top:3px;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+ .palette-mobile-preview:focus-visible{outline:2px solid #69333b;outline-offset:3px}
+}

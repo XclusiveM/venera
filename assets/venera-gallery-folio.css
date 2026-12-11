@@ -1,0 +1,65 @@
+/* VENERA work portfolio. No global brand or gallery engine changes. */
+#gallery-intro{background:#f1e8e2}
+#gallery-intro .portfolio-editorial-intro{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(22px,6vw,90px);align-items:center}
+#gallery-intro .folio-page-head{margin:0}
+#gallery-intro .folio-page-head h1{max-width:12ch;font-size:clamp(32px,5.25vw,72px);line-height:.99;margin:12px 0 16px}
+#gallery-intro .folio-page-head p.lead{max-width:33ch}
+.portfolio-hero-actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px}
+.portfolio-hero-actions>a:not(.btn){color:#67384b;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.portfolio-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,26px);align-items:start}
+.portfolio-cover{margin:0;min-width:0;background:#fff9f3;color:#312329;border:1px solid #d5c3b9}
+.portfolio-cover:nth-child(2){margin-top:clamp(10px,4vw,48px)}
+.portfolio-cover>a{display:block}
+.portfolio-cover img{display:block;width:100%;height:auto;aspect-ratio:4/4.55;object-fit:cover;object-position:50% 45%}
+.portfolio-cover:nth-child(2) img{object-position:50% 32%}
+.portfolio-cover figcaption{padding:clamp(8px,1.4vw,16px);min-height:63px}
+.portfolio-cover figcaption span,.portfolio-cover figcaption strong{display:block}
+.portfolio-cover figcaption span{color:#684858;font-size:.7rem;line-height:1.24;letter-spacing:.04em}
+.portfolio-cover figcaption strong{font:400 clamp(1.02rem,2vw,1.65rem)/1.12 var(--serif);margin-top:5px}
+#gallery-photos{scroll-margin-top:68px}
+.portfolio-index-heading{margin-bottom:20px}
+.portfolio-index-heading h2{margin-block:5px}
+.portfolio-index-heading p{margin-block:0;color:var(--text-secondary)}
+#gallery-photos .folio-master-filter select{min-height:44px;height:44px;max-width:100%;padding-inline:10px 24px}
+#gallery-photos .folio-filters{margin-inline:0;padding-inline:0;row-gap:8px}
+#gallery-photos .folio-filters [aria-pressed=true]{background:#4a2633;border-color:#4a2633;color:#fff4ef}
+#gallery-photos .folio-full{gap:clamp(13px,2vw,24px)}
+#gallery-photos .folio-full .folio-card{color:inherit;text-decoration:none;background:#fffaf6;border:1px solid #e0d1c7}
+#gallery-photos .folio-full .folio-card[hidden]{display:none}
+#gallery-photos .folio-full .folio-thumb{border:0;border-radius:0;aspect-ratio:4/4.45}
+#gallery-photos .folio-full .folio-card-caption{padding:10px 12px 14px;min-height:70px}
+#gallery-photos .folio-full .folio-card-caption small{font-size:.72rem;color:#684858}
+#gallery-photos .folio-full .folio-card-caption strong{padding-right:0}
+#gallery-intro a:focus-visible,#gallery-photos :is(a,button,select):focus-visible{outline:2px solid #922b4f;outline-offset:3px}
+#portfolioViewer .folio-viewer-caption a{color:#ffded7;line-height:1.25;text-decoration:underline;text-underline-offset:3px;padding-block:4px}
+#portfolioViewer .folio-close:focus-visible,#portfolioViewer .folio-nav:focus-visible{outline-offset:3px}
+@media(max-width:720px){
+ #gallery-intro .portfolio-editorial-intro{grid-template-columns:1fr;gap:18px}
+ #gallery-intro .folio-page-head h1{max-width:none}
+ .portfolio-hero-actions{margin-top:10px}
+ .portfolio-cover:nth-child(2){margin-top:10px}
+ #gallery-photos .folio-full .folio-card-caption{padding-inline:8px}
+}
+#gallery-intro .portfolio-editorial-intro .folio-page-head{display:block;width:100%;max-width:none;min-width:0}
+#gallery-photos .folio-master-filter select{appearance:none;display:inline-block;background-image:linear-gradient(45deg,transparent 50%,#603243 50%),linear-gradient(135deg,#603243 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 13px) center,calc(100% - 8px) center;background-repeat:no-repeat}
+#portfolioViewer #vjTryWork{color:#28151a}
+
+/* Keep failed photo requests out of the visual and accessibility trees. */
+#portfolioViewer #folioImage[hidden]{display:none}
+#portfolioViewer #folioImageStatus{max-width:32ch;margin:0;padding:16px;text-align:center;color:#fff4ed}
+#portfolioViewer #folioImageStatus:empty{position:absolute;width:1px;height:1px;padding:0;overflow:hidden}
+
+/* Two editorial beats: dominant manicure, contrasting pedicure. */
+#gallery-intro .portfolio-covers{grid-template-columns:minmax(0,1.22fr) minmax(0,.88fr)}
+#gallery-intro .portfolio-cover{border-color:#d5beb5;background:#fbf0e9;border-radius:20px;overflow:hidden}
+#gallery-intro .portfolio-cover:nth-child(1) img{aspect-ratio:4/4.7;object-position:50% 50%}
+#gallery-intro .portfolio-cover:nth-child(2) img{aspect-ratio:4/4.35;object-position:54% 37%}
+#gallery-intro .portfolio-cover:nth-child(2){margin-top:clamp(20px,4.2vw,72px)}
+#gallery-intro .portfolio-cover figcaption span{color:#674855}
+@media(max-width:720px){
+ #gallery-intro .portfolio-cover:nth-child(2){margin-top:clamp(13px,5vw,25px)}
+ #gallery-intro .portfolio-cover{border-radius:14px}
+}
+
+#portfolioViewer #folioColorReference[hidden]{display:none}
+#portfolioViewer #folioColorReference:not([hidden]){display:inline-flex;align-items:center;min-height:44px}

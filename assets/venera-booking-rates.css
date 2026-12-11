@@ -1,0 +1,141 @@
+/* VENERA appointment and price ledger. Scope excludes shared header and calculator. */
+.visit-page .visit-hero,.rates-page .page-hero{background:#f1e8e2;color:#292027}
+.visit-page .visit-hero-inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:clamp(18px,5vw,84px)}
+.visit-page .visit-hero h1{max-width:16ch}
+.visit-page .visit-hero .lead,.rates-page .page-hero .lead{max-width:52ch;color:#494049;margin-bottom:0}
+.visit-page .visit-hero .crumbs a,.rates-page .page-hero .crumbs a{color:#763247}
+.visit-page .visit-steps{list-style:none;padding:0;margin:0;border-top:1px solid #cdb8ad;color:#49343b}
+.visit-page .visit-steps li{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #cdb8ad}
+.visit-page .visit-steps li span,.visit-page .visit-path-label{color:#74394a;font-size:.73rem;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
+.visit-page .visit-paths{padding-block:clamp(30px,5vw,72px);background:#faf5f0}
+.visit-page .visit-path-heading{margin-bottom:20px}
+.visit-page .visit-path-heading h2{margin-block:4px 0}
+.visit-page .visit-path-grid{display:grid;grid-template-columns:1.13fr 1fr 1fr;gap:clamp(10px,2vw,24px)}
+.visit-page .visit-path{min-width:0;display:flex;align-items:flex-start;flex-direction:column;padding:clamp(14px,2.4vw,36px);background:#fffaf6;border:1px solid #dfcec5}
+.visit-page .visit-path h3{margin:8px 0 10px;font:400 clamp(22px,2.3vw,34px)/1.08 var(--serif)}
+.visit-page .visit-path p{margin:0 0 16px;color:#494049;line-height:1.47}
+.visit-page .visit-path .btn{min-height:44px;margin-top:auto;text-align:left;white-space:normal}
+.visit-page .visit-path .btn-ghost,.rates-page .page-hero .btn-ghost{border-color:#b28283;color:#6b3745}
+.visit-page .visit-path-primary{background:#482635;color:#fff4ef;border-color:#482635}
+.visit-page .visit-path-primary h3,.visit-page .visit-path-primary p,.visit-page .visit-path-primary .visit-path-label{color:#fff4ef}
+.visit-page .visit-contact-strip{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:10px 0;margin-top:18px;border-block:1px solid #dfcec5;color:#5a484e}
+.visit-page .visit-contact-strip a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#763247;text-underline-offset:3px}
+.rates-page .rate-section{padding-block:clamp(20px,4vw,52px);overflow:visible}
+.rates-page .rate-shell{display:grid;grid-template-columns:minmax(175px,228px) minmax(0,1fr);align-items:start;gap:clamp(16px,4vw,60px)}
+.rates-page .rate-aside{position:sticky;top:calc(var(--top-height,65px) + 10px);z-index:8;background:#faf5f0;border:1px solid #dfcec5;padding:12px}
+.rates-page .rate-aside-title{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;color:#653544;font-weight:650;margin:0 0 8px}
+.rates-page .rate-aside .rate-master-jump{margin:0;display:grid;gap:6px}
+.rates-page .rate-aside .rate-master-jump a{justify-content:space-between;font-size:1rem;background:#fffaf6}
+.rates-page .rate-aside .rate-master-jump a:after{content:"↓";padding-left:12px}
+.rates-page .rate-ledger{min-width:0}
+.rates-page .rate-master{padding:clamp(12px,2.4vw,33px);background:#fffaf6;border:1px solid #dfcec5;margin-bottom:clamp(12px,2.8vw,32px);overflow:clip}
+.rates-page .rate-master h2{margin:0 0 10px;font:400 clamp(28px,4vw,42px)/1.02 var(--serif);color:#322329}
+.rates-page .rate-master .price-jump{gap:6px;margin-block:0 16px}
+.rates-page .rate-master .price-jump a{font-size:.86rem;}
+.rates-page .rate-master table.prices{margin-block:0 16px;width:100%;table-layout:fixed}
+.rates-page .rate-master table.prices:last-child{margin-bottom:0}
+.rates-page .rate-master table.prices td:first-child{width:auto;overflow-wrap:anywhere}
+.rates-page .rate-master table.prices td:last-child{width:128px;text-align:right}
+.rates-page .rate-master .prices caption{background:#eee1da;color:#4e2c3a;padding:7px 10px;text-align:left}
+.rates-page .rate-master .prices .price-service-link{color:#763247;text-decoration-thickness:1px;text-underline-offset:3px}
+.rates-page .rate-master .prices td{padding-inline:8px}
+.rates-page .rate-aside :is(a,select):focus-visible,.visit-page .visit-paths a:focus-visible{outline:2px solid #922b4f;outline-offset:3px}
+@media(max-width:768px){
+ .visit-page .visit-hero-inner,.visit-page .visit-path-grid,.rates-page .rate-shell{grid-template-columns:1fr}
+ .visit-page .visit-steps{font-size:.85rem}
+ .visit-page .visit-steps li{padding:4px 0}
+ .visit-page .visit-path{padding:16px}
+ .rates-page .rate-aside{position:static;padding:8px;top:calc(var(--top-height,65px) - 5px)}
+ .rates-page .rate-aside:has(.price-mobile-jump){position:sticky}
+ .rates-page .rate-aside:has(.price-mobile-jump) .rate-aside-title,
+ .rates-page .rate-aside .price-mobile-jump + .rate-master-jump{display:none}
+ .rates-page .rate-aside .price-mobile-jump{position:static;padding:0;margin:0;background:transparent}
+ .rates-page .rate-aside .rate-master-jump{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .rates-page .rate-aside .rate-master-jump a{padding-inline:6px;font-size:.86rem}
+ .rates-page .rate-aside .rate-master-jump a:after{padding-left:3px}
+ .rates-page .rate-master table.prices td:last-child{width:92px;padding-inline:4px}
+ .rates-page .rate-master .prices td{padding-inline:4px}
+ .rates-page .rate-master .price-jump a{padding-inline:7px}
+}
+@media(max-width:768px){
+ .rates-page .rate-master :is(h2,table.prices)[id^="prices-"]{scroll-margin-top:76px}
+}
+/* The estimate card offers a direct path to the ledger without opening mobile navigation. */
+.visit-page .visit-price-link{min-height:44px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding-block:4px;color:#763247;text-underline-offset:3px}
+
+/* Price navigation shares the same understated 44px rows as Moments. */
+.rates-page .rate-aside{background:#faf5f0;border:0;border-block:1px solid #dfcec5}
+.rates-page .rate-aside .rate-master-jump{gap:0}
+.rates-page .rate-aside .rate-master-jump a{border:0;border-block-start:1px solid #dfcec5;border-radius:0;background:transparent;color:#67384b;min-height:44px;padding-inline:0}
+.rates-page .rate-aside .rate-master-jump a:hover,.rates-page .rate-master .price-jump a:hover{text-decoration:underline;text-underline-offset:3px}
+.rates-page .rate-master .price-jump{gap:0 14px}
+.rates-page .rate-master .price-jump a{border:0;border-block-start:1px solid #dfcec5;border-radius:0;background:transparent;color:#67384b;padding-inline:0;min-height:44px}
+.rates-page .rate-master table.prices:focus-visible{outline:0;box-shadow:inset 3px 0 #922b4f}
+@media(max-width:768px){
+ .rates-page .rate-aside:has(.price-mobile-jump){padding:4px 8px;background:#faf5f0}
+ .rates-page .rate-aside .price-mobile-jump select{appearance:none;min-height:44px;height:44px;padding:5px 25px 5px 0;border:0;border-block-start:1px solid #dfcec5;border-radius:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#603243 50%),linear-gradient(135deg,#603243 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 13px) center,calc(100% - 8px) center;background-repeat:no-repeat;color:#67384b}
+ .rates-page .rate-aside .rate-master-jump{gap:8px}
+ .rates-page .rate-master .price-jump{gap:0 10px}
+}
+
+/* Optional orientation for a visitor who has not selected a service yet. */
+.visit-page .visit-orient{margin-top:16px;border-block-start:1px solid #dfcec5;padding-block:4px 0}
+.visit-page .visit-orient summary{cursor:pointer;min-height:44px;padding:10px 0;color:#67384b;font-weight:650}
+.visit-page .visit-orient :is(summary,a):focus-visible{outline:2px solid #922b4f;outline-offset:3px}
+.visit-page .visit-orient p{margin:0 0 6px;max-width:62ch;color:#494049;line-height:1.5}
+.visit-page .visit-orient ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.visit-page .visit-orient li{border-block-start:1px solid #dfcec5}
+.visit-page .visit-orient a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding-block:7px;color:#67384b;line-height:1.25;text-underline-offset:3px}
+@media(max-width:768px){.visit-page .visit-orient ul{grid-template-columns:1fr}}
+
+/* Allow status wording, such as “По запросу”, to wrap on narrow price tables. */
+@media(max-width:768px){.rates-page .rate-master table.prices td:last-child{white-space:normal}}
+
+/* Short mobile booking entry: a local jump before the Bumpix explainer. */
+.visit-page .visit-hero .visit-path-jump{display:none}
+@media(max-width:600px){
+ .visit-page .visit-hero .visit-path-jump{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px}
+ .visit-page .visit-hero .visit-path-jump:focus-visible{outline:2px solid #922b4f;outline-offset:3px}
+ .visit-page #booking-choose{scroll-margin-top:84px}
+}
+
+.rates-page #rates-menu{scroll-margin-top:calc(var(--top-height,68px) + 18px)}
+.rates-page .rate-next-actions{margin-top:16px}
+
+/* An arrival on a particular price keeps the original row and shows its master. */
+.rates-page #price-julia-ext{scroll-margin-top:calc(var(--top-height,68px) + 22px)}
+.rates-page #price-julia-ext .rate-deep-context,.rates-page #price-julia-ext .rate-deep-action{display:none}
+.rates-page #price-julia-ext:target td{background:#f4e7e1}
+.rates-page #price-julia-ext:target .rate-deep-context{display:block;color:#763247;font-weight:700}
+.rates-page #price-julia-ext:target .rate-deep-action{display:flex;align-items:center;width:fit-content;min-height:44px}
+
+.rates-page #price-julia-ext .rate-deep-title{display:none}
+.rates-page #price-julia-ext:target td:has(.price-service-top) .rate-deep-title{display:block}
+.rates-page #price-julia-ext:target .price-service-top>.price-service-link{display:none}
+@media(max-width:420px){
+ .rates-page .rate-master .price-service-top{display:block;overflow-wrap:normal}
+ .rates-page .rate-master .price-service-top>.price-service-link{display:block}
+ .rates-page .rate-master .price-service-top>button{margin-inline:0}
+}
+
+/* Mobile ledger: one quiet chooser and aligned, scan-friendly price rows. */
+.rates-page .rate-nojs-categories{display:none}
+@media(max-width:768px){
+ .rates-page .rate-aside:has(.price-mobile-jump){top:var(--top-height,65px);padding-block:3px}
+ .rates-page .rate-aside .price-mobile-jump{gap:0;font-size:0;line-height:0}
+ .rates-page .rate-aside .price-mobile-jump select{font-size:1rem;line-height:1.25}
+ .rates-page .rate-master{padding-inline:10px}
+ .rates-page .rate-master :is(h2,table.prices)[id^="prices-"],
+ .rates-page #price-julia-ext{scroll-margin-top:10px}
+ .rates-page .rate-shell:has(.price-mobile-jump) :is(.rate-master :is(h2,table.prices)[id^="prices-"],#price-julia-ext){scroll-margin-top:49px}
+ .rates-page .rate-master .price-jump{margin-bottom:10px}
+ .rates-page .rate-nojs-categories{display:flex}
+ .rates-page .rate-master .prices caption{padding:7px 8px}
+ .rates-page .rate-master .prices td{padding-block:8px}
+ .rates-page .rate-master table.prices td:last-child{width:80px;padding-inline:0 6px;padding-top:13px;font-size:1rem;color:#4e2c3a}
+ .rates-page .rate-master .price-service-top{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}
+ .rates-page .rate-master .price-service-top>.price-service-link{display:flex;min-height:44px;overflow-wrap:normal;line-height:1.25}
+ .rates-page .rate-master .price-service-top>.info-btn{grid-column:2;grid-row:1;margin:0}
+ .rates-page .rate-master .price-service-top>.info-btn>span{width:20px;height:20px;font-size:12px}
+ .rates-page .rate-master .prices td>small{margin-top:0;line-height:1.28}
+}

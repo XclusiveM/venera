@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="960" viewBox="0 0 420 480">
+<title>Векторная схема кисти без покрытия</title>
+<desc>Стилизованный технический рисунок для примерки, не фотография.</desc>
+<defs>
+ <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8f0e9"/><stop offset="1" stop-color="#ecdbd0"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1=".15" x2=".95" y2=".9" gradientUnits="objectBoundingBox"><stop stop-color="#f2d5c9"/><stop offset="1" stop-color="#d7a095"/></linearGradient>
+</defs>
+<path fill="url(#paper)" d="M0 0h420v480H0z"/>
+<g fill="none" stroke="#b48b7c" opacity=".21">
+ <path d="M32 46v-13h13m330 0h13v13M32 435v13h13m330 0h13v-13"/>
+ <circle cx="210" cy="220" r="151" stroke-dasharray="1 7"/>
+</g>
+<path fill="url(#skin)" stroke="#8f635c" stroke-width="1.25" stroke-linejoin="round" d="M113 478
+ C120 441 133 403 132 378
+ C130 347 121 329 116 307
+ C111 281 111 251 108 229
+ C105 205 98 184 96 165
+ C93 146 99 135 107 135
+ C118 134 121 144 123 161
+ C125 184 130 208 136 220
+ C138 223 142 221 143 217
+ C149 190 148 147 150 102
+ C151 78 155 68 166 68
+ C178 68 181 79 181 99
+ C181 140 181 172 184 185
+ C186 191 191 190 191 183
+ C194 154 194 122 195 80
+ C195 54 199 42 212 42
+ C227 42 232 56 232 76
+ C233 115 231 153 232 182
+ C232 190 238 192 241 184
+ C246 169 248 134 251 103
+ C252 82 257 68 269 68
+ C282 69 287 81 286 99
+ C284 126 279 150 278 178
+ C277 201 275 217 273 232
+ C271 251 272 272 278 288
+ C281 295 288 295 293 288
+ C304 268 306 251 313 235
+ C320 218 334 198 347 202
+ C357 205 357 215 353 225
+ C347 245 339 270 334 290
+ C330 310 332 323 325 343
+ C318 362 301 384 289 403
+ C275 426 274 453 272 478 Z"/>
+<g fill="#e1ae9f" stroke="#b17e74" stroke-width=".58" stroke-linejoin="round">
+ <path transform="translate(108 162.5) rotate(-4)" d="M-7 -2C-10 -7 -10 -16 -7 -20Q0 -25 7 -20C10 -16 10 -7 7 -2Q0 1 -7 -2Z"/>
+ <path transform="translate(166 99) rotate(-2)" d="M-8 -2C-11 -7 -11 -19 -8 -24Q0 -29 8 -24C11 -19 11 -7 8 -2Q0 1 -8 -2Z"/>
+ <path transform="translate(212.5 74.5)" d="M-9 -2C-12 -7 -12 -20 -8 -26Q0 -31 8 -26C12 -20 12 -7 9 -2Q0 1 -9 -2Z"/>
+ <path transform="translate(269.5 95) rotate(2)" d="M-8 -2C-11 -7 -11 -16 -8 -21Q0 -26 8 -21C11 -16 11 -7 8 -2Q0 1 -8 -2Z"/>
+ <path transform="translate(337 238.5) rotate(25)" d="M-7 -2C-10 -8 -10 -23 -6 -28Q1 -34 8 -28C10 -22 10 -7 7 -2Q0 1 -7 -2Z"/>
+</g>
+<g fill="none" stroke="#ab7269" stroke-width="1" stroke-linecap="round" opacity=".4">
+ <path d="M112 202q6 1 11-2m-10 5q6 1 11-2m34-37q9 2 17 0m-16 4q8 2 15 0m28-35q9 2 19 0m-18 4q8 2 16 0m37 27q9 2 16 0m-16 4q8 2 15 0m46 89q7 6 16 6m-15-2q7 6 15 6"/>
+ <path d="M256 269c-16 17-28 37-30 65m-65-57c18 11 31 16 45 18m-41 23c13 11 23 16 37 18"/>
+</g>
+<path fill="#f2cebe" opacity=".65" d="M135 448c10-55 11-86 2-121 13 40 14 82 4 120z"/>
+</svg>
