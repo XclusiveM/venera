@@ -1324,10 +1324,18 @@
         selection.removeAllRanges();selection.addRange(range);
       }
     }
-    copyButton.addEventListener('click',function(){
+    var latestCopyAttempt=0;
+    copyButton.addEventListener('click',async function(){
       if(!message)return;
-      if(navigator.clipboard&&navigator.clipboard.writeText)
-        navigator.clipboard.writeText(message).then(function(){statusNode.textContent='Список скопирован';}).catch(copyFallback);
+      var attempt=++latestCopyAttempt, text=message, copied=false;
+      try {
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+          copied=true;
+        }
+      } catch (_) {}
+      if(attempt!==latestCopyAttempt||text!==message)return;
+      if(copied)statusNode.textContent='Список скопирован';
       else copyFallback();
     });
     send.addEventListener('click',function(e){if(!message)e.preventDefault();});
