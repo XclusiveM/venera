@@ -42,6 +42,30 @@
     var active = swatches.find(function(b){return b.getAttribute('aria-pressed')==='true';}) || swatches[0];
     var pinned = null, media = photo.closest('.editorial-media'), compare = $('.vj-compare-figure',media);
     var pin=$('#vjComparePin'), clear=$('#vjCompareClear'), compareStatus=$('#vjCompareStatus');
+    var comparePhoto=$('#vjComparePhoto');
+    function previewRecovery(img) {
+      if(!img||!img.parentElement)return function(){};
+      var frame=img.parentElement, message=document.createElement('span');
+      message.className='palette-preview-status';
+      message.setAttribute('role','status');
+      message.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;color:#562c41;pointer-events:none';
+      frame.style.position='relative';
+      frame.append(message);
+      function clear(){
+        img.style.visibility=''; message.style.background='transparent'; message.textContent='';
+      }
+      function unavailable(){
+        if(!img.getAttribute('src'))return;
+        img.style.visibility='hidden';
+        message.style.background='#f2e7e4';
+        message.textContent='Фото не загрузилось. Выберите другой оттенок.';
+      }
+      img.addEventListener('load',clear);
+      img.addEventListener('error',unavailable);
+      if(img.getAttribute('src')&&img.complete&&!img.naturalWidth)unavailable();
+      return clear;
+    }
+    var clearPhotoError=previewRecovery(photo), clearCompareError=previewRecovery(comparePhoto);
     var pairBox=$('.venera-palette-pairs'), pairButtons=$$('[data-palette-pair]');
     var share=$('#vjCompareShare'), shareUrl=$('#vjCompareShareUrl'), shareStatus=$('#vjCompareShareStatus'), sharedPair='';
     function shade(id){return swatches.find(function(b){return b.dataset.editorialShade===id;});}
@@ -84,9 +108,12 @@
       pin.textContent=pinned?'Закрепить выбранный оттенок':'Сравнить с другим оттенком';
       compareStatus.textContent=show?'Сравниваем «'+active.dataset.title+'» и «'+pinned.dataset.title+'».':pinned?'Теперь выберите второй оттенок в палитре.':'';
       if(show){
-        $('#vjComparePhoto').srcset=pinned.dataset.srcset||'';
-        $('#vjComparePhoto').src=pinned.dataset.src;
-        $('#vjComparePhoto').alt=pinned.dataset.alt;
+        if(comparePhoto){
+          if(comparePhoto.getAttribute('src')!==pinned.dataset.src)clearCompareError();
+          comparePhoto.srcset=pinned.dataset.srcset||'';
+          comparePhoto.src=pinned.dataset.src;
+          comparePhoto.alt=pinned.dataset.alt;
+        }
         $('#vjCompareCaption').textContent=pinned.dataset.title;
         if (compareCredit) compareCredit.textContent=pinned.dataset.credit || 'Из альбома студии';
       }
@@ -114,7 +141,7 @@
       swatches.forEach(function (other) {
         other.setAttribute('aria-pressed', String(other === btn));
       });
-      if (btn.dataset.src) { photo.srcset=btn.dataset.srcset||''; photo.src = btn.dataset.src; }
+      if (btn.dataset.src) { if(photo.getAttribute('src')!==btn.dataset.src)clearPhotoError(); photo.srcset=btn.dataset.srcset||''; photo.src = btn.dataset.src; }
       if (btn.dataset.alt) photo.alt = btn.dataset.alt;
       if (caption && btn.dataset.caption) caption.textContent = btn.dataset.caption;
       if (credit) credit.textContent = btn.dataset.credit || "Из альбома студии";

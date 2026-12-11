@@ -460,7 +460,7 @@
       document.dispatchEvent(new Event('venera:moment-update'));
     });
     window.VeneraMoments.adapter = adapter;
-    var sections = Array.from(document.querySelectorAll('#momentsEditorial,#momentsStudioMatch,[data-master-live-status]'));
+    var sections = Array.from(document.querySelectorAll('#moments-concierge,#momentsStudioMatch,[data-master-live-status]'));
     if (!sections.length) return;
     if (!window.IntersectionObserver) {
       adapter.start();
