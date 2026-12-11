@@ -106,3 +106,17 @@ html body :is(.nav-drop-menu,.menu-sheet) a[aria-current="page"]{
 .venera-image-credit summary:focus-visible{outline:2px solid #643247;outline-offset:-3px;border-radius:4px}
 .venera-image-credit details>p{margin:0 0 6px;max-width:60ch;color:inherit;font:inherit;overflow-wrap:anywhere}
 .venera-image-credit details>p>a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+
+/* Narrow-screen reflow: allow long Russian titles to wrap without clipping. */
+@media(max-width:359px){
+ main .service-hero-grid{grid-template-columns:minmax(0,1fr)}
+ main .service-hero-grid>*{min-width:0}
+ main :is(.page-hero,.hero) :is(h1,.lead),
+ main .service-hero-frame figcaption{overflow-wrap:anywhere;hyphens:auto}
+ main .page-hero .actions>a{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:359px){
+ html body[data-journal-edition] main .page-hero h1:has(.premium-locality){
+  text-wrap:wrap;max-inline-size:100%;word-break:break-word;overflow-wrap:anywhere;white-space:normal;
+ }
+}
