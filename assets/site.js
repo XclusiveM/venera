@@ -723,13 +723,14 @@
       });
       if (pastTimeHint) pastTimeHint.hidden=!hasPastTime;
     }
+    var draftAvailable=false;
     var draft = readDraft();
     var master = mensManicurePage ? 'venera' : (masterById(draft.master) ? draft.master : '');
 
     function readDraft() {
       try {
         var stored = JSON.parse(sessionStorage.getItem(draftKey));
-        if (stored && stored.orders && typeof stored.orders === 'object') return stored;
+        if (stored && stored.orders && typeof stored.orders === 'object') {draftAvailable=true;return stored;}
         return {master: sessionStorage.getItem('venera_master') || '', orders: {}};
       } catch (e) { return {master: '', orders: {}}; }
     }
@@ -792,7 +793,7 @@
       order.date = dateStamp;
       timeGroups.forEach(function (id) { order[id] = selectedChip(id); });
       draft.orders[master] = order;
-      try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch (e) {}
+      try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); return true; } catch (e) {return false;}
     }
 
     function compatibleServices(id) {
@@ -1278,7 +1279,7 @@
     var requestedService = params.get('service');
     var initial = SVC.find(function(s){return s.id === requestedService && (!mensManicurePage || s.cat === 'men');});
     var unavailableLink = Boolean(requestedService && !initial);
-    var applyLink = !(history.state && history.state.veneraBookingLink === location.search);
+    var applyLink = !draftAvailable || !(history.state && history.state.veneraBookingLink === location.search);
     if (applyLink && !mensManicurePage && !unavailableLink) {
       if (initial) master = initial.master || 'venera';
       else if (requestedMaster) master = requestedMaster.id;
@@ -1304,10 +1305,11 @@
         picks[tab] = initial.id;
         if (!picks.men) privateInput.checked = false;
       }
-      saveOrder();
-      try {
-        history.replaceState(Object.assign({}, history.state, {veneraBookingLink:location.search}), '');
-      } catch (e) {}
+      if(saveOrder()){
+        try {
+          history.replaceState(Object.assign({}, history.state, {veneraBookingLink:location.search}), '');
+        } catch (e) {}
+      }
     }
     function applyMoment(offer) {
       if (mensManicurePage || !masterById(offer.master)) return;
