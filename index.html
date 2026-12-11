@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html data-venera-hero lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,7 +11,8 @@
 <link rel="preload" href="assets/fonts/tenor-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="preload" as="image" media="(min-width: 900px)" href="assets/photos/gallery/04-full.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 599px)" imagesrcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-520.webp 520w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 600px)" href="assets/brand/hero-u-620.webp" fetchpriority="high">
 <style id="home-css">
 /* Венера, ногтевая студия — единый стиль всех страниц */
 @font-face{font-family:"Tenor";src:url(assets/fonts/tenor-sans-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -1503,20 +1504,93 @@ a[href^="tel:"]{white-space:nowrap}
 <script defer src="assets/venera-search-bootstrap.js"></script>
 <style id="hero-u-style">
      body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo img{object-position:50% 22%}
-     body[data-journal-edition="main"] .home-hero .hero-u-disclosure{display:block;color:#625a57;font-size:12px;line-height:1.35;letter-spacing:0;font-weight:400;text-transform:none}
+
      @media(max-width:599px){
        body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo{aspect-ratio:1/1}
        body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo img{object-position:50% 0%}
-       body[data-journal-edition="main"] .home-hero .hero-meta{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:5px}
-       body[data-journal-edition="main"] .home-hero .hero-meta li{white-space:nowrap}
-       body[data-journal-edition="main"] .home-hero .hero-meta li+li{display:flex;align-items:center;gap:12px}
-       body[data-journal-edition="main"] .home-hero .hero-meta li+li::before{content:"";height:1em;border-left:1px solid #a79891}
+       body[data-journal-edition="main"] .home-hero .hero-meta{display:grid;grid-template-columns: minmax(0,1.04fr) minmax(0,1fr);column-gap:7px;row-gap:5px}
+       body[data-journal-edition="main"] .home-hero .hero-meta li{min-width:0;white-space:normal;overflow-wrap:break-word}
+       body[data-journal-edition="main"] .home-hero .hero-meta li+li{display:flex;align-items:center;gap:7px}
+       body[data-journal-edition="main"] .home-hero .hero-meta li+li::before{content:"";height:1em;flex:none;border-left:1px solid #a79891}
        body[data-journal-edition="main"] .home-hero .hero-photo-main .hero-photo-caption{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
      }
      @media(max-width:359px){
+       body[data-journal-edition="main"] .home-hero .hero-meta{grid-template-columns:1fr}
        body[data-journal-edition="main"] .home-hero .hero-meta li+li::before{content:none}
      }
     </style>
+<style id="venera-hero-ac">
+html[data-venera-hero] .home-hero{--study-cta:#643247;--study-ink:#351f2a;--study-text:#604853;--study-rule:#daccce}
+html[data-venera-hero] .home-hero h1{color:var(--study-ink)}
+html[data-venera-hero] .home-hero h1 em,
+html[data-venera-hero] .hero-location{color:var(--study-cta)}
+html[data-venera-hero] .home-hero .lead{color:var(--study-text)}
+html[data-venera-hero] .home-hero .hero-primary,
+html[data-venera-hero] header.top .cta-full,
+html[data-venera-hero] header.top .cta-short{color:#fff}
+html[data-venera-hero] header.top .btn,
+html[data-venera-hero] .home-hero .hero-primary{background:#643247;border-color:#643247;box-shadow:none}
+html[data-venera-hero] header.top .btn:hover,
+html[data-venera-hero] .home-hero .hero-primary:hover{background:#462134;border-color:#462134}
+html[data-venera-hero] .home-hero .hero-primary:focus-visible,
+html[data-venera-hero] .home-hero .hero-textlink:focus-visible,
+html[data-venera-hero] .home-hero .hero-photo-frame:focus-visible,
+html[data-venera-hero] .quick-prices a:focus-visible{outline:2px solid #63314a;outline-offset:3px}
+html[data-venera-hero] .home-hero .hero-textlink{color:var(--study-cta);border-color:#9c7987;min-height:44px}
+html[data-venera-hero] .home-hero .hero-meta{border-color:var(--study-rule)}
+html[data-venera-hero] .quick-prices{background:#faf4ef;border-color:#e4d8d1}
+html[data-venera-hero] .quick-prices strong{color:#63314a}
+html[data-venera-hero] .quick-prices a{border-color:#e4d8d1}
+
+@media(min-width:600px){
+html[data-venera-hero] .home-hero{background:#faf5f0}
+html[data-venera-hero] .home-hero .hero-location{margin-bottom:14px}
+html[data-venera-hero] .home-hero .hero-meta{border-top:0}
+html[data-venera-hero] .home-hero .hero-copy{max-width:505px}
+html[data-venera-hero] .home-hero .hero-primary{border-radius:8px}
+}
+@media(max-width:599px){
+html[data-venera-hero] .home-hero{background:#fdf9f3;--study-cta:#523243;--study-rule:#ded0c4}
+html[data-venera-hero] .home-hero .hero-location{letter-spacing:.08em}
+html[data-venera-hero] .home-hero h1{font-size:clamp(37px,4.2vw,65px);line-height:1.04;letter-spacing:-.045em;max-width:12ch}
+html[data-venera-hero] .home-hero .lead{max-width:32ch}
+html[data-venera-hero] .home-hero .hero-meta{border:0;padding:0}
+html[data-venera-hero] .home-hero .hero-primary,
+html[data-venera-hero] .home-hero .hero-textlink{border-radius:100px;padding-inline:20px;justify-content:center;text-align:center}
+html[data-venera-hero] .home-hero .hero-textlink{border:1px solid #aa8793}
+html[data-venera-hero] .quick-prices{background:#f6eee7;border-bottom-color:transparent}
+html[data-venera-hero] .home-hero{padding-block:24px 20px}
+html[data-venera-hero] .home-hero h1{max-width:14ch;font-size:clamp(34px,9.1vw,45px);margin:0 auto 10px}
+html[data-venera-hero] .home-hero .hero-location{justify-content:center;margin-bottom:12px}
+html[data-venera-hero] .home-hero .hero-copy{text-align:center}
+html[data-venera-hero] .home-hero .lead{margin:0 auto 10px}
+html[data-venera-hero] .home-hero .hero-actions{gap:8px}
+html[data-venera-hero] .home-hero .hero-actions a{padding-inline:13px}
+html[data-venera-hero] .home-hero .hero-photo-caption{padding-inline:1px}
+html[data-venera-hero] .home-hero .hero-actions{justify-content:center;gap:8px}
+html[data-venera-hero] .home-hero .hero-primary{min-height:46px;color:#fff}
+html[data-venera-hero] .home-hero .hero-meta{font-size:13px;text-align:left;width:100%}
+html[data-venera-hero] .home-hero .hero-meta li{display:block}
+html[data-venera-hero] .home-hero .hero-meta li+li{display:block;position:relative;padding-left:9px}
+html[data-venera-hero] .home-hero .hero-meta li+li::before{position:absolute;left:0;top:.2em}
+@media(max-width:359px){
+html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
+}
+
+}
+</style>
+<style id="venera-home-reflow">@media(max-width:599px){
+ .venera-visit-choices a>span:first-child{min-width:0;overflow-wrap:anywhere}
+}</style>
+<style id="venera-cover-information">
+.hero-main-unit{position:relative;min-width:0}
+ .hero-main-unit .hero-photo-caption{min-height:44px;padding-right:44px;justify-content:center}
+ .hero-image-info{position:absolute;inset:auto 0 0 auto;z-index:2}
+ .hero-image-info>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;cursor:pointer;font:400 15px/1 system-ui;color:#625a57}
+ .hero-image-info>summary::-webkit-details-marker{display:none}
+ .hero-image-info>summary:focus-visible{outline:2px solid #63314a;outline-offset:-3px;border-radius:4px}
+ .hero-image-info>p{position:absolute;bottom:calc(100% + 4px);right:0;width:min(254px,75vw);margin:0;padding:12px 14px;background:#fffaf6;color:#35252c;border:1px solid #c8b3bd;border-radius:8px;font:400 13px/1.5 system-ui;box-shadow:0 6px 20px #35252c22}
+</style>
 </head>
 <body data-journal-edition="main">
 <a class="skip" href="#main">К содержанию</a>
@@ -1546,7 +1620,7 @@ a[href^="tel:"]{white-space:nowrap}
 <div class="hero-copy">
 <span class="eyebrow hero-location"><span class="location-dot" aria-hidden="true"></span> Ногтевая студия · Новые Ватутинки</span>
 <h1>Маникюр <em>с характером</em><span class="sr-only"> в Новых Ватутинках</span></h1>
-<p class="lead">Рассмотрите работы студии, сравните цены и выберите мастера.</p>
+<p class="lead">Небольшая пауза для себя. Приходите за маникюром, на который приятно смотреть каждый день.</p>
 <ul class="hero-meta"><li>6‑я Нововатутинская, 5</li><li>5&nbsp;минут от ТЦ «Лайнер»</li></ul>
 <div class="hero-actions" data-hero-end>
 <a class="btn hero-primary" href="#specialists">Выбрать мастера <span aria-hidden="true">↗︎</span></a>
@@ -1554,7 +1628,7 @@ a[href^="tel:"]{white-space:nowrap}
 </div>
 </div>
 <div class="hero-diptych">
-<a class="hero-photo-frame hero-photo-main" href="raboty.html"><span class="hero-photo"><picture><img src="assets/brand/hero-u-620.webp" srcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-620.webp 620w" sizes="(max-width: 599px) calc(100vw - 32px), 424px" alt="Клиентка улыбается во время работы мастера; иллюстрация" width="620" height="775" fetchpriority="high"></picture></span><span class="hero-photo-caption"><small class="hero-u-disclosure">Иллюстрация создана ИИ · не фото студии</small><b>Смотреть реальные работы студии <span aria-hidden="true">↗︎</span><span class="sr-only"> — перейти в галерею</span></b></span></a>
+<div class="hero-main-unit"><a class="hero-photo-frame hero-photo-main" href="raboty.html"><span class="hero-photo"><picture><source media="(max-width: 599px)" srcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-520.webp 520w" sizes="calc(100vw - 32px)"><img src="assets/brand/hero-u-620.webp" srcset="assets/brand/hero-u-412.webp 412w, assets/brand/hero-u-620.webp 620w" sizes="(max-width: 599px) calc(100vw - 32px), 424px" alt="Клиентка улыбается во время работы мастера; иллюстрация" width="620" height="775" fetchpriority="high"></picture></span><span class="hero-photo-caption"><b>Работы студии <span aria-hidden="true">↗︎</span><span class="sr-only"> — перейти в галерею</span></b></span></a><details class="hero-image-info"><summary aria-label="Об изображении"><span aria-hidden="true">ⓘ</span></summary><p>Обложка создана с помощью ИИ. Это не фотография студии или работ её мастеров.</p></details></div>
 <a class="hero-photo-frame hero-photo-accent" href="#color-photos"><span class="hero-photo"><img src="assets/photos/gallery/27-thumb.webp" srcset="assets/photos/gallery/27-thumb.webp 412w, assets/photos/gallery/27-full.webp 768w" sizes="(min-width:1000px) 18vw, 36vw" alt="Нюдовый маникюр из альбома студии «Венера»" width="768" height="1024" loading="lazy" decoding="async"></span><span class="hero-photo-caption"><small>Color Lab</small><b>Оттенки и палитра <span aria-hidden="true">↗︎</span></b></span></a>
 </div>
 </div></section>
