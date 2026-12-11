@@ -1,0 +1,50 @@
+/* Pedicure adopts approved VENERA V3 hierarchy without replacing source photography. */
+body[data-journal-edition=care] main .page-hero--care {
+  background:#fbf6ef;
+  --pedi-rule:#d8c6c8;
+}
+body[data-journal-edition=care] main .page-hero--care h1 {color:#3a2332;letter-spacing:-.037em}
+body[data-journal-edition=care] main .page-hero--care .v3-pedicure-rates {
+  max-width:32rem;margin:.9rem 0 .65rem;border-block:1px solid var(--pedi-rule)
+}
+body[data-journal-edition=care] main .page-hero--care .pedicure-price-jump {
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+  inline-size:100%;min-block-size:54px;padding:.3rem 0;box-sizing:border-box;
+  color:#562c41;background:transparent;text-underline-offset:.2em;
+}
+body[data-journal-edition=care] main .page-hero--care .pedicure-price-jump small {
+  display:block;color:#624c59;line-height:1.28;margin-top:.18rem;text-decoration:none;
+}
+body[data-journal-edition=care] main .page-hero--care .pedicure-price-jump strong {white-space:nowrap;color:#3a2332}
+body[data-journal-edition=care] main .page-hero--care .actions .btn {
+  min-height:44px;box-shadow:none;
+}
+body[data-journal-edition=care] main .page-hero--care .actions .btn:not(.btn-ghost) {
+  background:#562c41;border-color:#562c41;color:#fff7f2;
+}
+body[data-journal-edition=care] main .page-hero--care .actions .btn-ghost {
+  color:#562c41;border-color:#9c798d;background:transparent;
+}
+body[data-journal-edition=care] main .page-hero--care .vj-pedi-frame {background:transparent;border:0;box-shadow:none}
+body[data-journal-edition=care] main .page-hero--care .vj-pedi-frame img {border-radius:.32rem}
+body[data-journal-edition=care] main .page-hero--care .care-pill-card {
+  background:transparent;border:0;border-top:1px solid var(--pedi-rule);
+  border-radius:0;padding:1rem 0 0;box-shadow:none;
+}
+body[data-journal-edition=care] main .page-hero--care .care-pill-card h2 {
+  color:#3a2332;letter-spacing:-.025em;
+}
+@media(min-width:700px) and (max-width:859px) {
+  body[data-journal-edition=care] main .page-hero--care .service-hero-grid {
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:clamp(18px,4vw,36px);
+  }
+  body[data-journal-edition=care] main .page-hero--care .service-hero-frame {width:100%;margin-inline:0}
+}
+@media(max-width:430px) {
+  body[data-journal-edition=care] main .page-hero--care h1 {
+    font-size:clamp(30px,calc(1.27rem + 4.6vw),4.6rem);
+    max-inline-size:100%;overflow-wrap:anywhere;hyphens:auto;
+  }
+  body[data-journal-edition=care] main .page-hero--care .actions {gap:.4rem}
+  body[data-journal-edition=care] main .page-hero--care .actions .btn {padding-inline:.62rem}
+}
