@@ -263,7 +263,17 @@
       navigating=false;
     });
     dialog.addEventListener('keydown',function(e){
-      if(e.key==='Escape'){ e.preventDefault();e.stopPropagation();dialog.close(); }
+      if(e.key==='Tab'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+        // Safari's system tab preferences can skip result links or move into browser chrome.
+        var controls=Array.from(dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href]')).filter(function(n){
+          return n.tabIndex>=0&&n.getClientRects().length>0&&root.getComputedStyle(n).visibility==='visible';
+        });
+        if(controls.length){
+          var index=controls.indexOf(doc.activeElement);
+          var next=index<0?(e.shiftKey?controls.length-1:0):(index+(e.shiftKey?-1:1)+controls.length)%controls.length;
+          e.preventDefault(); controls[next].focus();
+        }
+      } else if(e.key==='Escape'){ e.preventDefault();e.stopPropagation();dialog.close(); }
       else if(e.key==='ArrowDown'&&e.target===input){
         var a=list.querySelector('a')||starters.querySelector('a');if(a){e.preventDefault();a.focus();}
       } else if(e.key==='ArrowUp'&&e.target===list.querySelector('a')){e.preventDefault();input.focus();}
