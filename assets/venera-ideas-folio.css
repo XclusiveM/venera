@@ -198,3 +198,6 @@
  #catalog #cards:not([data-photo-target])>.idea>.preview>img{object-fit:contain;object-position:center}
  #catalog #cards:not([data-photo-target])>.idea>.idea-body>.folio-card-tools{margin-block-start:auto}
 }
+
+/* Compare full photographs, also above the phone layout. */
+@media (min-width:681px){#catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-slots img{object-fit:contain;object-position:center;background:#eaddd6}}

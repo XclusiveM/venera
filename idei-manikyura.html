@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="assets/venera-mobile-acceptance.css">
 <link rel="stylesheet" href="assets/venera-look-studio.css"><link rel="stylesheet" href="assets/venera-photo-flow.css">
 <link rel="stylesheet" href="assets/brand/brand-lockup.css">
-<link rel="stylesheet" href="assets/venera-ideas-folio.css"><link rel="stylesheet" href="assets/venera-creative-modules.css">
+<link rel="stylesheet" href="assets/venera-ideas-folio.css?v=20261211-size"><link rel="stylesheet" href="assets/venera-creative-modules.css">
 <noscript><link rel="stylesheet" href="assets/venera-nojs-nav.css"></noscript>
 <link rel="stylesheet" href="assets/venera-premium.css">
 <script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
@@ -374,7 +374,15 @@ const compared = pairRestored ? pairItems : restoredHistoryIdeas();
 const comparison=document.getElementById("ideasCompare"), comparisonSlots=document.getElementById("ideasCompareSlots"), comparisonStatus=document.getElementById("ideasCompareStatus"), comparisonClear=document.getElementById("ideasCompareClear");
 const defaultComparisonText="Нажмите значок сравнения на двух карточках.";
 const pairTools=comparison.querySelector(".folio-pair-tools");
-if (matchMedia("(max-width:680px)").matches) pairTools.open=false;
+const pairViewport=matchMedia("(max-width:680px)");
+let pairToolsOnMobile=false;
+function syncPairToolsViewport(){pairTools.open=!pairViewport.matches||pairToolsOnMobile;}
+pairTools.querySelector("summary").addEventListener("click",()=>{
+  if(pairViewport.matches)pairToolsOnMobile=!pairTools.open;
+});
+if(pairViewport.addEventListener)pairViewport.addEventListener("change",syncPairToolsViewport);
+else pairViewport.addListener(syncPairToolsViewport);
+syncPairToolsViewport();
 const folioIcons={
  heart:'<path d="M20.8 8.6c0 3.8-4.9 6.7-8.8 10-3.9-3.3-8.8-6.2-8.8-10C3.2 4.3 8.5 2.8 12 7c3.5-4.2 8.8-2.7 8.8 1.6Z"/>',
  compare:'<rect x="3" y="6" width="7.5" height="12" rx="1"/><rect x="13.5" y="6" width="7.5" height="12" rx="1"/>',
