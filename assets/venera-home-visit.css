@@ -70,3 +70,12 @@ body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"
  body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a[href^="https://bumpix.net/"]{grid-column:1/-1}
  body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>a.hero-textlink{grid-column:span 1}
 }
+
+/* A static recovery path also works if a deferred script never loads. */
+#calc>.venera-calc-recovery{grid-column:1/-1;padding:16px;border-block-start:1px solid #dfcec5}
+#calc>.venera-calc-recovery h3{margin:0 0 6px}
+#calc>.venera-calc-recovery .hero-textlink{display:inline-flex;align-items:center;min-height:44px}
+@supports selector(:has(*)){
+ #calc:has(#svcList>*):has(#booking-review)>.venera-calc-recovery{display:none}
+ #calc:has(>.venera-calc-recovery):not(:has(#svcList>*):has(#booking-review))>:not(.venera-calc-recovery){display:none}
+}

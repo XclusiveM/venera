@@ -42,3 +42,30 @@
  .men-page #calc[data-mens-manicure="true"] .booking-visit-preferences{border-block:1px solid #d5beb6;padding:0 2px}
  .men-page #calc[data-mens-manicure="true"] .booking-visit-preferences:not([open])>:not(summary){display:none}
 }
+
+@media(max-width:680px){
+ .men-page #calc[data-mens-manicure="true"] .booking-men-estimate{
+  margin:8px 0 12px;color:#f5f2ec;font-size:.875rem;line-height:1.5
+ }
+ .men-page #calc[data-mens-manicure="true"] .summary[data-has-selection="false"] .booking-men-estimate{display:none}
+ .men-page #calc[data-mens-manicure="true"] .booking-men-handoff{
+  margin:8px 0 0;color:#e3e1dc;font-size:.875rem;line-height:1.5
+ }
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label]{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 12px;
+  margin-top:12px;padding-top:3px;border-top:1px solid #776f69
+ }
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] > .booking-copy-btn{
+  justify-self:start;text-align:start;padding-block:6px;min-height:44px;color:#e3e1dc
+ }
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] > .booking-preview{grid-column:2;grid-row:1}
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] > .booking-preview summary{
+  color:#e3e1dc;line-height:1.35;align-content:center;padding-block:6px
+ }
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] > .booking-preview[open]{grid-column:1/-1;grid-row:2}
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] > [role="status"]{grid-column:1/-1;grid-row:3}
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] > [role="status"]:empty{position:absolute;height:1px;width:1px;overflow:hidden}
+ .men-page #calc[data-mens-manicure="true"] .booking-actions-row[aria-label] :is(button,summary):focus-visible{
+  outline:2px solid #f5f2ec;outline-offset:3px
+ }
+}

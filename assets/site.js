@@ -939,6 +939,28 @@
     var actionsRow=document.createElement('div');actionsRow.className='booking-actions-row';
     actionsRow.append(copyButton,statusNode,preview);
     send.parentNode.insertBefore(actionsRow,send.nextSibling);
+    if (mensManicurePage && matchMedia('(max-width:680px)').matches) {
+      // Keep estimate and handoff visible without opening optional visit preferences.
+      var estimate=document.createElement('p');
+      estimate.className='booking-men-estimate';
+      estimate.textContent='Цена и длительность предварительные. Венера подтвердит их перед записью.';
+      estimate.id='menBookingEstimate';
+      $('#lines',root).insertAdjacentElement('afterend',estimate);
+      $('#total',root).setAttribute('aria-describedby',estimate.id);
+      if (hint.parentNode===wrap) hint.remove();
+      var note=summary.querySelector(':scope > p.note:last-child');
+      if (note) {
+        note.classList.add('booking-men-handoff');
+        note.textContent='В Telegram откроется черновик. Отправьте его Венере.';
+        send.insertAdjacentElement('afterend',note);
+        note.id='menBookingHandoff';
+        send.setAttribute('aria-describedby',note.id);
+      }
+      copyButton.textContent='Скопировать заявку';
+      previewLabel.textContent='Посмотреть текст';
+      actionsRow.setAttribute('role','group');
+      actionsRow.setAttribute('aria-label','Дополнительные действия с заявкой');
+    }
     function available(){
       if (!master) return [];
       return SVC.filter(function(s){return (s.master||'venera')===master && (!mensManicurePage || s.cat==='men');});
