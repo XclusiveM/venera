@@ -596,11 +596,28 @@ function photoMatchesFinish(idea, value) {
   return false;
 }
 const filters=["tone","shape","length","occasion","ideaFinish"];
+function restoreCatalogHistory(){
+  if(selectedPhoto||ideaPair)return;
+  try{
+    const saved=history.state?.veneraIdeasCatalog;
+    if(!saved||typeof saved!=="object")return;
+    if(collectionControls.some(b=>b.dataset.ideaCollection===saved.collection))selectCollection(saved.collection);
+    favoritesOnly=saved.favoritesOnly===true;
+    document.getElementById("favoritesFilter").setAttribute("aria-pressed",String(favoritesOnly));
+    filters.forEach(k=>{
+      const control=document.getElementById(k);
+      if(Array.from(control.options).some(option=>option.value===saved.filters?.[k]))control.value=saved.filters[k];
+    });
+    if(typeof saved.photo==="string"&&saved.photo&&ideas.some(n=>ideaPhotoId(n)===saved.photo))selectedPhoto=saved.photo;
+  }catch{}
+}
+restoreCatalogHistory();
 function render(){
   const selected=Object.fromEntries(filters.map(k=>[k,document.getElementById(k).value]));
   document.getElementById("ideaPhotoFilter").hidden=!selectedPhoto;
   const matches=ideas.filter(n=>(!selectedPhoto||ideaPhotoId(n)===selectedPhoto)&&(collection==="all"||groupFor(n)===collection)&&(!favoritesOnly||favorites.has(n.name))&&filters.every(k=>selected[k]==="all"||(k==="occasion"?n.occasion.includes(selected[k]):k==="ideaFinish"?photoMatchesFinish(n,selected[k]):n[k]===selected[k])));
   if(collection!=="all")matches.sort((a,b)=>Number(!!b.collection)-Number(!!a.collection));
+  try{history.replaceState({...history.state,veneraIdeasCatalog:{collection,favoritesOnly,photo:selectedPhoto,filters:selected}},"");}catch{}
   const cardsGrid=document.getElementById("cards");
   cardsGrid.toggleAttribute("data-photo-target",!!selectedPhoto);
   cardsGrid.replaceChildren(...matches.map(card));
