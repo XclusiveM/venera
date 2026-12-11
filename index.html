@@ -1752,6 +1752,9 @@ body[data-venera-system="v3"] #men .actions .btn{font-size:.9375rem;min-height:4
 @media(max-width:360px){#services .service-row-meta>span{display:none}}
 </style>
 <style id="venera-color-zoom">
+#color-photos :is(.venera-palette-filters,.venera-palette-pairs) button{border-radius:var(--radius-control,8px)}
+#color-photos :is(.venera-palette-filters,.venera-palette-pairs) button[aria-pressed=true]{background:var(--action-primary);border-color:var(--action-primary);color:#fff}
+
 @media(max-width:540px){
  #color-photos .venera-palette-pairs > div,#color-photos .venera-palette-filters:not([hidden]){
   grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));
