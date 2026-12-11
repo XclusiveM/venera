@@ -343,7 +343,7 @@ let selectedPhoto=photoFlow?.relatedIdeas(requestedPhoto)&&ideas.some(n=>ideaPho
 function clearPhotoSelection(){
   if(!selectedPhoto)return;
   selectedPhoto="";
-  try{const u=new URL(location.href);u.searchParams.delete("ideaPhoto");history.replaceState(null,"",u);}catch{}
+  try{const u=new URL(location.href);u.searchParams.delete("ideaPhoto");history.replaceState(history.state,"",u);}catch{}
 }
 document.getElementById("ideaPhotoFilterClear").addEventListener("click",()=>{
   clearPhotoSelection();
@@ -362,7 +362,15 @@ const pairIds = ideaPair && /^(?:diana-)?\d{2},(?:diana-)?\d{2}$/.test(ideaPair)
 const pairItems = pairIds.length===2 && pairIds[0]!==pairIds[1]
   ? pairIds.map(id=>ideas.find(n=>ideaPhotoId(n)===id)) : [];
 const pairRestored = pairItems.length===2 && pairItems.every(Boolean);
-const compared = pairRestored ? pairItems : [];
+function restoredHistoryIdeas(){
+  if(ideaPair)return [];
+  try{
+    const names=history.state?.veneraIdeaPair;
+    if(!Array.isArray(names)||names.length>2)return [];
+    return [...new Set(names)].map(name=>ideas.find(n=>n.name===name)).filter(Boolean);
+  }catch{return [];}
+}
+const compared = pairRestored ? pairItems : restoredHistoryIdeas();
 const comparison=document.getElementById("ideasCompare"), comparisonSlots=document.getElementById("ideasCompareSlots"), comparisonStatus=document.getElementById("ideasCompareStatus"), comparisonClear=document.getElementById("ideasCompareClear");
 const defaultComparisonText="Нажмите значок сравнения на двух карточках.";
 const pairTools=comparison.querySelector(".folio-pair-tools");
@@ -420,20 +428,18 @@ function focusedCompareLink(){
   comparison.focus({preventScroll:true});
   comparison.scrollIntoView({block:"start"});
 }
-function forgetSharedPair(){
+function saveComparisonHistory(){
   try{
     const url=new URL(location.href);
-    if(url.searchParams.has("ideaPair")){
-      url.searchParams.delete("ideaPair");
-      history.replaceState(null,"",url);
-    }
+    url.searchParams.delete("ideaPair");
+    history.replaceState({...history.state,veneraIdeaPair:compared.map(n=>n.name)},"",url);
   }catch{}
 }
 function addCompare(n,control){
   if(compared.includes(n))compared.splice(compared.indexOf(n),1);
   else if(compared.length>=2){comparisonStatus.textContent="Выбрано 2 из 2. Уберите один образ, чтобы добавить другой.";focusedCompareLink();return;}
   else compared.push(n);
-  forgetSharedPair();
+  saveComparisonHistory();
   renderComparison();
   if(control)control.focus({preventScroll:true});
 }
@@ -493,7 +499,7 @@ function renderComparison(){
     jump.setAttribute("aria-label",jump.textContent+": "+b.dataset.ideaCompare);
   });
 }
-comparisonClear.addEventListener("click",()=>{compared.length=0;forgetSharedPair();renderComparison();focusedCompareLink();});
+comparisonClear.addEventListener("click",()=>{compared.length=0;saveComparisonHistory();renderComparison();focusedCompareLink();});
 function card(n){
   const el=document.createElement("article");el.className="idea";
   const bg=document.createElement("div");bg.className="preview";
