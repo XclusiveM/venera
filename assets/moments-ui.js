@@ -118,6 +118,13 @@
     draft.href = selected ? 'index.html?master=' + encodeURIComponent(selected) + '#calc' : 'index.html#calc';
     draft.dataset.bookingFallback = 'draft';
     actions.append(draft);
+    if (container.id === 'momentsConciergeResults') {
+      var price = el('a', 'hero-textlink', 'Посмотреть цены');
+      var priceMaster = selected || Ctx.get().masterId;
+      price.href = Object.keys(Core.MASTER_URLS).includes(priceMaster) ? 'ceny.html#prices-' + encodeURIComponent(priceMaster) : 'ceny.html';
+      price.dataset.bookingFallback = 'prices';
+      actions.append(price);
+    }
     container.append(actions);
     container.append(el('p', 'muted', 'Образ и список услуг остаются в VENERA. Откройте форму мастера, чтобы выбрать услуги и время.'));
   }
