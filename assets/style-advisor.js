@@ -48,6 +48,8 @@
   const $=id=>document.getElementById(id),root=$('styleForm'),picks=$('vjAdvisorPicks');
   if(!root||!picks)return;
   let recommendation='';
+  let recommendationGeneration=0;
+  let copyAttempt=0;
   const choiceKey='venera:style-advisor:v1';
   const choices=[...root.querySelectorAll('input[type="radio"]')];
   function currentChoices(){
@@ -84,6 +86,7 @@
     else link.removeAttribute('href');
   }
   function update(){
+    recommendationGeneration++;
     const v=currentChoices();
     const out=choose(v);
     $('advisorTitle').textContent=out.title;
@@ -113,10 +116,12 @@
     update();
   });
   $('advisorCopy').addEventListener('click',async()=>{
+    const generation=recommendationGeneration, attempt=++copyAttempt, text=recommendation;
     let copied=false;
-    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(recommendation);copied=true;}}catch{}
+    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);copied=true;}}catch{}
+    if(generation!==recommendationGeneration||attempt!==copyAttempt)return;
     if(!copied){
-      const field=$('vjAdvisorText');$('vjAdvisorFallback').hidden=false;field.value=recommendation;field.focus();field.select();field.setSelectionRange(0,field.value.length);
+      const field=$('vjAdvisorText');$('vjAdvisorFallback').hidden=false;field.value=text;field.focus();field.select();field.setSelectionRange(0,field.value.length);
       try{copied=document.execCommand('copy');}catch{}
     }
     $('advisorFeedback').textContent=copied?'Основной вариант скопирован.':'Текст выделен — нажмите «Скопировать».';

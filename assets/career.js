@@ -9,6 +9,9 @@
   if (!form || !statusEl || !prepareBtn || !draft || !draftLabel) return;
   const fields = Object.fromEntries([...form.querySelectorAll('[name]')].map(e => [e.name, e]));
 
+  let draftGeneration = 0;
+  let copyAttempt = 0;
+
   function buildMessage() {
     const name = (fields.name?.value || '').trim();
     const role = (fields.role?.value || '').trim();
@@ -54,6 +57,7 @@
     }
 
     const msg = buildMessage();
+    const generation = ++draftGeneration;
     statusEl.className = 'career-status is-ready';
     statusEl.textContent = 'Отклик готов. Скопируйте текст и вставьте его в чате Telegram. Сайт сам ничего не отправляет.';
 
@@ -66,6 +70,7 @@
       copyBtn.hidden = false;
       copyBtn.textContent = 'Скопировать текст';
       copyBtn.onclick = async () => {
+        const attempt = ++copyAttempt;
         let copied = false;
         try {
           if (navigator.clipboard?.writeText) {
@@ -73,6 +78,7 @@
             copied = true;
           }
         } catch {}
+        if (generation !== draftGeneration || attempt !== copyAttempt) return;
         if (!copied) {
           draft.focus();
           draft.select();
@@ -84,6 +90,7 @@
     }
   });
   form.addEventListener('input', event => {
+    draftGeneration++;
     event.target.removeAttribute('aria-invalid');
     statusEl.className = 'career-status';
     statusEl.textContent = '';
