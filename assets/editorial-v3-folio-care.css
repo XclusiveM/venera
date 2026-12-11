@@ -1,0 +1,37 @@
+[data-editorial-v3="portfolio"],[data-editorial-v3="podology"] {
+  --v3-ink:#3a2332;--v3-plum:#562c41;--v3-milk:#fbf6ef;--v3-line:#d8c6c8;
+}
+[data-editorial-v3="portfolio"] .folio-intro,[data-editorial-v3="podology"] .v3-care-intro {background:var(--v3-milk)}
+[data-editorial-v3="portfolio"] :is(.folio-page-head,.portfolio-index-heading) :is(h1,h2),
+[data-editorial-v3="podology"] :is(.v3-care-intro,.podo-guide) :is(h1,h2) {color:var(--v3-ink);letter-spacing:-.036em}
+[data-editorial-v3="portfolio"] :is(.portfolio-hero-actions .btn,.folio-filter[aria-pressed=true]),
+[data-editorial-v3="podology"] main .btn:not(.btn-ghost):not(.btn-line) {background:var(--v3-plum);color:#fff7f2;border-color:var(--v3-plum);box-shadow:none}
+[data-editorial-v3="portfolio"] .portfolio-covers {row-gap:clamp(.45rem,1.3vw,.9rem)}
+[data-editorial-v3="portfolio"] .v3-folio-edition {grid-column:1/-1;color:var(--v3-plum);letter-spacing:.08em;font-size:.73rem;text-transform:uppercase;margin:0;padding-bottom:.3rem;border-bottom:1px solid var(--v3-line)}
+[data-editorial-v3="portfolio"] #gallery-photos {background:#f6eeeb}
+[data-editorial-v3="portfolio"] #gallery-photos .folio-card {border:0;background:transparent;box-shadow:none;padding:0}
+[data-editorial-v3="portfolio"] #gallery-photos .folio-card :is(.folio-thumb,.folio-thumb img) {border-radius:.32rem}
+[data-editorial-v3="portfolio"] #gallery-photos .folio-card-caption {padding-inline:0;color:var(--v3-ink)}
+[data-editorial-v3="portfolio"] #gallery-photos :is(.folio-filter,#workMaster,.folio-card) {scroll-margin-top:85px}
+[data-editorial-v3="portfolio"] #gallery-photos .folio-filter {min-height:44px}
+[data-editorial-v3="portfolio"] .portfolio-hero-actions > a:not(.btn) {display:inline-flex;align-items:center;min-height:44px}
+[data-editorial-v3="portfolio"] .folio-filters {border-top:1px solid var(--v3-line);padding-block:.65rem}
+[data-editorial-v3="podology"] .v3-care-layout {display:grid;gap:clamp(.85rem,3vw,2.4rem)}
+[data-editorial-v3="podology"] .podo-guide-consult {background:#f5e9e9;border:0;border-left:2px solid #865971;padding:clamp(.85rem,2vw,1.5rem);min-width:0;align-self:start}
+[data-editorial-v3="podology"] .podo-guide-consult h2 {margin:.3rem 0;font-size:clamp(23px,2.4vw,36px);line-height:1.04}
+[data-editorial-v3="podology"] .podo-guide-consult p {margin:.5rem 0 .1rem}
+[data-editorial-v3="podology"] .v3-care-prices {min-height:44px;display:inline-flex;align-items:center;gap:.45em;color:var(--v3-plum);text-underline-offset:.2em}
+[data-editorial-v3="podology"] #podo-prices-heading {scroll-margin-top:100px}
+[data-editorial-v3="podology"] .podo-rate-ledger {background:transparent;border:0;padding-inline:0}
+[data-editorial-v3="podology"] .podo-more-prices {border-color:var(--v3-line)}
+[data-editorial-v3="podology"] .podo-guide-secondary > section {border-color:var(--v3-line)}
+[data-editorial-v3="podology"] .podo-repeat-callout {background:#f5e9e9;border:0;border-left:2px solid #865971;color:var(--v3-ink)}
+[data-editorial-v3="podology"] .podo-repeat-callout .muted {color:#624955}
+:is([data-editorial-v3="portfolio"],[data-editorial-v3="podology"]) main :is(a,button,summary):focus-visible {outline:2px solid #72445d;outline-offset:3px}
+@media(min-width:861px) {
+  [data-editorial-v3="podology"] .v3-care-layout {grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);align-items:end}
+  [data-editorial-v3="podology"] .podo-guide-consult {align-self:end;margin-bottom:.3rem}
+}
+[data-editorial-v3="podology"] .podo-guide .tips {gap:0}
+[data-editorial-v3="podology"] .podo-guide .tips li {border-radius:0;border:0;border-bottom:1px solid var(--v3-line);background:transparent;box-shadow:none;padding-block:.62rem}
+[data-editorial-v3="podology"] .podo-guide .tips li:before {color:#72445d}
