@@ -229,11 +229,13 @@ p{margin:0 0 14px}
 dialog.sheet{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
 dialog.sheet::backdrop{background:rgba(25,12,20,.62)}
 .sheet-in{position:absolute;left:0;right:0;bottom:0;background:var(--bg-surface);border-radius:20px 20px 0 0;padding:24px var(--gut) calc(24px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
-.sheet-in h3{font-size:26px;padding-right:44px}
+.sheet-in h3{font-size:1.625rem;padding-right:44px}
 .sheet-close{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-hairline);background:var(--bg-subtle);color:var(--text-primary);font-size:18px}
-.sheet-in h4{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
+.sheet-in h4{font:600 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
 .sheet-in p{color:var(--text-primary)}
-.sheet-meta{display:flex;gap:18px;margin:4px 0 14px;font-weight:600;font-variant-numeric:tabular-nums}
+.sheet-in #sheetBody{font-size:1rem;overflow-wrap:anywhere}
+.sheet-in #sheetBody .actions .btn{font-size:.9375rem}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:18px;margin:4px 0 14px;font-weight:600;font-variant-numeric:tabular-nums}
 .q-step{margin-bottom:14px}
 
 /* podology */
