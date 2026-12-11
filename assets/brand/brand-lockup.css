@@ -75,7 +75,7 @@ html body header.top .wrap>.btn[href*="#specialists"],
 html body header.top .wrap>.btn[href$="#calc"],
 html body header.top .wrap>.btn[href*="booking.html"]{
   color:#fff;background:var(--ve-action);border-color:var(--ve-action);box-shadow:none;
-  min-height:44px;border-radius:7px;
+  min-height:44px;border-radius:var(--ve-action-radius,7px);
 }
 html body header.top .wrap>.btn[href*="#specialists"]:hover,
 html body header.top .wrap>.btn[href$="#calc"]:hover,
@@ -96,6 +96,11 @@ html body :is(.nav-drop-menu,.menu-sheet) a[aria-current="page"]{
   html body .menu-sheet a:not(.btn){display:flex;align-items:center}
   html body .menu-sheet .menu-group-label{line-height:1.35}
 }
+
+/* Opt in after checking the page-specific button variants. */
+body[data-venera-system="v3"]{--ve-action-radius:8px}
+body[data-venera-system="v3"] .top .icon-btn{border-radius:var(--ve-action-radius);color:#49293a;border-color:#b69eaa}
+body[data-venera-system="v3"] .top .icon-btn:is(:hover,:focus-visible){background:#f1e4eb;color:#49293a}
 
 /* Original image sources remain available without crowding the captions. */
 .venera-image-credit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:#62545a;font:400 .82rem/1.35 system-ui}
