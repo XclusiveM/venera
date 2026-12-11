@@ -48,6 +48,18 @@
   const $=id=>document.getElementById(id),root=$('styleForm'),picks=$('vjAdvisorPicks');
   if(!root||!picks)return;
   let recommendation='';
+  const choiceKey='venera:style-advisor:v1';
+  const choices=[...root.querySelectorAll('input[type="radio"]')];
+  function currentChoices(){
+    return Object.fromEntries(choices.filter(input=>input.checked).map(input=>[input.name,input.value]));
+  }
+  try{
+    const previous=JSON.parse(sessionStorage.getItem(choiceKey)||'null');
+    if(previous&&typeof previous==='object'){
+      choices.forEach(input=>{if(previous[input.name]===input.value)input.checked=true;});
+    }
+  }catch{}
+
   const el=(name,s,cl)=>{const n=document.createElement(name);if(s)n.textContent=s;if(cl)n.className=cl;return n;};
   const description=(choice,length)=>[shapes[choice.shape],lengths[length],finishNames[choice.finish],choice.accent==='microfrench'?'микрофренч':''].filter(Boolean).join(' · ');
   function showPhotoTechnique(card){
@@ -72,7 +84,7 @@
     else link.removeAttribute('href');
   }
   function update(){
-    const v=Object.fromEntries([...root.querySelectorAll('input:checked')].map(e=>[e.name,e.value]));
+    const v=currentChoices();
     const out=choose(v);
     $('advisorTitle').textContent=out.title;
     $('advisorExplanation').textContent=out.why;
@@ -83,9 +95,11 @@
     out.cards.forEach((card,i)=>{
       const link=el('a',null,'vj-advisor-option');
       const q=new URLSearchParams({color:card.color[1],shade:card.color[0],shape:card.shape,len:out.length,finish:card.finish,accent:card.accent});
-      link.href='idei-manikyura.html?'+q.toString()+'#tryon';
+      const previewAvailable=window.VeneraModules?.['design-studio']!==false;
+      const visit=new URLSearchParams({service:'mani-gel',idea:card.color[0]+' · '+description(card,out.length)});
+      link.href=previewAvailable?'idei-manikyura.html?'+q.toString()+'#tryon':'index.html?'+visit.toString()+'#calc';
       const swatch=el('i',null,'vj-advisor-swatch');swatch.style.setProperty('--swatch', '#'+card.color[1]);swatch.dataset.finish=card.finish;swatch.dataset.accent=card.accent;swatch.dataset.shape=card.shape;swatch.dataset.length=out.length;swatch.setAttribute('aria-hidden','true');
-      const text=el('span');text.append(el('small',card.tag),el('strong',card.color[0]),el('span',description(card,out.length)),el('b','Примерить →'));
+      const text=el('span');text.append(el('small',card.tag),el('strong',card.color[0]),el('span',description(card,out.length)),el('b',previewAvailable?'Примерить →':'К расчёту →'));
       if(i===0)link.classList.add('is-main');
       link.append(swatch,text);picks.append(link);
     });
@@ -93,7 +107,11 @@
     $('vjAdvisorFallback').hidden=true;$('vjAdvisorText').value='';
     $('advisorCopy').disabled=false;
   }
-  root.addEventListener('change',update);
+  root.addEventListener('change',event=>{
+    if(!choices.includes(event.target))return;
+    try{sessionStorage.setItem(choiceKey,JSON.stringify(currentChoices()));}catch{}
+    update();
+  });
   $('advisorCopy').addEventListener('click',async()=>{
     let copied=false;
     try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(recommendation);copied=true;}}catch{}
