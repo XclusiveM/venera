@@ -808,3 +808,16 @@ html{scroll-padding-top:calc(var(--top-height) + 10px)}
 @media(max-width:350px){
   :where(body)[data-journal-edition] :is(.top,.foot-site) .venera-brand .venera-wordmark{width:87px}
 }
+
+/* VENERA dialog palette; color belongs to the content panel, never the scrim. */
+#sheet>.sheet-in{
+ --vd-service-paper:#faf5eb;--vd-service-ink:#412134;--vd-service-plum:#64344d;--vd-service-line:#d8c6cc;--vd-service-edge:#917583;
+ background:var(--vd-service-paper);color:var(--vd-service-ink);
+ border:1px solid var(--vd-service-line);box-shadow:0 12px 38px #311b2a30;overscroll-behavior:contain;
+}
+#sheet>.sheet-in p{color:var(--vd-service-ink)}
+#sheet>.sheet-in h4{color:var(--vd-service-plum)}
+#sheet>.sheet-in .sheet-close{color:var(--vd-service-plum);background:#fffdf9;border-color:var(--vd-service-edge)}
+#sheet>.sheet-in :is(a,button):focus-visible{outline:2px solid #813d63;outline-offset:3px}
+#sheet>.sheet-in .actions>.btn{background:var(--vd-service-plum);color:#fff;border-color:var(--vd-service-plum);border-radius:8px;min-height:44px}
+#sheet>.sheet-in .actions>.btn:hover{background:#52283e;border-color:#52283e}

@@ -39,3 +39,14 @@ html:not(.venera-search-ready) .venera-search-trigger{display:none}
 }
 
 .venera-search-match{background:#f4dce4;color:inherit;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* VENERA semantic overlay colors. Limit these rules to the search dialog. */
+.venera-search-dialog{
+ --vd-search-paper:#faf5eb;--vd-search-tint:#f0e2e4;--vd-search-edge:#917583;
+ --vs-ink:#412134;--vs-muted:#67515d;--vs-accent:#64344d;--vs-line:#d8c6cc;
+ background:var(--vd-search-paper);border-radius:14px;box-shadow:0 12px 38px #311b2a30;
+}
+.venera-search-dialog .venera-search-input{background:#fffdf9;border-color:var(--vd-search-edge)}
+.venera-search-dialog :is(.venera-search-link:hover,.venera-search-link:focus-visible,.venera-search-match){background:var(--vd-search-tint);color:var(--vs-ink)}
+.venera-search-dialog .venera-search-link{min-height:44px}
+.venera-search-dialog :is(a,button,input):focus-visible{outline-color:#813d63}
