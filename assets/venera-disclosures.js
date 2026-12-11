@@ -16,9 +16,10 @@
         fold.append(summary,list);nav.append(fold);label.hidden=true;
         if(active){fold.open=true;active.focus({preventScroll:true});}
       } else if(fold){
-        var focus=fold.contains(document.activeElement);
+        var active=fold.contains(document.activeElement)?document.activeElement:null;
+        var retained=active&&(list.contains(active)?active:list.querySelector('a'));
         fold.before(list);fold.remove();fold=null;label.hidden=false;
-        if(focus)list.querySelector('a')?.focus({preventScroll:true});
+        retained?.focus({preventScroll:true});
       }
     }
     adapt();
