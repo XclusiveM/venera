@@ -30,10 +30,14 @@
     [/мужские руки/g,' мужской маникюр '],
     [/мужские стопы|мужские ноги/g,' мужской педикюр ']
   ];
-  function terms(s) {
+  function terms(s, query) {
     var text = norm(s);
     phraseRules.forEach(function (pair) { text=text.replace(pair[0],pair[1]); });
-    return text.split(/ +/).filter(function(x){return x.length>=2&&!stop.has(x);}).flatMap(function(x){return (lex.get(x)||x).split(' ');});
+    var words=text.split(/ +/);
+    return words.filter(function(x){
+      // A single typed letter initiates search; one-letter words inside natural queries stay stopwords.
+      return x.length===1 ? query&&words.length===1 : x.length>=2&&!stop.has(x);
+    }).flatMap(function(x){return (lex.get(x)||x).split(' ');});
   }
   function stem(x) {
     if (!/^[а-я]{5,}$/.test(x)) return x;
@@ -61,7 +65,8 @@
       if(t===w) return 1;
       var y=stem(t);
       if (x.length>=3&&x===y) v=Math.max(v,.87);
-      else if (w.length>=4 && t.length>=5 && t.startsWith(w))v=Math.max(v,.67);
+      else if (t.startsWith(w))v=Math.max(v,w.length===1?.54:w.length===2?.71:.82);
+      else if(w.length>=3&&t.includes(w))v=Math.max(v,.56);
       else if (!known && maxEdits(w) && t.length>=4 && (w[0]===t[0] || w[1]===t[1])) {
         var key=w+'|'+t;
         if(!cache.has(key)) cache.set(key,distance(w,t,maxEdits(w)));
@@ -83,7 +88,7 @@
     var tradeRank={service:6,tool:5,contact:5,gift:5,master:5,price:3,shade:3,faq:2,article:1,idea:1,work:0,page:0};
     return function find(input) {
       if (String(input || '').length>100 || /[<>]/.test(String(input || ''))) return [];
-      var original=norm(input), tokens=terms(input);
+      var original=norm(input), tokens=terms(input,true);
       if (!tokens.length && /прайс|цен[аыу]|стоимост|сколько сто/.test(original)) tokens=['прайс'];
       if (!tokens.length || tokens.length>12) return [];
       tokens = tokens.flatMap(function(w){
@@ -114,6 +119,7 @@
         var phrase=tokens.join(' ');
         if(tokens.length>1&&rec[1].join(' ').includes(phrase)) score+=16;
         if(rec[4]===original)score+=26;
+        if(tokens.length===1&&rec[1][0]?.startsWith(tokens[0]))score+=12;
         score+=tradeRank[e[0]]||0;
         if(cost&&e[0]==='price')score+=19;
         if(wantBook&&['tool','master'].includes(e[0]))score+=15;
@@ -168,6 +174,26 @@
     var node=doc.createElement(tag); if(classname)node.className=classname;
     if(label)node.textContent=label;return node;
   }
+  function highlighted(node,value,query) {
+    // Match original letter runs with offsets intact, including Ё/Е. Never interpret text as HTML.
+    var q=norm(query).split(' ').filter(function(x){return x&&(x.length>1?!stop.has(x):norm(query).length===1);});
+    if(!q.length){node.textContent=value;return node;}
+    var at=0;
+    for(var m of value.matchAll(/[a-zа-яё0-9]+/giu)){
+      var word=m[0], lower=word.toLowerCase().replace(/ё/g,'е'), hit=null;
+      for(var part of q){
+        var a=lower.indexOf(part);
+        if(a<0||(part.length<3&&a!==0))continue;
+        if(!hit||a<hit[0]||(a===hit[0]&&part.length>hit[1]))hit=[a,part.length];
+      }
+      if(!hit)continue;
+      var start=m.index+hit[0], end=start+hit[1];
+      node.append(doc.createTextNode(value.slice(at,start)),make('mark','venera-search-match',value.slice(start,end)));
+      at=end;
+    }
+    node.append(doc.createTextNode(value.slice(at)));
+    return node;
+  }
   function emit(name,category) {
     doc.dispatchEvent(new CustomEvent(name,{detail:category?Object.freeze({category:category}):null}));
   }
@@ -190,7 +216,7 @@
   function show(query) {
     var i=++queryGeneration;
     list.replaceChildren();more.hidden=true;
-    starters.hidden=norm(query).length>=2;
+    starters.hidden=norm(query).length>=1;
     if(!starters.hidden){announce('');return;}
     if(engine){results(query);return;}
     announce('Подготовка поиска…');
@@ -218,8 +244,8 @@
     matches.slice(0,visible).forEach(function(e){
       var li=make('li'), a=make('a','venera-search-link');
       a.href=e[3];a.dataset.category=e[0];
-      a.append(make('span','venera-search-type',labels[e[0]]||'Страница'),make('strong','venera-search-name',e[1]));
-      if(e[2])a.append(make('span','venera-search-description',e[2]));
+      a.append(make('span','venera-search-type',labels[e[0]]||'Страница'),highlighted(make('strong','venera-search-name'),e[1],query));
+      if(e[2])a.append(highlighted(make('span','venera-search-description'),e[2],query));
       li.append(a); list.append(li);
     });
   }
@@ -291,7 +317,7 @@
     if(typeof dialog.showModal!=='function')return;
     if(dialog.open)return;
     opener=trigger;dialog.showModal();input.focus();visible=12;show(input.value);
-    readIndex().catch(function(){});
+    readIndex().then(function(data){if(!engine)engine=makeSearch(data);}).catch(function(){});
     emit('venera:search-open');
   });
 }(typeof window==='undefined' ? null : window));

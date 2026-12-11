@@ -37,3 +37,5 @@ html:not(.venera-search-ready) .venera-search-trigger{display:none}
   .venera-search-dialog{max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 10px))}
   .venera-search-shortcuts a{padding:0 9px;font-size:.875em}
 }
+
+.venera-search-match{background:#f4dce4;color:inherit;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
