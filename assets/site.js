@@ -461,7 +461,26 @@
   function say(t) { var el = $('#toast'); if (!el) return; el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 3200); }
 
   /* ---------- Метрика: цели (работают, только если счётчик подключён и есть согласие) ---------- */
-  function goal(n) { try { if (window.ym && CFG.metrika) window.ym(CFG.metrika, 'reachGoal', n); } catch (e) {} }
+  var metrikaReady = false;
+  var metrikaGoals = new Set([
+    'book_click','telegram_click','phone_click','info_open','quiz_done','foot_quiz','map_open','share','gift_order',
+    'site_search_open','site_search_result_open','section_open','calculator_use','studio_tryon_use'
+  ]);
+  function goal(n) {
+    if (!metrikaReady || !metrikaGoals.has(n)) return;
+    try {
+      if (localStorage.getItem('venera_consent') === 'yes' && typeof window.ym === 'function')
+        window.ym(CFG.metrika, 'reachGoal', n);
+    } catch (e) {}
+  }
+  document.addEventListener('venera:search-open', function () { goal('site_search_open'); });
+  document.addEventListener('venera:search-result', function () { goal('site_search_result_open'); });
+  document.addEventListener('toggle', function (e) {
+    if (e.target.open && e.target.matches('details[data-venera-disclosure]')) goal('section_open');
+  }, true);
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('#nailShape,#nailLength')) goal('studio_tryon_use');
+  });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a,button'); if (!a) return;
     var h = a.getAttribute('href') || '';
@@ -469,6 +488,8 @@
     else if (h.indexOf('t.me/') > -1) goal('telegram_click');
     else if (h.indexOf('tel:') === 0) goal('phone_click');
     if (a.dataset.goal) goal(a.dataset.goal);
+    if (a.closest('#calc') && a.matches('#svcList button,#extras button,#booking-review summary')) goal('calculator_use');
+    if (a.closest('#tryon') && a.matches('.sw,[data-shape],[data-studio-shade]')) goal('studio_tryon_use');
   }, true);
 
   // Keyboard navigation for all tab groups; skip tabs unavailable to a master.
@@ -1826,9 +1847,11 @@
 
   /* ---------- Яндекс Метрика с согласием ---------- */
   safe('metrika', function () {
-    if (!CFG.metrika) return;
+    // Never auto-activate in DEMO; approval and ID have to be explicitly configured for production.
+    if (!CFG.analytics || CFG.analytics.environment !== 'production' || CFG.analytics.enabled !== true ||
+        location.protocol !== 'https:' || typeof CFG.metrika !== 'string' || !/^\d{4,15}$/.test(CFG.metrika)) return;
     var key = 'venera_consent', v = null; try { v = localStorage.getItem(key); } catch (e) {}
-    function load() { (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym'); window.ym(CFG.metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true }); }
+    function load() { if (metrikaReady) return; metrikaReady = true; (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym'); window.ym(CFG.metrika, 'init', { defer: true, clickmap: false, trackLinks: false, accurateTrackBounce: false, webvisor: false, trackHash: false, disableYtm: true }); }
     if (v === 'yes') { load(); return; } if (v === 'no') return;
     var c = $('#consent'); if (!c) return;
     c.innerHTML = '<p>Сайт может использовать cookie Яндекс Метрики, чтобы понимать, какие разделы полезны. <a href="politika.html">Подробнее</a></p><div class="actions"><button class="btn btn-sm" type="button" data-c="yes">Хорошо</button><button class="btn btn-sm btn-line" type="button" data-c="no">Без статистики</button></div>';
