@@ -1,0 +1,39 @@
+/* Match the site's editorial paper and wine palette; keep navigation at 44px. */
+html:not(.venera-search-ready) .venera-search-trigger{display:none}
+.venera-search-trigger:is(:hover,:focus-visible){background:var(--header-cta-bg,#f2e4e8);color:var(--bg-dark,#23141d)}
+.venera-search-dialog{
+  --vs-ink:var(--text-primary,#261720);--vs-muted:var(--text-secondary,#66515b);
+  --vs-accent:var(--accent,#8f163b);--vs-line:var(--border-hairline,#e5dad6);
+  width:min(660px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
+  margin:auto;padding:0;border:1px solid var(--vs-line);border-radius:18px;overflow:auto;overscroll-behavior:contain;
+  color:var(--vs-ink);background:var(--bg-canvas,#fbf8f5);box-shadow:0 20px 70px #23141d45;
+  font:400 16px/1.5 var(--font-sans,system-ui,sans-serif);
+}
+.venera-search-dialog::backdrop{background:rgba(35,20,29,.54)}
+.venera-search-panel{position:relative;padding:clamp(16px,4vw,36px);min-width:0}
+.venera-search-heading{margin:0 50px 18px 0;color:var(--vs-ink);font:400 clamp(26px,5.4vw,38px)/1.15 var(--font-display,Georgia,serif)}
+.venera-search-close,.venera-search-more{min-height:44px;background:var(--bg-surface,#fff);color:var(--vs-accent);border:1px solid var(--vs-line);font:inherit;cursor:pointer}
+.venera-search-close{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:44px;border-radius:50%;font-size:27px}
+.venera-search-input{display:block;width:100%;height:auto;min-height:48px;padding:10px 12px;border:1px solid var(--border-control,#937c87);border-radius:10px;color:var(--vs-ink);background:var(--bg-surface,#fff);font:inherit}
+.venera-search-input::placeholder{color:var(--vs-muted)}
+.venera-search-status{margin:10px 0;color:var(--vs-muted);font-size:.875em}
+.venera-search-status:empty{margin:0}
+.venera-search-start{margin-top:16px}
+.venera-search-start>p{margin:0 0 6px;color:var(--vs-muted);font-size:.875em}
+.venera-search-shortcuts{display:flex;flex-wrap:wrap;gap:6px}
+.venera-search-shortcuts a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;padding:0 12px;border:1px solid var(--vs-line);border-radius:40px;color:var(--vs-accent);background:var(--bg-surface,#fff)}
+.venera-search-results{padding:0;margin:0;list-style:none}
+.venera-search-link{display:block;padding:9px 5px;text-decoration:none;color:var(--vs-ink);border-block-start:1px solid var(--vs-line);overflow-wrap:anywhere}
+.venera-search-link:hover,.venera-search-link:focus-visible{background:var(--bg-tint,#faeff2);color:var(--vs-ink)}
+.venera-search-type{display:block;margin-bottom:1px;color:var(--vs-accent);font-size:.75em}
+.venera-search-name{display:block;font-weight:600;line-height:1.35}
+.venera-search-description{display:block;color:var(--vs-muted);font-size:.875em;line-height:1.4;margin-top:3px}
+.venera-search-more{width:100%;margin-top:10px;border-radius:10px}
+.venera-search-dialog [hidden]{display:none}
+.venera-search-dialog :is(a,button,input):focus-visible{outline:2px solid var(--vs-accent);outline-offset:3px}
+:is([id^="venera-faq-"],[id^="venera-price-"],[id^="venera-work-"],[id^="venera-master-"],[id^="venera-lab-idea-"]){scroll-margin-block-start:90px}
+@media (max-width:560px){
+  .venera-search-dialog{margin:max(10px,env(safe-area-inset-top)) auto auto}
+  .venera-search-dialog{max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 10px))}
+  .venera-search-shortcuts a{padding:0 9px;font-size:.875em}
+}
