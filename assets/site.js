@@ -1716,7 +1716,11 @@
     }
     function syncTabState() {
       root.setAttribute('data-who', who);
-      $$('[data-gift]', root).forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.gift === who)); });
+      $$('[data-gift]', root).forEach(function (x) {
+        var selected=x.dataset.gift === who;
+        x.setAttribute('aria-selected', String(selected));
+        x.tabIndex=selected ? 0 : -1;
+      });
       syncThemeButtons();
     }
     syncTabState();
