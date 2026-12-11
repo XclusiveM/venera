@@ -1591,7 +1591,13 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
  .hero-image-info>summary:focus-visible{outline:2px solid #63314a;outline-offset:-3px;border-radius:4px}
  .hero-image-info>p{position:absolute;bottom:calc(100% + 4px);right:0;width:min(254px,75vw);margin:0;padding:12px 14px;background:#fffaf6;color:#35252c;border:1px solid #c8b3bd;border-radius:8px;font:400 13px/1.5 system-ui;box-shadow:0 6px 20px #35252c22}
 </style>
-</head>
+<style id="hero-u-tablet-framing">
+@media(min-width:700px) and (max-width:899px){
+ body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo{aspect-ratio:1/1;max-height:none;max-width:515px}
+ body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo picture{display:block;width:100%;height:100%}
+ body[data-journal-edition="main"] main .home-hero .hero-photo-main .hero-photo img{width:100%;height:100%;object-position:50% 0}
+}
+</style></head>
 <body data-journal-edition="main">
 <a class="skip" href="#main">К содержанию</a>
 <header class="top"><div class="wrap">
