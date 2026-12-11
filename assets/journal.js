@@ -62,6 +62,24 @@
         </div>
       </article>
     `).join('');
+    for (const img of grid.querySelectorAll('.journal-card-media img')) {
+      const showTextCover = () => {
+        if (!img.isConnected) return;
+        const card = img.closest('.journal-card');
+        const meta = items.find(art => art.slug === card?.dataset.journalCover);
+        if (!meta) return;
+        const cover = document.createElement('span');
+        cover.className = 'journal-editorial-cover';
+        const mark = document.createElement('small');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = 'VENERA JOURNAL';
+        cover.append(mark, textCovers[meta.slug] || meta.categoryLabel);
+        img.parentElement.setAttribute('aria-label', meta.title);
+        img.replaceWith(cover);
+      };
+      img.addEventListener('error', showTextCover, {once:true});
+      if (img.complete && !img.naturalWidth) showTextCover();
+    }
   }
 
   function articleMarkup(article) {
@@ -72,7 +90,9 @@
 
   function loadReaderCatalog() {
     if (!readerCatalog) {
-      readerCatalog = fetch('data/journal.json')
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4500);
+      readerCatalog = fetch('data/journal.json',{signal:controller.signal})
         .then(response => {
           if (!response.ok) throw new Error('Journal catalog unavailable');
           return response.json();
@@ -80,7 +100,8 @@
         .catch(() => {
           readerCatalog = undefined;
           return null;
-        });
+        })
+        .finally(() => clearTimeout(timeout));
     }
     return readerCatalog;
   }
@@ -149,12 +170,45 @@
       u.searchParams.set('article', slug);
       history.pushState({ article: slug }, '', u.toString());
     }
+    const cover = readerEl.querySelector('.journal-article-cover img');
+    if(cover){
+      const hideMissingCover=()=>{cover.closest('figure').hidden=true;};
+      cover.addEventListener('error', hideMissingCover,{once:true});
+      if(cover.complete&&!cover.naturalWidth)hideMissingCover();
+    }
     if (!art.editorialBlocks && !art.body) {
       const prose = readerEl.querySelector('.journal-reader-prose');
-      loadReaderCatalog().then(data => {
-        const expanded = data?.articles?.find(item => item.slug === slug && item.status === 'published');
-        if (expanded && prose.isConnected) prose.innerHTML = articleMarkup(expanded);
-      });
+      const status = document.createElement('p');
+      status.className = 'muted';
+      status.setAttribute('role','status');
+      const retry = document.createElement('button');
+      retry.type='button';
+      retry.className='hero-textlink';
+      retry.textContent='Повторить загрузку';
+      function hydrate(fromRetry) {
+        const retainFocus=fromRetry && document.activeElement===retry;
+        retry.disabled=true;
+        status.textContent='Загружаем текст…';
+        loadReaderCatalog().then(data => {
+          if (!prose.isConnected) return;
+          const expanded = data?.articles?.find(item => item.slug === slug && item.status === 'published');
+          if (expanded && (expanded.editorialBlocks || expanded.body)){
+            prose.innerHTML = articleMarkup(expanded);
+            if(retainFocus && (document.activeElement===document.body || document.activeElement===retry)){
+              const text=prose.querySelector('p,h3');
+              if(text){text.tabIndex=-1;text.focus();}
+            }
+          } else {
+            status.textContent='Текст не загрузился. Повторите попытку или откройте полную статью.';
+            retry.disabled=false;
+            if(!retry.isConnected)prose.append(retry);
+            if(retainFocus && document.activeElement===document.body)retry.focus();
+          }
+        });
+      }
+      prose.append(status);
+      retry.addEventListener('click',()=>hydrate(true));
+      hydrate(false);
     }
     const heading = readerEl.querySelector('#journalReaderTitle');
     heading.focus({ preventScroll: true });
@@ -230,6 +284,8 @@
       if (initialSlug) openArticle(initialSlug, false);
     })
     .catch(() => {
-      grid.innerHTML = '<p class="muted">Не удалось загрузить материалы журнала. Обновите страницу.</p>';
+      const fallback=grid.querySelector('.journal-static-list');
+      if(fallback && issueStatus)issueStatus.textContent='Не удалось загрузить рубрики. Все статьи доступны в списке ниже.';
+      else if(!fallback)grid.innerHTML='<p class="muted">Не удалось загрузить материалы журнала.</p>';
     });
 })();
