@@ -83,6 +83,24 @@
 }
 @media(min-width:380px) and (max-width:600px){#style-advisor [data-field="occasion"]{grid-template-columns:minmax(0,1.26fr) minmax(0,.88fr) minmax(0,.86fr)}}
 @media(max-width:360px){#style-advisor [data-field="outfit"] span{gap:4px;padding-inline:3px;font-size:.79rem}#style-advisor [data-field="outfit"] span::before{width:13px;height:13px}}
+/* Advisor: editorial swatches and one clear next action. */
+#style-advisor .vj-advisor-jump{background:#562c41;color:#fff;border-color:#562c41}
+#style-advisor .vj-advisor-jump:hover{background:#452033;border-color:#452033}
+#style-advisor #advisor-result{background:#f6eeeb;color:#402236;border:1px solid #d5c1c6;border-radius:12px}
+#style-advisor #advisor-result :is(h3,.result-top){color:#562c41}
+#style-advisor #advisor-result .result-top{gap:8px;flex-wrap:wrap;letter-spacing:.085em}
+#style-advisor #advisor-result :is(p,.small,.vj-advisor-option span,.vj-advisor-option small){color:#624650}
+#style-advisor #advisor-result .vj-advisor-option{background:transparent;color:#402236;border:0;border-bottom:1px solid #d8c6c7;border-radius:0}
+#style-advisor #advisor-result .vj-advisor-option.is-main{background:#fffaf7;border:1px solid #b797a1;border-radius:8px}
+#style-advisor #advisor-result .vj-advisor-option:hover{background:#fffaf7}
+#style-advisor #advisor-result .vj-advisor-option :is(strong,b){color:#562c41}
+#style-advisor #advisor-result .advisor-finish-next{background:transparent;border:0;border-top:1px solid #d8c6c7;border-radius:0;padding:12px 0 0}
+#style-advisor #advisor-result .advisor-finish-next h4{color:#562c41}
+#style-advisor #advisor-result .advisor-actions .btn{color:#562c41;background:transparent;border-color:#947783}
+#style-advisor #advisor-result #advisorCopy:not(:disabled){background:#562c41;border-color:#562c41;color:#fff}
+#style-advisor #advisor-result #advisorCopy:not(:disabled):hover{background:#452033}
+#style-advisor :is(a,button):focus-visible{outline:2px solid #672d48;outline-offset:3px}
+@media(max-width:600px){#style-advisor #advisor-result{padding:16px 14px}#style-advisor .vj-advisor-jump{border-radius:8px}}
 </style></head>
 <body data-journal-edition="atelier">
 <a class="skip" href="#main">К содержанию</a>
