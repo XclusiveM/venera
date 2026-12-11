@@ -33,3 +33,12 @@
  .men-editorial-pages .men-care-note{padding:0 0 0 14px}
  .men-editorial-pages .men-care-note h2{font-size:clamp(1.25rem,5vw,1.65rem)}
 }
+
+.men-page #calc[data-mens-manicure="true"] .booking-visit-preferences{margin:.65rem 0}
+.men-page #calc[data-mens-manicure="true"] .booking-visit-preferences>summary{min-height:44px;align-content:center;cursor:pointer;color:inherit;font-weight:650}
+@media(min-width:681px){.men-page #calc[data-mens-manicure="true"] .booking-visit-preferences>summary{margin-bottom:5px}}
+@media(max-width:680px){
+ .men-page #calc[data-mens-manicure="true"] .summary[data-has-selection="false"] :is(.booking-visit-preferences,.booking-actions-row,#sendReq,#sendReq ~ .note){display:none}
+ .men-page #calc[data-mens-manicure="true"] .booking-visit-preferences{border-block:1px solid #d5beb6;padding:0 2px}
+ .men-page #calc[data-mens-manicure="true"] .booking-visit-preferences:not([open])>:not(summary){display:none}
+}

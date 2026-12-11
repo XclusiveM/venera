@@ -895,7 +895,7 @@
     summary.id = 'booking-review';
     summary.tabIndex = -1;
     summary.setAttribute('aria-label', 'Расчёт и запись');
-    if (!mensManicurePage) {
+    if (!mensManicurePage || matchMedia('(max-width:680px)').matches) {
       var prefDay=$('#whenDay',root),prefTime=$('#whenTime',root);
       if (prefDay && prefTime) {
         var beforePrefs=prefDay.previousElementSibling;
