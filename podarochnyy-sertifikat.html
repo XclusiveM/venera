@@ -57,7 +57,16 @@
 #gift .gift-settings{width:100%;max-width:44rem;margin-inline:auto;box-sizing:border-box}
 </style></noscript>
 <script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
-</head>
+<style id="gift-editorial-composition">
+.gift-page #main .page-hero{background:#f1e8e3}
+.gift-page #main .page-hero .actions>a.btn,.gift-page #gift #gOrder{background:#562c41;color:#fff;border-color:#562c41}
+.gift-page #main .page-hero .actions>a.btn:hover,.gift-page #gift #gOrder:hover{background:#452033;border-color:#452033}
+.gift-page #gift .gift-preview-stage{background:#f4e9e7;border:0;border-radius:10px}
+.gift-page #gift .gift-step{background:transparent;border:0;border-top:1px solid #d5bdbe;padding-inline:0;padding-block-start:18px}
+.gift-page #gift .gift-step .field:focus-visible,.gift-page #gift :is(.chip,.gift-review,.gift-jump):focus-visible{outline:2px solid #6b354d;outline-offset:2px}
+.gift-page #gift .gift-step h3 span{color:#663149}
+@media(max-width:480px){.gift-page #gift .gift-preview-stage{padding:14px}.gift-page #gift .gift-step{margin-top:10px}}
+</style></head>
 <body data-journal-edition="gift" class="gift-page">
 <a class="skip" href="#main">К содержанию</a>
 <header class="top"><div class="wrap">
@@ -84,7 +93,7 @@
 <main id="main" tabindex="-1">
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / Подарочный сертификат</nav>
-<h1>Подарочный сертификат</h1><p class="lead gift-js-only">Выберите сумму или услугу и добавьте имена. Возможность записи к выбранному мастеру уточнит студия.</p><p class="lead gift-static-only">Подарите маникюр, педикюр или сумму на выбор. Оформление и возможность записи к мастеру уточнит студия.</p>
+<h1>Подарочный сертификат</h1><p class="lead gift-js-only">Выберите сумму или услугу и подпишите открытку. Дату и доступность мастера уточнит студия.</p><p class="lead gift-static-only">Подарите маникюр, педикюр или сумму на выбор. Оформление и возможность записи к мастеру уточнит студия.</p>
 <div class="actions" data-hero-end><a class="btn" href="#gift-settings">Собрать сертификат <span aria-hidden="true">↓</span></a></div>
 </div></section><section class="section "><div class="wrap"><div class="gift" id="gift">
 <div class="gift-preview-stage" id="gift-preview" tabindex="-1" role="region" aria-labelledby="gift-preview-title"><span class="gift-preview-kicker" id="gift-preview-title">Образец открытки</span><canvas id="giftCanvas" width="1200" height="760" role="img" aria-label="Превью подарочного сертификата"></canvas><p class="note" style="text-align:center;margin:12px 0 0">Образец открытки обновляется при вводе. Оформление и отправку подтверждает мастер.</p><a class="gift-review" href="#gift-settings">Вернуться к настройкам <span aria-hidden="true">↓</span></a></div>
