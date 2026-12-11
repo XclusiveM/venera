@@ -232,7 +232,7 @@
       img.alt = (record.master === 'diana' ? 'Работа мастера Дианы (Bumpix): ' : 'Фото из галереи студии «Венера»: ') + record.title;
       img.removeAttribute('src');
       img.hidden = true;
-      if (imageStatus) imageStatus.textContent = '';
+      if (imageStatus) imageStatus.textContent = 'Загружаем фото…';
       var ticket = ++sourceTicket, failures = 0, fullReady = false;
       function fetchImage(src, isFull) {
         var loader = new Image();
@@ -241,6 +241,7 @@
           fullReady = isFull;
           img.src = src;
           img.hidden = false;
+          if (imageStatus) imageStatus.textContent = '';
         };
         loader.onerror = function () {
           if (ticket !== sourceTicket || ++failures < 2) return;
@@ -1804,6 +1805,7 @@
         draw();
         var png = cv.toDataURL('image/png'), dialog = $('#giftPng');
         var a = $('#giftPngSave');
+        if (status) status.textContent = '';
         if (dialog && a && typeof dialog.showModal === 'function') {
           var image = $('#giftPngImage');
           image.alt = cv.getAttribute('aria-label');
