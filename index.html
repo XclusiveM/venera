@@ -1603,7 +1603,7 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 .home-hero .hero-actions .hero-primary,.home-hero .hero-actions .hero-textlink{
  font-size:.9375rem;line-height:1.28;max-inline-size:100%;white-space:normal;
 }
-@media(max-width:599px){
+@media(max-width:899px){
  .home-hero .venera-first-rates{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
   max-inline-size:26rem;margin:.5rem auto 0;
@@ -1627,6 +1627,157 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
  .venera-first-rates>a:focus-visible{outline:2px solid var(--action-primary);outline-offset:-2px;border-radius:var(--radius-control)}
  .home-hero+.quick-prices .quick-prices-inner>a[href^="manikyur.html#price-mani-"]{display:none}
  .home-hero+.quick-prices .quick-prices-inner>a:last-child{justify-content:space-between}
+}
+</style>
+
+<style id="venera-visit-editorial">
+.venera-visit-tools{--visit-note:#695461;--visit-line:#cdbdc4;background:#f8f2ef}
+.venera-visit-tools .venera-visit-heading{max-inline-size:36rem;margin-block-end:0}
+.venera-visit-tools .venera-visit-heading h2{max-inline-size:min(100%,13ch);overflow-wrap:anywhere;hyphens:manual;font-size:clamp(2rem,4.2vw,3.7rem);font-weight:500;line-height:1.04}
+.venera-visit-tools .venera-visit-heading p{max-inline-size:33ch}
+.venera-visit-tools .venera-visit-hub{margin-block:0 clamp(18px,3vw,34px)}
+.venera-visit-tools .venera-visit-commercial .btn,.venera-visit-tools .venera-visit-commercial a{font-size:.9375rem}
+.venera-visit-chapter h3{margin:0 0 .4rem;color:#402539;font:500 clamp(1.35rem,3vw,2.1rem)/1.08 var(--serif,Georgia,serif)}
+.venera-visit-inspiration,.venera-visit-care{margin-block-start:clamp(12px,2.4vw,28px)}
+.venera-visit-inspiration>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ width:min(100% - 2 * var(--gut,16px),var(--wrap,1200px) - 2 * var(--gut,16px));min-height:56px;padding:.55rem .45rem;border-block:1px solid var(--visit-line);
+ list-style:none;cursor:pointer;background:#efe2e7;color:#402539
+}
+.venera-visit-inspiration>summary::-webkit-details-marker{display:none}
+.venera-visit-inspiration>summary>span:first-child{min-width:0;overflow-wrap:anywhere}
+.venera-visit-inspiration>summary strong{display:block;font:550 clamp(1.3rem,2.3vw,1.85rem)/1.12 var(--serif,Georgia,serif)}
+.venera-visit-inspiration>summary small{display:block;margin-top:3px;color:var(--visit-note);font-size:.875rem}
+.venera-visit-inspiration[open]>summary .venera-visit-indicator::after{transform:none}
+@media(min-width:900px){
+ .venera-visit-tools .venera-visit-heading{display:grid;max-inline-size:none;grid-template-columns:1.04fr 1fr;gap:0 clamp(30px,7vw,100px)}
+ .venera-visit-tools .venera-visit-heading :is(.eyebrow,h2){grid-column:1}
+ .venera-visit-tools .venera-visit-heading p{grid-column:2;grid-row:2;align-self:start;margin-top:.7rem;max-inline-size:34ch}
+ .venera-visit-tools .venera-visit-commercial{grid-column:2;grid-row:2;align-self:end;margin-top:3.3rem}
+}
+.venera-visit-tools .venera-visit-disclosure{margin-block-end:0}
+.venera-visit-tools .venera-visit-disclosure>summary{
+ min-height:54px;padding:.45rem .45rem;border:0;border-top:1px solid var(--visit-line);
+ border-radius:0;background:transparent;color:var(--action-primary)
+}
+.venera-visit-tools .venera-visit-disclosure[open]>summary{background:#eee3e8;border-color:var(--visit-line)}
+.venera-visit-tools .venera-visit-disclosure>summary :is(strong,small){overflow-wrap:anywhere}
+.venera-visit-tools .venera-visit-disclosure>summary strong{font-size:1rem}
+.venera-visit-tools .venera-visit-shortcuts{margin-block:0}
+.venera-visit-tools .venera-visit-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.15rem}
+.venera-visit-tools .venera-visit-choices a,.venera-visit-gift>a{
+ display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;
+ padding:.45rem;border:0;border-top:1px solid var(--visit-line);border-radius:0;
+ background:transparent;color:var(--action-primary);text-decoration:none
+}
+.venera-visit-gift>a{border-bottom:1px solid var(--visit-line)}
+.venera-visit-gift>a small{display:block;color:var(--visit-note);font-size:.81rem}
+.venera-visit-tools :is(summary,a):focus-visible{outline-offset:1px}
+.venera-visit-tools :is(.venera-visit-choices,.venera-visit-gift) a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:599px){.venera-visit-tools .venera-visit-choices{grid-template-columns:1fr}}
+</style>
+
+
+<style id="venera-ending-editorial">
+body[data-venera-system="v3"] #visit .vj-connect{
+ padding:0;border:0;border-radius:0;background:transparent;gap:clamp(14px,3vw,34px)
+}
+body[data-venera-system="v3"] #visit .vj-connect-links{gap:0}
+body[data-venera-system="v3"] #visit .vj-connect-item{
+ grid-template-columns:24px minmax(0,1fr) 16px;min-height:54px;padding:.4rem 0;
+ border:0;border-radius:0;border-block-start:1px solid var(--border-hairline);
+ color:var(--action-primary);background:transparent
+}
+body[data-venera-system="v3"] #visit .vj-connect-item:last-child{border-block-end:1px solid var(--border-hairline)}
+body[data-venera-system="v3"] #visit .vj-connect-item:hover{background:#f3e8ec}
+body[data-venera-system="v3"] #visit .vj-connect-icon{width:24px;height:24px;background:transparent;color:var(--action-primary)}
+body[data-venera-system="v3"] #visit .vj-connect-item small{color:#695662;overflow-wrap:anywhere}
+body[data-venera-system="v3"] #visit .venera-way{border-width:1px 0;border-radius:0;padding-inline:0;background:transparent}
+body[data-venera-system="v3"] #visit :is(.venera-way-more,.vj-connect-links) a:focus-visible,
+body[data-venera-system="v3"] #faq summary:focus-visible{outline:2px solid var(--action-primary);outline-offset:2px}
+body[data-venera-system="v3"] #visit .venera-way-actions .btn{
+ font-size:.9375rem;border-radius:var(--radius-control);min-height:44px;white-space:normal
+}
+body[data-venera-system="v3"] #visit .venera-way-actions .btn-line{color:var(--action-primary);border-color:#9b7d89;background:transparent}
+body[data-venera-system="v3"] #visit .venera-way-actions .btn:not(.btn-line){background:var(--action-primary);border-color:var(--action-primary);color:white}
+body[data-venera-system="v3"] #faq .faq-group details{border:0;border-top:1px solid var(--border-hairline);border-radius:0;background:transparent}
+body[data-venera-system="v3"] #faq .faq-group summary{min-height:44px;font-size:1rem}
+body[data-venera-system="v3"] .foot-site{background:#322633;color:#eee2e9;border-color:#695568}
+body[data-venera-system="v3"] .foot-site :is(.brand, a){color:#fff8fa}
+body[data-venera-system="v3"] .foot-site :is(.foot-legal,.venera-return-top){border-color:#695568;color:#e4d7df}
+.foot-site .foot-grid nav{min-width:0}
+.foot-site .foot-grid nav h2{color:#f3e4ed;font:550 1.18rem/1.3 var(--serif,Georgia,serif);margin:0 0 .45rem}
+.foot-site .foot-grid nav a{min-height:44px;align-content:center;display:inline-grid;overflow-wrap:anywhere}
+.foot-site a:focus-visible{outline:2px solid #f2cadf;outline-offset:2px}
+@media(max-width:680px){
+ .foot-site .foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .65rem}
+ .foot-site .foot-grid>div{grid-column:1/-1}
+ .foot-site .foot-grid nav .foot-links{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+}
+</style>
+
+<style id="venera-folio-editorial">
+body[data-venera-system="v3"][data-journal-edition="main"] #services .services-menu{
+ display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--border-hairline)
+}
+body[data-venera-system="v3"][data-journal-edition="main"] #services .service-row{
+ display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto;
+ min-height:0;gap:.3rem .7rem;align-items:center;padding:clamp(.65rem,1.5vw,1.15rem) 0;
+ background:transparent;border:0;border-bottom:1px solid var(--border-hairline)
+}
+body[data-venera-system="v3"][data-journal-edition="main"] #services .service-row:is(:hover,:focus-visible){background:#f6eeef}
+body[data-venera-system="v3"][data-journal-edition="main"] #services .service-row-meta{
+ justify-content:flex-end;align-items:center;gap:.55rem;flex-direction:row;text-align:end;min-inline-size:0
+}
+body[data-venera-system="v3"] #services .service-row-meta b{
+ color:var(--action-primary);font-size:.95rem;overflow-wrap:anywhere;white-space:normal
+}
+body[data-venera-system="v3"] #services .service-row h3{overflow-wrap:anywhere}
+body[data-venera-system="v3"] #reviews .review-stream-item{border-radius:0}
+body[data-venera-system="v3"] #reviews .reviews-filter .chip[aria-pressed="true"]{
+ background:var(--action-primary);border-color:var(--action-primary);color:white
+}
+body[data-venera-system="v3"] #reviews .reviews-filter .chip{
+ border-radius:var(--radius-control);font-size:.875rem;min-height:44px
+}
+body[data-venera-system="v3"] #reviews .review-stream-item p{font-size:.9375rem}
+body[data-venera-system="v3"] #men .actions .btn{font-size:.9375rem;min-height:44px}
+@media(max-width:680px){
+ #works .folio-grid-editorial .folio-card .folio-thumb{aspect-ratio:4/4.15}
+ #works .folio-grid-editorial .folio-card:first-child .folio-thumb{aspect-ratio:1/1}
+ #works .folio-grid-editorial .folio-card .folio-thumb img{object-position:center 49%}
+ #works .folio-grid-editorial .folio-card:first-child .folio-thumb img{object-position:center 53%}
+ #works .folio-grid-editorial .folio-card-caption strong{overflow-wrap:anywhere}
+}
+@media(max-width:360px){#services .service-row-meta>span{display:none}}
+</style>
+<style id="venera-color-zoom">
+@media(max-width:540px){
+ #color-photos .venera-palette-pairs > div,#color-photos .venera-palette-filters:not([hidden]){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));
+ }
+ #color-photos :is(.venera-palette-pairs,.venera-palette-filters) button{
+  overflow-wrap:anywhere;white-space:normal;min-inline-size:0;
+ }
+}
+</style>
+<style id="venera-home-release-composition">
+.foot-site .foot-legal{display:flex;flex-wrap:wrap;column-gap:1.75rem;row-gap:0}
+.foot-site .foot-legal a{display:inline-flex;align-items:center;min-block-size:44px;font-size:.875rem;overflow-wrap:anywhere;max-inline-size:100%}
+@media(min-width:600px) and (max-width:899px){
+ .home-hero+.quick-prices .quick-prices-inner{grid-template-columns:1fr}
+ .home-hero+.quick-prices .quick-prices-inner>a:last-child{padding-inline:0;border:0}
+}
+@media(min-width:900px){
+ .venera-visit-planning:not(:has(>details[open])){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem;
+  inline-size:min(100% - 2 * var(--gut,16px),var(--wrap,1200px) - 2 * var(--gut,16px));margin-inline:auto
+ }
+ .venera-visit-planning:not(:has(>details[open]))>.venera-visit-disclosure>summary{inline-size:100%}
+ .venera-visit-tools .venera-visit-hub{margin-block-end:1.35rem}
+ .venera-visit-tools .venera-visit-heading p{grid-row:2;margin-block-end:0;align-self:start}
+ .venera-visit-tools .venera-visit-commercial{grid-row:3;align-self:start;margin-top:.3rem}
+ .venera-visit-tools .venera-visit-heading h2{grid-row:2/4}
 }
 </style>
 </head>
@@ -1681,8 +1832,15 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <nav class="venera-home-chapters-desktop" aria-label="На этой странице"><strong>Ваш визит</strong><a href="#services">Услуги</a><a href="#specialists">Мастера</a><a href="#moments-concierge">Расписание</a><a href="#calc">Калькулятор</a><a href="#works">Работы</a><a href="#visit">Как добраться</a></nav></div></div><section class="section" id="works"><div class="wrap"><div class="folio-heading"><div><span class="eyebrow">Портфолио</span><h2>Наши работы</h2><p class="muted">Вдохновляйтесь оттенками, формами и деталями. Найдите идею для своего следующего маникюра.</p></div><a class="folio-all-link" href="raboty.html">Все фотографии <span aria-hidden="true">→</span></a></div><div class="folio-grid folio-preview folio-grid-editorial"><button class="folio-card" type="button" data-work-index="8" data-work-kind="manicure"><span class="folio-thumb"><img src="assets/photos/gallery/04-thumb.webp" alt="Фото из галереи студии «Венера»: классический френч" width="768" height="1024" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Маникюр</small><strong>Классический френч<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="7" data-work-kind="manicure"><span class="folio-thumb"><img src="assets/photos/gallery/27-thumb.webp" alt="Фото из галереи студии «Венера»: нюдовый маникюр" width="768" height="1024" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Маникюр</small><strong>Нюдовый маникюр<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="3" data-work-kind="manicure"><span class="folio-thumb"><img src="assets/photos/gallery/22-thumb.webp" alt="Фото из галереи студии «Венера»: розовый миндаль" width="768" height="1024" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Маникюр</small><strong>Розовый миндаль<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="1" data-work-kind="manicure"><span class="folio-thumb"><img src="assets/photos/gallery/06-thumb.webp" alt="Фото из галереи студии «Венера»: красный дизайн" width="768" height="1024" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Маникюр</small><strong>Красный дизайн<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="14" data-work-kind="manicure"><span class="folio-thumb"><img src="assets/photos/gallery/20-thumb.webp" alt="Фото из галереи студии «Венера»: дизайн с блёстками" width="768" height="1024" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Маникюр</small><strong>Дизайн с блёстками<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="5" data-work-kind="manicure"><span class="folio-thumb"><img src="assets/photos/gallery/24-thumb.webp" alt="Фото из галереи студии «Венера»: нежно-розовый маникюр" width="412" height="550" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Маникюр</small><strong>Нежно-розовый маникюр<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="22" data-work-kind="pedicure"><span class="folio-thumb"><img src="assets/photos/gallery/15-thumb.webp" alt="Фото из галереи студии «Венера»: красный педикюр" width="768" height="1024" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Педикюр</small><strong>Красный педикюр<span class="sr-only"> — увеличить фото</span></strong></span></button><button class="folio-card" type="button" data-work-index="25" data-work-kind="interior"><span class="folio-thumb"><img src="assets/photos/gallery/05-thumb.webp" alt="Фото из галереи студии «Венера»: кабинет студии" width="309" height="550" loading="lazy" decoding="async"></span><span class="folio-card-caption"><small>Студия</small><strong>Кабинет студии<span class="sr-only"> — увеличить фото</span></strong></span></button></div><div class="folio-bottom"><a class="folio-all-link" href="raboty.html">Смотреть все фотографии <span aria-hidden="true">→</span></a></div></div></section>
 <section class="section alt" id="services" tabindex="-1" aria-labelledby="services-title"><div class="wrap"><div class="section-head"><span class="eyebrow">Услуги</span><h2 id="services-title">Что можно сделать</h2></div><div class="services-menu"><a class="service-row" href="manikyur.html"><div class="service-row-copy"><h3>Маникюр</h3><p>С гель-лаком, без покрытия, френч и дизайн</p></div><div class="service-row-meta"><b><small class="venera-service-origin">Без покрытия у Венеры</small> <span data-price-id="mani-plain">1 200 ₽</span></b><span aria-hidden="true">→</span></div></a><a class="service-row" href="narashchivanie-nogtey.html"><div class="service-row-copy"><h3>Наращивание</h3><p>Наращивание и коррекция гелем или полигелем</p></div><div class="service-row-meta"><b>от <span data-price-id="ext">4 000 ₽</span></b><span aria-hidden="true">→</span></div></a><a class="service-row" href="pedikyur.html"><div class="service-row-copy"><h3>Педикюр</h3><p>Смарт-педикюр и педикюр с покрытием</p></div><div class="service-row-meta"><b>от <span data-price-id="smart">2 800 ₽</span></b><span aria-hidden="true">→</span></div></a><a class="service-row" href="podolog-novye-vatutinki.html"><div class="service-row-copy"><h3>Подология</h3><p>Вросший ноготь, мозоли, огрубевшая кожа</p></div><div class="service-row-meta"><b>консультация <span data-price-id="consult">700 ₽</span></b><span aria-hidden="true">→</span></div></a><a class="service-row" href="muzhskoj-manikyur.html"><div class="service-row-copy"><h3>Мужской уход</h3><p>Без лака и блеска, аккуратные ногти и стопы</p></div><div class="service-row-meta"><b>≈ <span data-price-id="men-mani">1 700 ₽</span></b><span aria-hidden="true">→</span></div></a><a class="service-row" href="podarochnyy-sertifikat.html"><div class="service-row-copy"><h3>Подарочный сертификат</h3><p>На выбранную услугу или сумму — открытка онлайн</p></div><div class="service-row-meta"><b>оформить</b><span aria-hidden="true">→</span></div></a></div></div></section>
 <section class="section booking-v3" id="specialists" tabindex="-1" aria-labelledby="specialists-title"><div class="wrap"><div class="booking-v3-intro"><span class="eyebrow">Онлайн-запись</span><h2 id="specialists-title">Мастера студии</h2><p>Выберите мастера. Запись и актуальное время откроются в Bumpix.</p></div><div class="booking-v3-grid"><article class="booking-v3-card"><div class="master-head"><span class="master-monogram" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><rect x="1" y="1" width="42" height="42" rx="10" stroke="currentColor" stroke-opacity=".22"/><path d="M13 35h18" stroke="#E8B68A" stroke-width="1.4" stroke-linecap="round"/><text x="22" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="currentColor">В</text></svg></span><div class="master-meta"><h3>Венера</h3><span class="master-fact">Мастер ногтевого сервиса, подология</span></div></div><p class="master-specialties">Маникюр, Педикюр, Подологический уход, Мужской уход</p><p class="master-live-status" data-master-live-status="venera">Расписание уточняется</p><p class="master-price-note">Без покрытия — <span data-price-id="mani-plain">1 200 ₽</span>, с гель-лаком — <span data-price-id="mani-gel">2 500 ₽</span>, френч — <span data-price-id="french">500 ₽</span>.</p><div class="master-works-strip" aria-label="Общий альбом студии, авторство мастера не указано"><div class="master-works-head"><a href="raboty.html">Из альбома студии →</a></div><div class="master-triptych master-triptych--pair"><img src="assets/photos/gallery/28-thumb.webp" alt="Молочный маникюр с перламутром из общего альбома" width="412" height="310" loading="lazy" decoding="async"><img src="assets/photos/gallery/04-thumb.webp" alt="Классический френч из общего альбома" width="412" height="310" loading="lazy" decoding="async"></div></div><div class="booking-v3-actions"><a class="btn" href="https://bumpix.net/188382" target="_blank" rel="noopener noreferrer">Записаться к Венере <span aria-hidden="true">↗&#xfe0e;</span></a><div class="master-sublinks"><a href="ceny.html#prices-venera">Прайс</a><span aria-hidden="true">·</span><a href="#reviews" data-filter-review="venera">Отзывы</a></div></div></article><article class="booking-v3-card"><div class="master-head"><span class="master-monogram" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><rect x="1" y="1" width="42" height="42" rx="10" stroke="currentColor" stroke-opacity=".22"/><path d="M13 35h18" stroke="#E8B68A" stroke-width="1.4" stroke-linecap="round"/><text x="22" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="currentColor">Ю</text></svg></span><div class="master-meta"><h3>Юлия</h3><span class="master-fact">Наращивание · Укрепление</span></div></div><p class="master-specialties">Маникюр, Укрепление, Наращивание</p><p class="master-live-status" data-master-live-status="julia">Расписание уточняется</p><p class="master-price-note">Маникюр — около <span data-price-id="julia-mani">1 000 ₽</span>, с гель-лаком — около <span data-price-id="julia-gel">2 200 ₽</span>, френч — <span data-price-id="julia-french">300 ₽</span>, втирка — <span data-price-id="julia-rub">300 ₽</span>.</p><div class="master-works-strip" aria-label="Общий альбом студии, авторство мастера не указано"><div class="master-works-head"><a href="raboty.html">Из альбома студии →</a></div><div class="master-triptych"><img src="assets/photos/gallery/27-thumb.webp" alt="Нюдовый маникюр из общего альбома" width="412" height="310" loading="lazy" decoding="async"><img src="assets/photos/gallery/22-thumb.webp" alt="Розовый миндаль из общего альбома" width="412" height="310" loading="lazy" decoding="async"><img src="assets/photos/gallery/20-thumb.webp" alt="Дизайн с блёстками из общего альбома" width="412" height="310" loading="lazy" decoding="async"></div></div><div class="booking-v3-actions"><a class="btn" href="https://bumpix.net/463374" target="_blank" rel="noopener noreferrer">Записаться к Юлии <span aria-hidden="true">↗&#xfe0e;</span></a><div class="master-sublinks"><a href="ceny.html#prices-julia">Прайс</a><span aria-hidden="true">·</span><a href="#reviews" data-filter-review="julia">Отзывы</a></div></div></article><article class="booking-v3-card"><div class="master-head"><span class="master-monogram" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><rect x="1" y="1" width="42" height="42" rx="10" stroke="currentColor" stroke-opacity=".22"/><path d="M13 35h18" stroke="#E8B68A" stroke-width="1.4" stroke-linecap="round"/><text x="22" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="currentColor">Д</text></svg></span><div class="master-meta"><h3>Диана</h3><span class="master-fact">Дизайн · Коррекция гелем</span></div></div><p class="master-specialties">Маникюр, Педикюр, Коррекция гелем</p><p class="master-live-status" data-master-live-status="diana">Расписание уточняется</p><p class="master-price-note">Маникюр — около <span data-price-id="diana-mani">1 200 ₽</span>, с гель-лаком — около <span data-price-id="diana-gel">2 500 ₽</span>, френч — <span data-price-id="diana-french">500 ₽</span>. Стоимость дизайна уточняется при записи.</p><div class="master-works-strip" aria-label="Работы Дианы"><div class="master-works-head"><a href="raboty.html?master=diana">Работы Дианы →</a></div><div class="master-triptych"><img src="assets/photos/diana/07-thumb.webp" alt="Работа мастера Дианы: микрофренч на коротком квадрате" width="764" height="1000" loading="lazy" decoding="async"><img src="assets/photos/diana/08-thumb.webp" alt="Работа мастера Дианы: нюдовый миндаль с волнами" width="750" height="1000" loading="lazy" decoding="async"><img src="assets/photos/diana/09-thumb.webp" alt="Работа мастера Дианы: серо-лавандовый маникюр" width="750" height="1000" loading="lazy" decoding="async"></div></div><div class="booking-v3-actions"><a class="btn" href="https://bumpix.net/561250" target="_blank" rel="noopener noreferrer">Записаться к Диане <span aria-hidden="true">↗&#xfe0e;</span></a><div class="master-sublinks"><a href="ceny.html#prices-diana">Прайс</a><span aria-hidden="true">·</span><a href="raboty.html?master=diana">Портфолио</a></div></div></article></div><p class="booking-v3-footnote">Запись открывается в профиле выбранного мастера в Bumpix. Для мужского ухода предусмотрена индивидуальная заявка через Telegram Венеры.</p></div></section>
-<div class="venera-visit-tools" role="region" aria-labelledby="visit-tools-title"><div class="venera-visit-hub"><div class="wrap"><div class="venera-visit-heading"><span class="eyebrow">VENERA</span><h2 id="visit-tools-title">Спланируйте свой визит</h2><p>Выберите мастера или посмотрите цены. Если хочется вдохновения, ниже есть идеи и палитра.</p><div class="venera-visit-commercial"><a class="btn" href="#specialists">Записаться</a><a class="visit-editorial-link" href="ceny.html">Посмотреть цены</a></div></div></div></div>
-<details class="venera-visit-disclosure" data-venera-disclosure="time"><summary><span><strong>Выберите удобное время</strong><small>Расписание мастеров · VENERA MOMENTS</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
+<div class="venera-visit-tools" role="region" aria-labelledby="visit-tools-title">
+<div class="venera-visit-hub"><div class="wrap"><div class="venera-visit-heading">
+<span class="eyebrow">Перед визитом</span><h2 id="visit-tools-title">Спла&shy;нируйте свой визит</h2>
+<p>Запишитесь сейчас или подберите удобное время и узнайте стоимость.</p>
+<div class="venera-visit-commercial"><a class="btn" href="#specialists">Записаться</a><a class="visit-editorial-link" href="ceny.html">Посмотреть цены</a></div>
+</div></div></div>
+<div class="wrap venera-visit-chapter"><h3>Время и стоимость</h3></div>
+<div class="venera-visit-planning">
+<details class="venera-visit-disclosure" data-venera-disclosure="time"><summary><span><strong>Расписание мастеров</strong><small>VENERA MOMENTS</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
 <section class="section moments-section" id="moments-concierge" data-vj-schedule="fallback" aria-labelledby="momentsHeadline"><div class="wrap">
 <div class="venera-moments-fallback-intro"><span class="eyebrow">VENERA MOMENTS</span><h2>Выберите удобное время</h2><p>Откройте календарь мастера в Bumpix. Свободные окна и подтверждение записи доступны там.</p></div><div class="moments-editorial" id="momentsEditorial">
   <div>
@@ -1709,7 +1867,7 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <p class="note vj-live-schedule-note" style="margin-top:12px">Актуальное время и подтверждение записи доступны в Bumpix.</p>
 </div></section>
 </details>
-<details class="venera-visit-disclosure" data-venera-disclosure="cost"><summary><span><strong>Рассчитайте стоимость визита</strong><small>Услуги, доплаты и длительность</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
+<details class="venera-visit-disclosure" data-venera-disclosure="cost"><summary><span><strong>Рассчитать стоимость</strong><small>Услуги, доплаты и длительность</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
 <section class="section" id="calc-section"><div class="wrap"><div class="section-head"><span class="eyebrow">Калькулятор</span><h2>Рассчитайте стоимость визита</h2><p class="muted">Выберите мастера и услуги — расчёт покажет ориентировочную стоимость и длительность по его каталогу. Актуальность расчёта подтвердите у выбранного мастера. Мужской уход оформляет Венера.</p></div>
 <div class="calc" id="calc">
 <div class="venera-calc-recovery">
@@ -1730,8 +1888,10 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <p class="note">Выбранные услуги, расчёт и пожелания появятся в тексте заявки. Время визита Венера подтвердит в переписке.</p></aside>
 </div></div></section>
 </details>
-<div class="venera-visit-shortcuts wrap"><div class="venera-visit-choices" aria-label="Идеи и подарки"><a href="idei-manikyura.html#catalog"><span><strong>Вдохновитесь идеями</strong><small>Работы и подборки</small></span><span aria-hidden="true">→</span></a><a href="article-vybor-formy-nogtej-po-kisti.html"><span><strong>Выберите форму</strong><small>Гид по силуэтам ногтей</small></span><span aria-hidden="true">→</span></a><a href="nail-studio.html#style-advisor"><span><strong>Подберите свой образ</strong><small>Палитра под ваш стиль</small></span><span aria-hidden="true">→</span></a><a href="podarochnyy-sertifikat.html"><span><strong>Подарите красоту</strong><small>Подарочный сертификат</small></span><span aria-hidden="true">→</span></a></div></div>
-<details class="venera-visit-disclosure" data-venera-disclosure="color"><summary><span><strong>Найдите свой оттенок</strong><small>Color Lab · оттенки и покрытия</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
+</div>
+<details class="venera-visit-inspiration"><summary class="wrap"><span><strong>Вдохно&shy;вение</strong><small>Идеи маникюра, выбор формы и палитра Color Lab</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
+<div class="venera-visit-shortcuts wrap"><nav class="venera-visit-choices" aria-label="Идеи для маникюра"><a href="idei-manikyura.html#catalog"><span><strong>Вдохновитесь идеями</strong><small>Работы и подборки</small></span><span aria-hidden="true">→</span></a><a href="article-vybor-formy-nogtej-po-kisti.html"><span><strong>Выберите форму</strong><small>Гид по силуэтам ногтей</small></span><span aria-hidden="true">→</span></a><a href="nail-studio.html#style-advisor"><span><strong>Подберите свой образ</strong><small>Палитра под ваш стиль</small></span><span aria-hidden="true">→</span></a></nav></div>
+<details class="venera-visit-disclosure" data-venera-disclosure="color"><summary><span><strong>Найти свой оттенок</strong><small>Color Lab · оттенки и покрытия</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
 <section class="section editorial-lookbook" id="tryon" aria-label="Подбор оттенка и образа">
   <div class="wrap">
     <nav class="vj-look-rail vj-look-editorial" aria-label="Подбор образа"><span class="eyebrow">От идеи до визита</span><div><a href="raboty.html"><span class="vj-look-art"><img src="assets/photos/gallery/22-thumb.webp" width="240" height="160" loading="lazy" decoding="async" alt=""></span><span class="vj-look-copy"><b class="vj-index">01</b><strong>Работы студии</strong><small>Маникюр и педикюр</small></span></a><a href="index.html#tryon" aria-current="location"><span class="vj-look-art"><img src="assets/photos/gallery/19-thumb.webp" width="240" height="160" loading="lazy" decoding="async" alt=""></span><span class="vj-look-copy"><b class="vj-index">02</b><strong>Color Lab</strong><small>Оттенки на реальных работах</small></span></a><a href="idei-manikyura.html?color=EDEAE6&amp;shade=Молочный%20перламутр&amp;finish=pearl#tryon" data-vj-use-shade><span class="vj-look-art"><span class="vj-appointment-graphic" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 41V22a7 7 0 0 1 14 0v19ZM33 41V25a12 12 0 0 1 6-10 12 12 0 0 1 6 10v16Z"/><path d="M16 24h6m14 4h6"/></svg></span></span><span class="vj-look-copy"><b class="vj-index">03</b><strong>Design Studio</strong><small>Форма, длина и покрытие</small></span></a><a href="index.html#moments-concierge"><span class="vj-look-art"><span class="vj-appointment-graphic" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="13" width="36" height="33" rx="5"/><path d="M10 22h36M20 9v9m16-9v9M20 31h5m5 0h5m-15 7h5"/></svg></span></span><span class="vj-look-copy"><b class="vj-index">04</b><strong>Moments</strong><small>Профили и запись в Bumpix</small></span></a></div></nav>
@@ -1799,7 +1959,9 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
   </div>
 </section>
 </details>
-<details class="venera-visit-disclosure" data-venera-disclosure="care"><summary><span><strong>Позаботьтесь о себе</strong><small>Уход за ногтями и кожей стоп</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
+</details>
+<div class="wrap venera-visit-chapter venera-visit-care"><h3>Уход и подарки</h3></div>
+<details class="venera-visit-disclosure" data-venera-disclosure="care"><summary><span><strong>Уход за ногтями и кожей стоп</strong><small>Подсказки перед визитом</small></span><span class="venera-visit-indicator" aria-hidden="true"></span></summary>
 <section class="section" id="podo"><div class="wrap"><div class="section-head"><span class="eyebrow">Бережный уход за стопами</span><h2>Вопросы по ногтям и коже стоп</h2><p class="muted">Выберите ситуацию, которая ближе к вашей. При боли, отёке или воспалении сначала обратитесь к врачу.</p></div><div class="podo">
 <div class="foot-choices" id="foot"><button class="hot" type="button" data-podo="feet" aria-pressed="true">Огрубевшие стопы и трещины<span aria-hidden="true">→</span></button><button class="hot" type="button" data-podo="toes" aria-pressed="false">Утолщённые или сложные ногти<span aria-hidden="true">→</span></button><button class="hot" type="button" data-podo="callus" aria-pressed="false">Мозоль, дискомфорт в обуви<span aria-hidden="true">→</span></button><button class="hot" type="button" data-podo="ingrown" aria-pressed="false">Врастающий край ногтя<span aria-hidden="true">→</span></button><button class="hot" type="button" data-podo="consult" aria-pressed="false">Не знаю, с чего начать<span aria-hidden="true">→</span></button><button class="hot hot-red" type="button" data-podo="doctor" aria-pressed="false">Сильная боль, гной, отёк<span aria-hidden="true">!</span></button></div>
 <div>
@@ -1809,6 +1971,7 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <p><a href="podolog-novye-vatutinki.html">Всё о подологии и ценах →</a></p></div>
 </div></div></section>
 </details>
+<div class="wrap venera-visit-gift"><a href="podarochnyy-sertifikat.html"><span><strong>Подарите красоту</strong><small>Подарочный сертификат</small></span><span aria-hidden="true">→</span></a></div>
 </div>
 <section class="section section-men" id="men"><div class="wrap"><div class="men-grid">
 <div><span class="eyebrow">Для мужчин</span><h2>Ухоженные руки без лака и блеска</h2>
@@ -1820,7 +1983,7 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <details class="fear"><summary>Не знаю, что просить</summary><p>Расскажите о ваших пожеланиях. Мастер поможет выбрать уход.</p></details>
 <details class="fear"><summary>Первый раз у мастера?</summary><p>Выберите мужской уход и расскажите о пожеланиях. Венера поможет определиться с процедурой.</p></details>
 </div></div></div></section>
-<section class="section alt" id="reviews" aria-labelledby="reviews-title"><div class="wrap"><div class="section-head"><span class="eyebrow">Отзывы</span><h2 id="reviews-title" tabindex="-1">Отзывы наших гостей</h2><p class="muted">Отзывы о Венере и Юлии. Под каждым отзывом есть ссылка на профиль мастера в Bumpix.</p></div>
+<section class="section alt" id="reviews" aria-labelledby="reviews-title"><div class="wrap"><div class="section-head"><span class="eyebrow">Отзывы</span><h2 id="reviews-title" tabindex="-1">Отзывы наших гостей</h2><p class="muted">Отзывы о Венере и Юлии из Bumpix.</p></div>
 <div class="reviews-filter" role="group" aria-label="Фильтр отзывов по мастеру">
 <button class="chip" type="button" data-rev-master="all" aria-pressed="true">Все</button>
 <button class="chip" type="button" data-rev-master="venera" aria-pressed="false">Венера</button>
@@ -1839,9 +2002,9 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 <div class="venera-way-actions" data-hero-end>
 <a class="btn" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~55.514626%2C37.356253&amp;rtt=auto" target="_blank" rel="noopener noreferrer" data-route-current>Маршрут от меня</a>
 <a class="btn btn-line" href="https://yandex.ru/maps/?mode=routes&amp;rtext=55.515132%2C37.350794~55.514626%2C37.356253&amp;rtt=pd" target="_blank" rel="noopener noreferrer">Маршрут от Лайнера</a>
-</div></div><p class="venera-way-more"><a href="kontakty.html#walk-from-liner">Схема от Лайнера и фото входа</a></p></div></section><section class="section alt" id="faq"><div class="wrap"><div class="grid-2"><div><span class="eyebrow">Вопросы</span><h2>Маникюр и подолог рядом с домом в Новых Ватутинках</h2>
-<p class="muted">Студия на 6-й Нововатутинской улице, в 5 минутах пешком от ТЦ «Лайнер». Для визита из других районов Новой Москвы <a href="kontakty.html#route-from-me">постройте маршрут до студии</a>.</p>
-<p class="muted">Маникюр с гель-лаком, френч и дизайн, наращивание и коррекция, смарт-педикюр и педикюр с покрытием. Отдельное направление — подология: вросший ноготь, мозоли, огрубевшая кожа стоп. А ещё мужской маникюр и педикюр.</p></div>
+</div></div><p class="venera-way-more"><a href="kontakty.html#walk-from-liner">Схема от Лайнера и фото входа</a></p></div></section><section class="section alt" id="faq"><div class="wrap"><div class="grid-2"><div><span class="eyebrow">Вопросы</span><h2>Перед первым визитом</h2>
+<p class="muted">Если вы у нас впервые, <a href="kontakty.html#route-from-me">постройте маршрут до студии</a>. Адрес и ориентиры — чуть выше.</p>
+</div>
 <div class="faq-groups">
 <div class="faq-group"><h3 class="faq-group-title">Запись и визит</h3><div class="faq"><details><summary>Где сделать маникюр в Новых Ватутинках?</summary><p>На 6-й Нововатутинской улице, дом 5, в 5 минутах пешком от ТЦ «Лайнер». Запись онлайн или в Telegram.</p></details><details><summary>Как записаться?</summary><p>Нажмите «Выбрать мастера», затем откройте его расписание. Для некоторых услуг калькулятор подготовит запрос в Telegram. Запись подтверждает мастер или сервис записи.</p></details></div></div>
 <div class="faq-group"><h3 class="faq-group-title">Услуги и безопасность</h3><div class="faq"><details><summary>Сколько стоит маникюр с покрытием?</summary><p>Маникюр с гель-лаком стоит <span data-price-id="mani-gel">2 500 ₽</span> и занимает <span data-duration-id="mani-gel">1&nbsp;ч&nbsp;30&nbsp;мин</span>: снятие старого покрытия, маникюр, укрепление и покрытие.</p></details><details><summary>Что делать, если ноготь врастает в кожу?</summary><p>При боли, воспалении или подозрении на вросший ноготь сначала обратитесь к врачу. Возможность косметического ухода уточняйте отдельно.</p></details><details><summary>Делаете ли мужской маникюр?</summary><p>Да, мужской маникюр и педикюр без лака и блеска. Стоимость и свободное время уточняйте в Telegram.</p></details></div></div>
@@ -1861,10 +2024,10 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
 </svg></a>
 <p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br>5&nbsp;минут пешком от ТЦ «Лайнер»</p>
 <p><a href="tel:+79277968282">+7 927 796-82-82</a><br>Приём по предварительной записи</p></div>
-<ul class="foot-links"><li><a href="raboty.html">Работы студии</a></li><li><a href="manikyur.html">Маникюр</a></li><li><a href="pedikyur.html">Педикюр</a></li><li><a href="narashchivanie-nogtey.html">Наращивание</a></li><li><a href="podolog-novye-vatutinki.html">Подолог</a></li><li><a href="vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="muzhskoj-manikyur.html">Мужской маникюр</a></li></ul>
-<ul class="foot-links"><li><a href="index.html#specialists">Выбрать мастера</a></li><li><a href="idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Telegram</a></li><li></li><li><a href="ceny.html">Все цены</a></li><li><a href="booking.html">Как записаться</a></li><li><a href="podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="journal.html">Журнал</a></li><li><a href="karera.html">Карьера</a></li><li><a href="kontakty.html">Контакты</a></li></ul>
+<nav aria-label="Услуги и работы"><h2>Услуги и работы</h2><ul class="foot-links"><li><a href="raboty.html">Работы студии</a></li><li><a href="manikyur.html">Маникюр</a></li><li><a href="pedikyur.html">Педикюр</a></li><li><a href="narashchivanie-nogtey.html">Наращивание</a></li><li><a href="podolog-novye-vatutinki.html">Подолог</a></li><li><a href="vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="muzhskoj-manikyur.html">Мужской маникюр</a></li></ul></nav>
+<nav aria-label="Ваш визит"><h2>Ваш визит</h2><ul class="foot-links"><li><a href="index.html#specialists">Выбрать мастера</a></li><li><a href="idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Telegram</a></li><li><a href="ceny.html">Все цены</a></li><li><a href="booking.html">Как записаться</a></li><li><a href="podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="journal.html">Журнал</a></li><li><a href="karera.html">Карьера</a></li><li><a href="kontakty.html">Контакты</a></li></ul></nav>
 </div>
-<div class="foot-legal"><p><a href="politika.html">Политика обработки персональных данных</a> · <a href="soglasie.html">Согласие на обработку данных</a></p></div>
+<nav class="foot-legal" aria-label="Правовая информация"><a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку данных</a></nav>
 </div></footer>
 
 <dialog class="folio-dialog" id="portfolioViewer" aria-label="Просмотр фотографии" aria-modal="true">
