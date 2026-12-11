@@ -73,3 +73,13 @@
 .vj-toc:has(.vj-toc-fold){padding-bottom:0;margin-bottom:16px}
 body[data-journal-edition="folio"] main:has(#journalGrid)>.page-hero .actions>.btn:not(.btn-ghost){background:#643247;color:#fff;border-color:#643247}
 body[data-journal-edition="folio"] main:has(#journalGrid)>.page-hero .actions>.btn:not(.btn-ghost):hover{background:#462134;border-color:#462134}
+
+/* Match the accepted VENERA header and editorial path, without changing article content. */
+body[data-journal-edition="folio"] header.top :is(.venera-search-trigger,.menu-btn){
+ border-radius:8px; border-color:#b69eaa; color:#643247; background:#fffaf6;
+}
+body[data-journal-edition="folio"] header.top :is(.venera-search-trigger,.menu-btn):focus-visible{
+ outline-color:#643247;
+}
+body[data-journal-edition="folio"] header.top a.btn:has(.cta-short){border-radius:8px}
+body[data-journal-edition="folio"] main .crumbs a{color:#643247;text-underline-offset:.2em}
