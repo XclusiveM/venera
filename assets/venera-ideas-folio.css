@@ -94,7 +94,7 @@
 .ideas-compare-tools{display:flex;flex-wrap:wrap;gap:4px 12px}
 #ideasCompare .ideas-compare-tools button[hidden],#ideasCompare .ideas-compare-copy-url[hidden]{display:none}
 #ideasCompare .ideas-compare-copy-url{display:grid;gap:6px;margin:10px 0 0;font-weight:650;color:#5d333b}
-#ideasCompare .ideas-compare-copy-url input{width:100%;min-width:0;min-height:44px;background:#fff9f3;color:#35202a;border:1px solid #987069;border-radius:4px;padding:8px 10px}
+#ideasCompare .ideas-compare-copy-url input{font:inherit;width:100%;min-width:0;min-height:44px;background:#fff9f3;color:#35202a;border:1px solid #987069;border-radius:4px;padding:8px 10px}
 #ideasCompare .ideas-compare-share-status:not(:empty){margin:.5rem 0 0;color:#603243}
 #ideasCompare .ideas-compare-share-status:empty{position:absolute;width:1px;height:1px;overflow:hidden}
 
