@@ -591,13 +591,40 @@
   /* ---------- Окно-шторка ---------- */
   var sheet = $('#sheet'), sheetBody = $('#sheetBody'), lastFocus = null;
   var sheetPanel = sheet && $('.sheet-in', sheet);
+  // Deterministic Russian hyphenation where browser dictionaries are unavailable.
+  var sheetBreaks = {
+    'Наращивание':'На­ра­щи­ва­ние',
+    'Консультация':'Кон­суль­та­ция',
+    'Подологический':'По­до­ло­ги­че­ский',
+    'Коррекционная':'Кор­рек­ци­он­ная',
+    'последующего':'после­дую­щего',
+    'Тейпирование':'Тей­пи­ро­ва­ние',
+    'онихолизисе':'они­хо­ли­зи­се',
+    'онихомикозе':'они­хо­ми­ко­зе'
+  };
   function openSheet(html, opener) {
     if (!sheet) return;
     lastFocus = opener || document.activeElement;
     sheetBody.innerHTML = html;
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
     var f = $('h3', sheetBody);
-    if (f) { f.classList.add('sheet-display-title'); f.setAttribute('tabindex', '-1'); f.focus({preventScroll:true}); }
+    if (f) {
+      f.classList.add('sheet-display-title');
+      f.setAttribute('tabindex', '-1');
+      var title = f.textContent;
+      if (title.split(' ').some(function (word) { return Object.prototype.hasOwnProperty.call(sheetBreaks, word); })) {
+        f.classList.add('sheet-title-has-breaks');
+        f.setAttribute('aria-label', title);
+        f.replaceChildren(...title.split(/(\s+)/).map(function (word) {
+          if (!Object.prototype.hasOwnProperty.call(sheetBreaks, word)) return document.createTextNode(word);
+          var span = document.createElement('span');
+          span.className = 'sheet-title-break';
+          span.textContent = sheetBreaks[word];
+          return span;
+        }));
+      }
+      f.focus({preventScroll:true});
+    }
     if (sheetPanel) sheetPanel.scrollTop = 0;
   }
   function closeSheet() { if (!sheet) return; if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); }
