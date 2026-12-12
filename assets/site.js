@@ -961,7 +961,10 @@
       ideaActions.append(ideaLink,removeIdeaPhoto);ideaPreview.append(ideaTitle,ideaNote,ideaActions);wrap.append(ideaPreview);
     }
     var hint=document.createElement('p');hint.className='booking-hint';hint.textContent='Расчёт предварительный. Совместимость, длительность и итоговую стоимость подтверждает мастер.';
-    wrap.append(label,noteInput,hint);
+    var privateNoteHint=document.createElement('p');privateNoteHint.className='booking-hint';privateNoteHint.id='bookingCommentPrivacy';
+    privateNoteHint.textContent='Пожелания остаются в расчёте. Чтобы отправить их мастеру, скопируйте заявку и вставьте её в чат.';
+    noteInput.setAttribute('aria-describedby',privateNoteHint.id);
+    wrap.append(label,noteInput,privateNoteHint,hint);
     var send=$('#sendReq');send.parentNode.insertBefore(wrap,send);
     var privateBox=document.createElement('div');privateBox.className='booking-private';
     var privateLabel=document.createElement('label');
@@ -1269,10 +1272,12 @@
           offerServices.length === sv.length && offerServices.every(function(id){return sv.some(function(service){return service.id===id;});}))
         parts.push('Ориентир MOMENTS: '+offer.date+' в '+offer.time+'. Проверьте доступность в Bumpix.');
       else if(day||hour)parts.push('Удобное время: '+[day,hour].filter(Boolean).join(', ')+'.');
+      var closing='Подтвердите, пожалуйста, стоимость и время'+(privateInput.checked?', а также возможность визита без других клиентов':'')+'. Это заявка, время ещё не забронировано.';
+      var telegramDraft=parts.concat('', closing).join('\n');
       if(noteInput.value.trim())parts.push('Комментарий: '+noteInput.value.trim());
-      parts.push('','Подтвердите, пожалуйста, стоимость и время'+(privateInput.checked?', а также возможность визита без других клиентов':'')+'. Это заявка, время ещё не забронировано.');
+      parts.push('',closing);
       message=parts.join('\n');previewText.textContent=message;
-      if(studioChannel){send.href=tgUrl(message);send.removeAttribute('aria-disabled');}
+      if(studioChannel){send.href=tgUrl(telegramDraft);send.removeAttribute('aria-disabled');}
       else{send.removeAttribute('href');send.setAttribute('aria-disabled','true');}
       copyButton.disabled=false;
     }
@@ -1837,7 +1842,7 @@
         wish ? 'Пожелание: ' + wish : '', 'Действует после подтверждения мастером'
       ].filter(Boolean).map(function (part) { return /[.!?…]$/.test(part) ? part : part + '.'; }).join(' ');
       cv.setAttribute('aria-label', previewLabel);
-      var t = 'Здравствуйте! Хочу подарочный сертификат: ' + it[0].replace(/ /g, ' ') + (to ? ', для ' + to : '') + (from ? ', от ' + from.replace(/^от\s+/i, '') : '') +
+      var t = 'Здравствуйте! Хочу подарочный сертификат: ' + it[0].replace(/ /g, ' ') +
         (giftMaster.value ? '. Предпочтительный мастер: '+masterById(giftMaster.value).label+'. Подтвердите возможность' : '') +
         '. Как оформить и оплатить?';
       $('#gOrder').href = tgUrl(t);
