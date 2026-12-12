@@ -66,3 +66,14 @@ body[data-journal-edition="men"] .men-hero-editorial :is(h1,.lead,.men-place){co
   display:inline-flex;align-items:center;min-height:44px;
  }
 }
+
+/* Russian display typography: curated discretionary breaks are activated only
+   when a heading's reading area is narrow relative to enlarged text. Keep the
+   emergency wrap for other exceptional strings and engines without dictionaries. */
+:is(.journal-standalone,.venera-visit-tools,[data-extension-edition] .page-hero--arch){
+ container:venera-heading-zone / inline-size;
+}
+.ru-heading-word{hyphens:none}
+@container venera-heading-zone (max-width:17rem){
+ .ru-heading-word{hyphens:manual;overflow-wrap:normal;word-break:normal}
+}
