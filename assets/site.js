@@ -966,7 +966,7 @@
     }
     var hint=document.createElement('p');hint.className='booking-hint';hint.textContent='Расчёт предварительный. Совместимость, длительность и итоговую стоимость подтверждает мастер.';
     var privateNoteHint=document.createElement('p');privateNoteHint.className='booking-hint';privateNoteHint.id='bookingCommentPrivacy';
-    privateNoteHint.textContent='Пожелания остаются в расчёте. Чтобы отправить их мастеру, скопируйте заявку и вставьте её в чат.';
+    privateNoteHint.textContent='Пожелания не попадут в черновик Telegram автоматически. Скопируйте услуги и пожелания и вставьте текст в чат.';
     noteInput.setAttribute('aria-describedby',privateNoteHint.id);
     wrap.append(label,noteInput,privateNoteHint,hint);
     var send=$('#sendReq');send.parentNode.insertBefore(wrap,send);
@@ -1041,7 +1041,7 @@
       var note=summary.querySelector(':scope > p.note:last-child');
       if (note) {
         note.classList.add('booking-men-handoff');
-        note.textContent='В Telegram откроется черновик. Отправьте его Венере.';
+        note.textContent='В Telegram откроется черновик без личных пожеланий. Если вы их скопировали, вставьте текст в чат перед отправкой.';
         send.insertAdjacentElement('afterend',note);
         note.id='menBookingHandoff';
         send.setAttribute('aria-describedby',note.id);
@@ -1323,7 +1323,7 @@
         });
       }
       if (!selection) {
-        revealForManualCopy('Выделите и скопируйте текст заявки.');
+        revealForManualCopy('Выделите и скопируйте текст заявки, затем вставьте его в чат Telegram.');
         return;
       }
       var range=document.createRange();
@@ -1334,9 +1334,9 @@
       if (copied) {
         selection.removeAllRanges();
         preview.open=wasOpen;
-        statusNode.textContent='Список скопирован';
+        statusNode.textContent='Скопировано. Вставьте текст в чат Telegram.';
       } else {
-        revealForManualCopy('Текст выделен. Используйте меню копирования.');
+        revealForManualCopy('Текст выделен. Скопируйте его и вставьте в чат Telegram.');
         selection.removeAllRanges();selection.addRange(range);
       }
     }
@@ -1351,7 +1351,7 @@
         }
       } catch (_) {}
       if(attempt!==latestCopyAttempt||text!==message)return;
-      if(copied)statusNode.textContent='Список скопирован';
+      if(copied)statusNode.textContent='Скопировано. Вставьте текст в чат Telegram.';
       else copyFallback();
     });
     send.addEventListener('click',function(e){if(!message)e.preventDefault();});
