@@ -65,7 +65,6 @@ body[data-journal-edition="men"] .men-pedicure .wrap{display:grid;grid-template-
 body[data-journal-edition] .top .brand::before,body[data-journal-edition] .top .brand::after{display:none!important;content:none!important}
 body[data-journal-edition="main"] .hero-primary span[aria-hidden]{display:none}
 .journal-standalone .crumbs{color:#4d535e}
-.journal-standalone .crumbs a{color:#84382f;text-underline-offset:.18em}
 .journal-article-body li{margin-block:8px;line-height:1.55}
 .journal-article-body figure figcaption{font-size:.875rem;line-height:1.5;color:#4d535e}
 
