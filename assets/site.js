@@ -6,6 +6,13 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function json(id) { try { return JSON.parse($('#' + id).textContent); } catch (e) { return {}; } }
   var CFG = json('site-data'), INFO = json('info-data');
+  // A quick click in MOMENTS can arrive before the catalog resolves.
+  // Keep the latest explicit choice in this page, even without sessionStorage.
+  var earlyMoment = null, handleMoment = null;
+  if ($('#calc')) document.addEventListener('venera:moment-choice', function (event) {
+    if (handleMoment) handleMoment(event.detail);
+    else earlyMoment = event.detail;
+  });
     if (window.ResizeObserver && $('.top')) {
       new ResizeObserver(function (entries) {
         document.documentElement.style.setProperty('--top-height', entries[0].target.offsetHeight + 'px');
@@ -1399,13 +1406,13 @@
       saveOrder();
       render();
     }
-    document.addEventListener('venera:moment-choice', function(event){applyMoment(event.detail);});
+    handleMoment = applyMoment;
     var contextAtStart = window.VeneraMoments && window.VeneraMoments.VisitContext.get();
-    if (contextAtStart && contextAtStart.pendingOffer && contextAtStart.selectedOffer) {
-      window.VeneraMoments.VisitContext.patch({pendingOffer:false});
-      if (contextAtStart.selectedOffer.validUntil > Date.now()/1000 && contextAtStart.selectedOffer.starts > Date.now()/1000)
-        applyMoment(contextAtStart.selectedOffer);
-    }
+    var initialMoment = earlyMoment || (contextAtStart && contextAtStart.pendingOffer && contextAtStart.selectedOffer);
+    earlyMoment = null;
+    if (contextAtStart && contextAtStart.pendingOffer) window.VeneraMoments.VisitContext.patch({pendingOffer:false});
+    if (initialMoment && initialMoment.validUntil > Date.now()/1000 && initialMoment.starts > Date.now()/1000)
+      applyMoment(initialMoment);
     document.addEventListener('venera:moment-update', recalc);
     window.setInterval(recalc, 60000);
     document.addEventListener('visibilitychange', function(){if(!document.hidden)recalc();});
