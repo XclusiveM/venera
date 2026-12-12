@@ -1870,7 +1870,7 @@
           a = document.createElement('a'); a.href = png; a.download = 'sertifikat-venera.png';
           document.body.appendChild(a); a.click(); a.remove();
         }
-      } catch (e) { if (status) status.textContent = 'Не удалось подготовить PNG. Попробуйте ещё раз.'; }
+      } catch (e) { if (status) status.textContent = 'Не удалось сохранить открытку. Попробуйте ещё раз.'; }
     });
     if ($('#giftPngClose')) $('#giftPngClose').addEventListener('click', function(){ $('#giftPng').close(); });
     var giftPngDialog = $('#giftPng');
