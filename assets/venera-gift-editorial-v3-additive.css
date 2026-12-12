@@ -1,7 +1,7 @@
 /* Scoped additive typography; original inline styles and HTML stay intact. */
 .gift-page #main{--gift-ink:#412134;--gift-muted:#67515d;--gift-plum:#64344d;--gift-rule:#d8c6cc}
 .gift-page #main .page-hero{background:#faf5eb;border-bottom:1px solid var(--gift-rule);padding-block:clamp(24px,5vw,70px)}
-.gift-page #main .page-hero h1{font:500 clamp(2.35rem,6.6vw,6.1rem)/.97 Georgia,serif;letter-spacing:-.043em;max-width:11ch;text-wrap:balance;color:var(--gift-ink)}
+.gift-page #main .page-hero h1{font:500 clamp(2.35rem,6.6vw,6.1rem)/.97 Georgia,serif;letter-spacing:-.043em;max-width:11ch;text-wrap:balance;overflow-wrap:anywhere;color:var(--gift-ink)}
 .gift-page #main .page-hero .lead{max-width:44ch;color:var(--gift-muted);margin-top:14px}
 .gift-page #main .page-hero .actions>a.btn,.gift-page #gift #gOrder{background:var(--gift-plum);color:#fff;border-color:var(--gift-plum);border-radius:8px;box-shadow:none}
 .gift-page #main .page-hero .actions>a.btn:hover,.gift-page #gift #gOrder:hover{background:#52283e;border-color:#52283e}

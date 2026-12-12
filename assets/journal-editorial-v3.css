@@ -60,9 +60,9 @@ body[data-journal-edition=folio] main .v3-journal-issue :is(.journal-card h3 a,.
   }
 }
 @media(max-width:599px) {
-  body[data-journal-edition=folio] main .v3-journal-cover-story .service-hero-grid {gap:.8rem}
+  body[data-journal-edition=folio] main .v3-journal-cover-story .service-hero-grid {grid-template-columns:minmax(0,1fr);gap:.8rem}
   body[data-journal-edition=folio] main .v3-journal-cover-story h1 {
-    font-size:clamp(29px,calc(1.05rem + 4.7vw),4.3rem);max-inline-size:100%;
+    font-size:clamp(29px,calc(1.05rem + 4.7vw),4.3rem);max-inline-size:100%;overflow-wrap:anywhere;
   }
   body[data-journal-edition=folio] main .v3-journal-cover-story .actions {gap:.45rem}
   body[data-journal-edition=folio] main .v3-journal-issue .journal-filters {gap:.35rem}

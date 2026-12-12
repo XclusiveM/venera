@@ -3,7 +3,7 @@
 }
 [data-extension-edition] .v3-extension-ledger {
  color:var(--v3-extension-ink);border-block:1px solid var(--v3-extension-line);
- width:min(100%,26rem);margin-top:clamp(.65rem,1.3vw,1.1rem);padding-top:.6rem;
+ width:min(100%,26rem);container-type:inline-size;font-size:1rem;margin-top:clamp(.65rem,1.3vw,1.1rem);padding-top:.6rem;
 }
 [data-extension-edition] .v3-extension-byline {
  display:block;font-size:.73rem;line-height:1.35;letter-spacing:.075em;text-transform:uppercase;
@@ -30,5 +30,12 @@
 [data-extension-edition] .arch-diptych img {border-radius:.32rem}
 @media (max-width:600px){
  [data-extension-edition] .page-hero--arch .service-hero-grid{gap:1rem}
+ [data-extension-edition] .page-hero--arch .service-hero-grid h1{overflow-wrap:anywhere}
  [data-extension-edition] .v3-extension-ledger .extension-price-link{min-height:44px}
+}
+
+/* Keep each price together when two columns cannot hold enlarged text. */
+@container (max-width:15em){
+ [data-extension-edition] .v3-extension-rates{grid-template-columns:minmax(0,1fr)}
+ [data-extension-edition] .v3-extension-rates > div + div{border-inline-start:0;padding-inline-start:0}
 }
