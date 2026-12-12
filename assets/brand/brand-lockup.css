@@ -83,6 +83,11 @@ html body header.top .wrap>.btn[href*="booking.html"]:hover{
   color:#fff;background:var(--ve-action-hover);border-color:var(--ve-action-hover);
 }
 html body header.top :is(.cta-short,.cta-full){color:inherit}
+@media(max-width:479px){
+  header.top .wrap>.btn .cta-short{font-size:.8125rem}
+  body[data-journal-edition] .top .brand.venera-brand{flex:0 1 auto;min-inline-size:44px}
+  body[data-journal-edition] .top .venera-brand .venera-wordmark{flex:0 1 auto;min-inline-size:0}
+}
 html body header.top :is(.venera-search-trigger,.menu-btn,.call,:not(.nav-drop-menu)>.nav-drop-btn):focus-visible,
 html body header.top .wrap>.btn:focus-visible,
 html body :is(.nav-drop-menu,.menu-sheet) a:focus-visible{
