@@ -60,16 +60,17 @@
 
 /* Pair actual portfolio photos and hand the chosen reference to the existing calculation. */
 #catalog:not(.ideas-enhanced) .ideas-side-by-side{display:none}
-.ideas-side-by-side{scroll-margin:88px 0 0;padding:clamp(14px,2.1vw,28px);margin:0 0 clamp(16px,3vw,34px);border:1px solid #d5beb6;background:#fff9f3;color:#2f2428}
+.ideas-side-by-side{font-size:1rem;scroll-margin:88px 0 0;padding:clamp(14px,2.1vw,28px);margin:0 0 clamp(16px,3vw,34px);border:1px solid #d5beb6;background:#fff9f3;color:#2f2428}
 .ideas-side-by-side:focus{outline:2px solid #922b4f;outline-offset:3px}
 .ideas-compare-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px}
-.ideas-compare-head h3{margin:3px 0;font:400 clamp(22px,3vw,35px)/1.07 var(--serif)}
+.ideas-compare-head .eyebrow{font-size:.75rem}
+.ideas-compare-head h3{margin:3px 0;font:400 1.375rem/1.07 var(--serif)}
 #ideasCompareStatus{margin:5px 0 0;max-width:70ch}
 .ideas-compare-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,24px);margin-top:16px}
 .ideas-compare-slots article{min-width:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-content:start;border:1px solid #ded0c7;background:#f8f0ea}
 .ideas-compare-slots img{display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover}
 .ideas-compare-copy{min-width:0;padding:clamp(9px,1.5vw,16px)}
-.ideas-compare-copy h4{font:400 clamp(17px,2vw,24px)/1.05 var(--serif);margin:4px 0 8px;overflow-wrap:anywhere}
+.ideas-compare-copy h4{font:400 1.0625rem/1.05 var(--serif);margin:4px 0 8px;overflow-wrap:break-word}
 .ideas-compare-copy .ideas-compare-meta{font-size:.875rem;line-height:1.3}
 .ideas-compare-copy .ideas-compare-detail{font-size:.875rem;margin:6px 0 0;line-height:1.42}
 .ideas-card-compare{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:3px}
@@ -77,6 +78,8 @@
 .ideas-side-by-side button,.ideas-card-compare button{cursor:pointer;padding:0 5px;text-align:left;text-decoration:underline}
 .ideas-compare-copy a{font-weight:650;margin-right:8px}
 .ideas-card-compare button[aria-pressed=true]{color:#fff4ef;background:#4a2633;padding-inline:8px;border-radius:4px;text-decoration:none}
+@media(min-width:850px){.ideas-compare-head h3{font-size:1.75rem}.ideas-compare-copy h4{font-size:1.25rem}}
+@media(min-width:1100px){.ideas-compare-head h3{font-size:2.1875rem}.ideas-compare-copy h4{font-size:1.5rem}}
 @media(max-width:850px){.ideas-compare-slots article{grid-template-columns:1fr}}
 @media(max-width:480px){.ideas-compare-copy .ideas-compare-detail{font-size:.79rem}.ideas-card-compare button,.ideas-card-compare a{font-size:.83rem}}
 
@@ -152,7 +155,7 @@
  #catalog .ideas-side-by-side{padding:16px 0 6px;border:0;border-top:1px solid #b99698;background:transparent;margin:0 0 18px}
  #catalog .ideas-compare-head{display:block}
  #catalog .ideas-compare-head .eyebrow{display:none}
- #catalog .ideas-compare-head h3{margin:0 0 4px;font-size:clamp(23px,6.6vw,29px)}
+ #catalog .ideas-compare-head h3{margin:0 0 4px;font-size:1.4375rem}
  #catalog .ideas-side-by-side #ideasCompareStatus{font-size:.875rem;line-height:1.35;margin-top:3px}
  #catalog .folio-pair-tools>summary{font-size:.84rem;margin:0}
  #catalog .folio-pair-tools .ideas-compare-tools{gap:0 9px}
@@ -160,7 +163,7 @@
  #catalog .ideas-compare-slots article{border:0;background:transparent;overflow:visible}
  #catalog .ideas-compare-slots img{border-radius:7px;aspect-ratio:4/5}
  #catalog .ideas-compare-copy{padding:7px 1px 0}
- #catalog .ideas-compare-copy h4{margin:0 0 4px;line-height:1.12;font-size:clamp(15px,4.3vw,20px)}
+ #catalog .ideas-compare-copy h4{margin:0 0 4px;line-height:1.12;font-size:.9375rem}
  #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-copy h4{min-height:2.24em}
  #catalog .ideas-compare-copy .ideas-compare-meta{margin:0;font-size:.75rem;line-height:1.22}
  #catalog .ideas-compare-copy a{margin:0;font-size:.8rem}
@@ -201,3 +204,23 @@
 
 /* Compare full photographs, also above the phone layout. */
 @media (min-width:681px){#catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-slots img{object-fit:contain;object-position:center;background:#eaddd6}}
+
+/* Width chooses the type step; the root preference scales the whole step. */
+@media (min-width:365px) and (max-width:680px){
+ #catalog .ideas-compare-head h3{font-size:1.625rem}
+ #catalog .ideas-compare-copy h4{font-size:1.0625rem}
+}
+@media (min-width:430px) and (max-width:680px){
+ #catalog .ideas-compare-head h3{font-size:1.8125rem}
+ #catalog .ideas-compare-copy h4{font-size:1.25rem}
+}
+
+
+/* When large text leaves too little room to label two works, each work can reflow. */
+.ideas-side-by-side{container:ideas-compare / inline-size}
+@container ideas-compare (max-width:12rem){
+ #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-slots{grid-template-columns:1fr}
+ #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-copy h4{min-block-size:0}
+ #catalog .ideas-side-by-side[data-filled="2"] .ideas-compare-slots img{aspect-ratio:4/3;max-block-size:min(58vw,15rem)}
+ #catalog .ideas-compare-copy :is(h4,.ideas-compare-detail){hyphens:auto;overflow-wrap:break-word}
+}
