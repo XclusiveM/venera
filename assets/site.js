@@ -767,9 +767,16 @@
     $('nav.price-jump').before(mobileJump);
     window.addEventListener('hashchange', syncPriceSection);
     syncPriceSection();
-    if (location.hash.startsWith('#prices-')) {
-      var target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
+    // Catalog hydration changes ledger heights. Re-anchor exact rows as well as categories,
+    // without replacing the saved scroll position on a history traversal.
+    var priceHash = location.hash;
+    var navigation = performance.getEntriesByType('navigation')[0];
+    if (/^#prices?-/.test(priceHash) && (!navigation || navigation.type !== 'back_forward')) {
+      requestAnimationFrame(function(){
+        if(location.hash !== priceHash) return;
+        var target = document.getElementById(priceHash.slice(1));
+        if (target && target.closest('.rate-ledger')) target.scrollIntoView({block:'start',behavior:'instant'});
+      });
     }
   });
   safe('calc', function () {

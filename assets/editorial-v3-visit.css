@@ -6,6 +6,10 @@
 [data-editorial-v3-visit] .page-hero{background:var(--v3-visit-milk);border-bottom:1px solid var(--v3-visit-line)}
 [data-editorial-v3-visit] .page-hero h1{color:var(--v3-visit-ink);letter-spacing:-.043em}
 [data-editorial-v3-visit] .page-hero .lead{color:#4d3844}
+[data-editorial-v3-visit=prices] .page-hero{--journal-page-title-size:2.15rem}
+@media(min-width:768px){[data-editorial-v3-visit=prices] .page-hero{--journal-page-title-size:2.5rem}}
+@media(min-width:1024px){[data-editorial-v3-visit=prices] .page-hero{--journal-page-title-size:3.125rem}}
+@media(min-width:1360px){[data-editorial-v3-visit=prices] .page-hero{--journal-page-title-size:3.915rem}}
 [data-editorial-v3-visit] .page-hero .btn:not(.btn-ghost),[data-editorial-v3-visit=visit] .visit-path-primary .btn{
  background:var(--v3-visit-plum);border-color:var(--v3-visit-plum);color:#fff7f4;min-height:44px
 }

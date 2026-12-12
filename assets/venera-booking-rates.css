@@ -20,6 +20,12 @@
 .visit-page .visit-path-primary h3,.visit-page .visit-path-primary p,.visit-page .visit-path-primary .visit-path-label{color:#fff4ef}
 .visit-page .visit-contact-strip{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:10px 0;margin-top:18px;border-block:1px solid #dfcec5;color:#5a484e}
 .visit-page .visit-contact-strip a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#763247;text-underline-offset:3px}
+.rates-page main{font-size:1rem}
+.rates-page main :is(.crumbs,.note,.disclaimer){font-size:.875rem}
+.rates-page main .eyebrow{font-size:.75rem}
+.rates-page main .btn{font-size:.9375rem}
+.rates-page .page-hero .lead{font-size:1rem}
+@media(min-width:900px){.rates-page .page-hero .lead{font-size:1.1875rem}}
 .rates-page .rate-section{padding-block:clamp(20px,4vw,52px);overflow:visible}
 .rates-page .rate-shell{display:grid;grid-template-columns:minmax(175px,228px) minmax(0,1fr);align-items:start;gap:clamp(16px,4vw,60px)}
 .rates-page .rate-aside{position:sticky;top:calc(var(--top-height,65px) + 10px);z-index:8;background:#faf5f0;border:1px solid #dfcec5;padding:12px}
@@ -29,16 +35,19 @@
 .rates-page .rate-aside .rate-master-jump a:after{content:"↓";padding-left:12px}
 .rates-page .rate-ledger{min-width:0}
 .rates-page .rate-master{padding:clamp(12px,2.4vw,33px);background:#fffaf6;border:1px solid #dfcec5;margin-bottom:clamp(12px,2.8vw,32px);overflow:clip}
-.rates-page .rate-master h2{margin:0 0 10px;font:400 clamp(28px,4vw,42px)/1.02 var(--serif);color:#322329}
+.rates-page .rate-master h2{margin:0 0 10px;font:400 1.75rem/1.02 var(--serif);color:#322329}
 .rates-page .rate-master .price-jump{gap:6px;margin-block:0 16px}
 .rates-page .rate-master .price-jump a{font-size:.86rem;}
 .rates-page .rate-master table.prices{margin-block:0 16px;width:100%;table-layout:fixed}
 .rates-page .rate-master table.prices:last-child{margin-bottom:0}
 .rates-page .rate-master table.prices td:first-child{width:auto;overflow-wrap:anywhere}
-.rates-page .rate-master table.prices td:last-child{width:128px;text-align:right}
-.rates-page .rate-master .prices caption{background:#eee1da;color:#4e2c3a;padding:7px 10px;text-align:left}
+.rates-page .rate-master table.prices td:last-child{width:max(128px,5.75rem);text-align:right}
+.rates-page .rate-master .prices caption{font-size:1.1875rem;background:#eee1da;color:#4e2c3a;padding:7px 10px;text-align:left}
 .rates-page .rate-master .prices .price-service-link{color:#763247;text-decoration-thickness:1px;text-underline-offset:3px}
 .rates-page .rate-master .prices td{padding-inline:8px}
+.rates-page .price-service-top,.rates-page .rate-master .prices td:first-child{font-size:.96875rem}
+.rates-page .rate-master .prices small{font-size:.8125rem}
+.rates-page .rate-master table.prices td:last-child{font-size:1.1875rem}
 .rates-page .rate-aside :is(a,select):focus-visible,.visit-page .visit-paths a:focus-visible{outline:2px solid #922b4f;outline-offset:3px}
 @media(max-width:768px){
  .visit-page .visit-hero-inner,.visit-page .visit-path-grid,.rates-page .rate-shell{grid-template-columns:1fr}
@@ -73,7 +82,7 @@
 .rates-page .rate-master table.prices:focus-visible{outline:0;box-shadow:inset 3px 0 #922b4f}
 @media(max-width:768px){
  .rates-page .rate-aside:has(.price-mobile-jump){padding:4px 8px;background:#faf5f0}
- .rates-page .rate-aside .price-mobile-jump select{appearance:none;min-height:44px;height:44px;padding:5px 25px 5px 0;border:0;border-block-start:1px solid #dfcec5;border-radius:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#603243 50%),linear-gradient(135deg,#603243 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 13px) center,calc(100% - 8px) center;background-repeat:no-repeat;color:#67384b}
+ .rates-page .rate-aside .price-mobile-jump select{appearance:none;min-height:44px;height:auto;padding:5px 25px 5px 0;border:0;border-block-start:1px solid #dfcec5;border-radius:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,#603243 50%),linear-gradient(135deg,#603243 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 13px) center,calc(100% - 8px) center;background-repeat:no-repeat;color:#67384b}
  .rates-page .rate-aside .rate-master-jump{gap:8px}
  .rates-page .rate-master .price-jump{gap:0 10px}
 }
@@ -125,9 +134,8 @@
  .rates-page .rate-aside .price-mobile-jump{gap:0;font-size:0;line-height:0}
  .rates-page .rate-aside .price-mobile-jump select{font-size:1rem;line-height:1.25}
  .rates-page .rate-master{padding-inline:10px}
- .rates-page .rate-master :is(h2,table.prices)[id^="prices-"],
- .rates-page #price-julia-ext{scroll-margin-top:10px}
- .rates-page .rate-shell:has(.price-mobile-jump) :is(.rate-master :is(h2,table.prices)[id^="prices-"],#price-julia-ext){scroll-margin-top:49px}
+ .rates-page :is(.rate-master :is(h2,table.prices)[id^="prices-"],.rate-master tr[id^="price-"]){scroll-margin-top:calc(var(--top-height,65px) + .75rem)}
+ .rates-page .rate-shell:has(.price-mobile-jump) .rate-master :is(h2[id^="prices-"],table.prices[id^="prices-"],tr[id^="price-"]){scroll-margin-top:calc(var(--top-height,65px) + max(52px,1.25rem + 18px) + .75rem)}
  .rates-page .rate-master .price-jump{margin-bottom:10px}
  .rates-page .rate-nojs-categories{display:flex}
  .rates-page .rate-master .prices caption{padding:7px 8px}
@@ -155,4 +163,18 @@ body.visit-page[data-journal-edition] main :is(.visit-hero .visit-path-jump,.vis
 }
 @media(min-width:1000px){
  .visit-page .visit-path:not(:has(.visit-price-link)){padding-bottom:calc(clamp(14px,2.4vw,36px) + 44px)}
+}
+
+/* Keep price values intact and let the ledger reflow when enlarged text needs the row. */
+.rates-page .rate-ledger{container:rate-ledger / inline-size}
+@container rate-ledger (max-width:12rem){
+ .rates-page .rate-ledger table.prices{display:block}
+ .rates-page .rate-ledger table.prices caption{display:block;hyphens:auto;overflow-wrap:normal}
+ .rates-page .rate-ledger table.prices tbody{display:block}
+ .rates-page .rate-ledger table.prices tr:not(.cat){display:flex;flex-direction:column;border-block-end:1px solid var(--border-hairline)}
+ .rates-page .rate-ledger table.prices tr:not(.cat) td{display:block;width:auto;border:0;text-align:start;padding-inline:0;hyphens:auto;overflow-wrap:break-word}
+ .rates-page .rate-ledger table.prices tr:not(.cat) td:first-child{padding-block-end:0}
+ .rates-page .rate-ledger .rate-master table.prices tr:not(.cat) td:last-child{width:auto;padding-inline:0;padding-block-start:.25em}
+ .rates-page .rate-ledger .price-service-top{flex-wrap:wrap}
+ .rates-page .rate-ledger .price-service-top>.price-service-link{flex:1 1 11rem;min-inline-size:0;hyphens:auto;overflow-wrap:break-word}
 }

@@ -93,7 +93,7 @@ body[data-journal-edition="men"] .men-care-note{padding:clamp(20px,4vw,48px);bac
 
 /* Interior page rhythm: one editorial scale; keep the bespoke heroes, routes and tools. */
 body[data-journal-edition]:not([data-journal-edition="men"]) main .page-hero h1 {
-  font-size:clamp(2.15rem,4.35vw,4rem);line-height:1.04;letter-spacing:-.043em;
+  font-size:var(--journal-page-title-size,clamp(2.15rem,4.35vw,4rem));line-height:1.04;letter-spacing:-.043em;
 }
 body[data-journal-edition] main :is(.page-hero,.journal-standalone,.folio-page-head) .lead {
   max-inline-size:59ch;line-height:1.52;
