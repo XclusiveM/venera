@@ -113,9 +113,9 @@ p{margin:0 0 14px}
 .top .btn{flex:none;min-height:44px;padding:0 16px;font-size:15px;border-radius:var(--radius-control);background:var(--header-cta-bg);color:var(--bg-dark)}
 .top .btn:hover{background:#fff}
 .menu-sheet{position:fixed;inset:65px 0 auto 0;z-index:39;background:var(--bg-dark-2);color:var(--text-on-dark);padding:12px var(--gut) 24px;border-bottom:1px solid var(--border-on-dark);box-shadow:0 24px 48px -16px rgba(0,0,0,.5)}
-.menu-sheet a:not(.btn){display:block;color:var(--text-on-dark);text-decoration:none;font-size:17px;padding:12px 0;border-bottom:1px solid var(--border-on-dark)}
+.menu-sheet a:not(.btn){display:block;color:var(--text-on-dark);text-decoration:none;font-size:1.0625rem;overflow-wrap:break-word;padding:12px 0;border-bottom:1px solid var(--border-on-dark)}
 .menu-sheet .actions{margin-top:18px}
-.menu-sheet .btn{flex:1 1 100%}
+.menu-sheet .btn{flex:1 1 100%;font-size:.9375rem;white-space:normal;overflow-wrap:anywhere}
 
 /* hero (subpages fallback until phase 2) */
 .hero{background:var(--bg-dark);color:var(--text-on-dark);padding:40px 0 52px;overflow:hidden}

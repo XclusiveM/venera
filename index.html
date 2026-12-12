@@ -129,9 +129,9 @@ p{margin:0 0 14px}
 .top .btn{flex:none;min-height:44px;padding:0 16px;font-size:15px;border-radius:var(--radius-control);background:var(--header-cta-bg);color:var(--bg-dark)}
 .top .btn:hover{background:#fff}
 .menu-sheet{position:fixed;inset:65px 0 auto 0;z-index:39;background:var(--bg-dark-2);color:var(--text-on-dark);padding:12px var(--gut) 24px;border-bottom:1px solid var(--border-on-dark);box-shadow:0 24px 48px -16px rgba(0,0,0,.5)}
-.menu-sheet a:not(.btn){display:block;color:var(--text-on-dark);text-decoration:none;font-size:17px;padding:12px 0;border-bottom:1px solid var(--border-on-dark)}
+.menu-sheet a:not(.btn){display:block;color:var(--text-on-dark);text-decoration:none;font-size:1.0625rem;overflow-wrap:break-word;padding:12px 0;border-bottom:1px solid var(--border-on-dark)}
 .menu-sheet .actions{margin-top:18px}
-.menu-sheet .btn{flex:1 1 100%}
+.menu-sheet .btn{flex:1 1 100%;font-size:.9375rem;white-space:normal;overflow-wrap:anywhere}
 
 /* hero (subpages fallback until phase 2) */
 .hero{background:var(--bg-dark);color:var(--text-on-dark);padding:40px 0 52px;overflow:hidden}
@@ -1302,9 +1302,9 @@ html{scroll-padding-top:calc(var(--top-height) + 10px)}
 .nav-drop-btn:hover,.nav-drop-btn[aria-expanded="true"]{color:var(--accent-soft,#E8B68A)}
 .nav-drop-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:236px;background:#23141D;border:1px solid rgba(232,182,138,.28);border-radius:12px;padding:8px;display:grid;gap:2px;box-shadow:0 18px 40px rgba(0,0,0,.42);z-index:50}
 .nav-drop-menu[hidden]{display:none}
-.nav-drop-menu a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;color:#FAF5F3;text-decoration:none;font-size:14px;min-height:40px}
+.nav-drop-menu a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;color:#FAF5F3;text-decoration:none;font-size:.875rem;min-height:40px}
 .nav-drop-menu a:hover,.nav-drop-menu a[aria-current="page"]{background:rgba(232,182,138,.14);color:#E8B68A}
-.menu-group-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,246,238,.55);padding:12px 0 4px;margin-top:4px;border-top:1px solid rgba(255,246,238,.12)}
+.menu-group-label{font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,246,238,.55);padding:12px 0 4px;margin-top:4px;border-top:1px solid rgba(255,246,238,.12)}
 @media(prefers-reduced-motion:reduce){.nav-drop-menu,.menu-sheet{transition:none}}
 
 /* Mobile-first UX composition (390px): horizontal snap rails & compact disclosures */
