@@ -633,10 +633,10 @@ body{padding-bottom:0}
 .folio-spinner{position:absolute;z-index:0;left:calc(50% - 17px);top:calc(50% - 17px);width:34px;height:34px;border:2px solid #ffffff29;border-top-color:#fff;border-radius:50%;animation:folio-spin .8s linear infinite;opacity:0;pointer-events:none}
 .folio-visual:has(.folio-loading) .folio-spinner{opacity:1}
 @keyframes folio-spin{to{transform:rotate(360deg)}}
-.folio-viewer-caption{background:#23141D;min-height:69px;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
-.folio-viewer-caption>div{display:flex;flex-direction:column;gap:3px}
-.folio-viewer-caption strong{font-size:14px;font-weight:600}
-.folio-viewer-caption span{font-size:12px;color:var(--text-on-dark-muted)}
+.folio-viewer-caption{background:#23141D;min-height:69px;padding:13px 22px;display:flex;align-items:safe center;justify-content:space-between;gap:12px;max-block-size:58%;overflow:auto;overflow-wrap:break-word;font-size:.8125rem}
+.folio-viewer-caption>div{min-inline-size:0;display:flex;flex-direction:column;gap:3px}
+.folio-viewer-caption strong{font-size:.875rem;font-weight:600}
+.folio-viewer-caption span{font-size:.75rem;color:var(--text-on-dark-muted)}
 .folio-close,.folio-nav{position:absolute;z-index:5;display:grid;place-items:center;color:var(--text-primary);background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.5);border-radius:100%;box-shadow:0 2px 14px rgba(0,0,0,.22);min-width:44px;min-height:44px}
 .folio-close{right:15px;top:15px;font-size:19px}
 .folio-nav{top:47%;transform:translateY(-50%);width:48px;height:48px;font-size:33px;font-weight:300;line-height:1}

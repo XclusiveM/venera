@@ -5,6 +5,10 @@
 .gift-page #main .page-hero .lead{max-width:44ch;color:var(--gift-muted);margin-top:14px}
 .gift-page #main .page-hero .actions>a.btn,.gift-page #gift #gOrder,.gift-page #giftPng #giftPngSave{background:var(--gift-plum);color:#fff;border-color:var(--gift-plum);border-radius:8px;box-shadow:none}
 .gift-page #main .page-hero .actions>a.btn:hover,.gift-page #gift #gOrder:hover,.gift-page #giftPng #giftPngSave:hover{background:#52283e;border-color:#52283e}
+.gift-page #giftPng h2{font-size:clamp(1.625rem,3.2vw,2.5rem);overflow-wrap:break-word}
+@media(min-width:1250px){.gift-page #giftPng h2{font-size:2.5rem}}
+.gift-page #giftPng p{font-size:1rem}
+.gift-page #giftPng .btn{font-size:.9375rem;white-space:normal;overflow-wrap:break-word}
 .gift-page #gift>*{min-width:0}
 .gift-page #gift .gift-preview-stage{background:#f0e2e4;color:var(--gift-ink);border:1px solid var(--gift-rule);border-radius:5px;padding:clamp(12px,2.4vw,25px)}
 .gift-page #gift .gift-preview-kicker{color:var(--gift-plum);margin-bottom:8px}
