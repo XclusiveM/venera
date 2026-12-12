@@ -156,7 +156,7 @@
       if (caption && btn.dataset.caption) caption.textContent = btn.dataset.caption;
       if (credit) credit.textContent = btn.dataset.credit || "Из альбома студии";
       if (title && btn.dataset.title) title.textContent = btn.dataset.title;
-      if (desc && btn.dataset.desc) desc.textContent = btn.dataset.desc;
+      if (desc && btn.dataset.desc) desc.textContent = btn.dataset.desc + (btn.dataset.previewNote && window.VeneraModules?.['design-studio']===true ? ' '+btn.dataset.previewNote : '');
       var hex = (btn.style.getPropertyValue('--swatch-color') || '').trim();
       var shadeName = btn.dataset.title || '';
       // Browsing shades only updates the preview and the explicit handoff link.
@@ -263,7 +263,7 @@
       }
       var inspirationLink = $('#vjTryWork', dialog);
       if (inspirationLink) {
-        inspirationLink.hidden = record.category !== 'manicure' || window.VeneraModules?.['design-studio'] === false;
+        inspirationLink.hidden = record.category !== 'manicure' || window.VeneraModules?.['design-studio'] !== true;
         inspirationLink.href = 'idei-manikyura.html?reference=' + encodeURIComponent(String(record.id)) + (record.master === 'diana' ? '&master=diana' : '') + '#tryon';
       }
       updateBookingLink(record);

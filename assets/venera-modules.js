@@ -13,6 +13,13 @@
   disabled.forEach(function (name) { document.documentElement.setAttribute('data-venera-off-' + name, ''); });
   if (!disabled.length) {
     document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[data-venera-private-href]').forEach(function (link) {
+        var href = link.dataset.veneraPrivateHref;
+        if (!/^idei-manikyura[.]html(?:\?[^#]+)?#tryon$/.test(href)) return;
+        link.href = href;
+        if (link.dataset.veneraPrivateLabel) link.textContent = link.dataset.veneraPrivateLabel;
+        else link.querySelectorAll('[data-venera-private-label]').forEach(function(label) { label.textContent = label.dataset.veneraPrivateLabel; });
+      });
       document.querySelectorAll('a[data-venera-preview-href]').forEach(function (link) {
         var href = link.dataset.veneraPreviewHref;
         if (!/^idei-manikyura[.]html\?[^#]+#tryon$/.test(href)) return;
@@ -51,10 +58,6 @@
     if(options['design-studio']!==false)return;
     var photos='raboty.html#gallery-photos';
     var palette=options['color-lab']===false?photos:'index.html#color-photos';
-    document.querySelectorAll('[data-venera-tryon-alternate]').forEach(function(a) {
-      a.href=palette;
-      a.textContent=options['color-lab']===false?'Смотреть работы студии':'Сравнить оттенки';
-    });
     function calc(name,master) {
       var service=master==='diana'?'diana-gel':'mani-gel';
       return 'index.html?service='+service+(master==='diana'?'&master=diana':'')+'&idea='+encodeURIComponent(name||'')+'#calc';
@@ -72,9 +75,7 @@
       var title=a.closest('article')?.querySelector('h3');
       a.href=calc(title?.textContent.trim()); a.textContent='К расчёту';
     });
-    document.querySelectorAll('[data-collection-try]').forEach(function(b){
-      var a=document.createElement('a');a.className=b.className; a.href=calc(b.dataset.collectionName,b.dataset.master);a.textContent='К расчёту'; b.hidden=true;b.after(a);
-    });
+
   }
   document.addEventListener('DOMContentLoaded',function(){adaptDesignRoutes();recoverAnchor();},{once:true});
   window.addEventListener('hashchange',recoverAnchor);

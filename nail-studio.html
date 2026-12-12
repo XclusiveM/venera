@@ -136,7 +136,7 @@
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / <a href="idei-manikyura.html">Идеи маникюра</a> / Подбор образа</nav>
 <h1>Маникюр под ваш образ</h1>
-<p class="lead">Три идеи для вашего образа: основная, спокойнее и выразительнее. Любую можно примерить.</p>
+<p class="lead">Три идеи для вашего образа: основная, спокойнее и выразительнее. Выберите вариант и добавьте его к расчёту визита.</p>
 <div class="actions" data-hero-end><a class="btn" href="#style-advisor">Начать подбор <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="idei-manikyura.html">Галерея идей</a></div>
 </div></section>
 
@@ -162,7 +162,7 @@
 <p class="small">Цвет на экране приблизительный. Форму, покрытие и стоимость подтвердит мастер.</p>
 <div class="advisor-finish-next"><h4>Дальше: сохраните идею или уточните детали</h4><div class="advisor-actions"><button class="btn btn-ghost" id="advisorCopy" type="button" disabled>Скопировать основной вариант</button><a class="btn btn-ghost" id="advisorDiscuss" href="https://t.me/Venera_Ni" target="_blank" rel="noopener noreferrer">Спросить у мастера ↗</a></div></div>
 <p id="advisorFeedback" class="small" role="status"></p><label class="vj-advisor-fallback" id="vjAdvisorFallback" hidden>Текст для мастера<textarea id="vjAdvisorText" rows="5" readonly></textarea></label>
-<noscript><p><a href="idei-manikyura.html#tryon">Открыть примерку</a> или <a href="raboty.html">посмотреть работы</a>.</p></noscript>
+<noscript><p><a href="index.html#color-photos">Сравнить оттенки</a> или <a href="raboty.html">посмотреть работы</a>.</p></noscript>
 </aside>
 </div>
 </div></section>
@@ -183,7 +183,7 @@
 <button type="button" class="palette-tile" data-name="Коралловый" data-hex="#ed897b" aria-pressed="false"><span style="background:#ed897b"></span><strong>Коралловый</strong></button>
 <button type="button" class="palette-tile" data-name="Серебро" data-hex="#b6b6c1" aria-pressed="false"><span style="background:#b6b6c1"></span><strong>Серебро</strong></button>
 </div>
-<div class="editorial-picked"><span id="pickedLabel">Выберите оттенки для своей подборки</span><button id="copyPicked" class="btn btn-sm" type="button">Скопировать подборку</button><a class="btn btn-sm btn-line" id="embodyShadeBtn" href="idei-manikyura.html#tryon">Открыть примерку →</a><p id="pickedFeedback" role="status" class="small"></p></div>
+<div class="editorial-picked"><span id="pickedLabel">Выберите оттенки для своей подборки</span><button id="copyPicked" class="btn btn-sm" type="button">Скопировать подборку</button><a class="btn btn-sm btn-line" id="embodyShadeBtn" data-venera-private-href="idei-manikyura.html#tryon" data-venera-private-label="Открыть примерку →" href="index.html#color-photos">Сравнить оттенки →</a><p id="pickedFeedback" role="status" class="small"></p></div>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -253,6 +253,7 @@ buttons.forEach(b=>b.addEventListener('click',()=>{
   label.textContent=selected.size?'Моя подборка: '+[...selected].join(', '):'Выберите оттенки для своей подборки';
   const chosen=[...selected];const name=chosen[chosen.length-1];
   const active=buttons.find(tile=>tile.dataset.name===name);
+  if(window.VeneraModules?.['design-studio']!==true)return;
   if(active && /^#[0-9a-f]{6}$/i.test(active.dataset.hex)){
     const q=new URLSearchParams({color:active.dataset.hex.slice(1),shade:name});
     tryon.href='idei-manikyura.html?'+q.toString()+'#tryon';
@@ -264,7 +265,7 @@ buttons.forEach(b=>b.addEventListener('click',()=>{
 }));
 document.getElementById('copyPicked').addEventListener('click',async()=>{
   const text='Здравствуйте! Мне понравились оттенки: '+([...selected].join(', ')||'хочу подобрать с мастером')+'. Подскажите, какие варианты доступны?';
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);document.getElementById('pickedFeedback').textContent='Скопировано. Отправьте сообщение мастеру.';}else{document.getElementById('pickedFeedback').textContent=text;}}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);document.getElementById('pickedFeedback').textContent='Скопировано. Вставьте этот текст в чат с мастером в Telegram.';}else{document.getElementById('pickedFeedback').textContent=text;}}
   catch(e){document.getElementById('pickedFeedback').textContent=text;}
 });
 document.querySelectorAll('.trend-item').forEach(item=>{

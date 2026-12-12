@@ -167,8 +167,8 @@
       "coverAlt": "Розовый миндалевидный маникюр из галереи студии",
       "relatedServices": [
         {
-          "label": "Примерить 6 форм в Design Studio",
-          "href": "idei-manikyura.html?shape=oval&len=medium#tryon"
+          "label": "Посмотреть формы в каталоге идей",
+          "href": "idei-manikyura.html#catalog"
         },
         {
           "label": "Наращивание и коррекция",
@@ -400,8 +400,8 @@
       "coverAlt": "Микрофренч на коротком квадрате работы мастера Дианы",
       "relatedServices": [
         {
-          "label": "Примерить френч и микрофренч",
-          "href": "idei-manikyura.html?shape=square&len=short&accent=microfrench#tryon"
+          "label": "Сравнить френч и микрофренч на фото",
+          "href": "index.html?palettePair=classic-french%2Cfine-french#color-photos"
         },
         {
           "label": "Идеи маникюра",

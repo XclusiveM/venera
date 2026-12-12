@@ -41,7 +41,7 @@
       {tag:'Выразительнее',color:palette[stronger],shape:base,finish:v.occasion==='office'?'pearl':stronger===3?'chrome':'magnetic',accent:'none'}
     ];
     const outfit=v.outfit==='any'?'Без привязки к одежде.':'Цвета подобраны под выбранную одежду.';
-    const len=v.length==='any'?'Для примерки предлагаем '+lengthInPhrase[length]+' длину.':'Выбранная длина: '+lengths[length]+'.';
+    const len=v.length==='any'?'Для этого образа предлагаем '+lengthInPhrase[length]+' длину.':'Выбранная длина: '+lengths[length]+'.';
     return {title:mood[1],why:[event[1],outfit,len].join(' '),event:event[0],length,cards};
   }
   if(typeof module!=='undefined'&&module.exports){module.exports={choose};return;}
