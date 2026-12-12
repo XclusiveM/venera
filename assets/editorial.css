@@ -438,18 +438,19 @@
 .career-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:860px){.career-tracks{grid-template-columns:1fr}}
 .career-track{background:#fff;border:1px solid var(--border-hairline);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.career-track h3{margin:0;font-family:var(--serif);font-weight:400;font-size:24px}
-.career-track p{margin:0;font-size:14px;color:var(--text-secondary);line-height:1.5}
-.career-track-meta{font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.career-track h3{margin:0;font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.career-track p{margin:0;font-size:.875rem;color:var(--text-secondary);line-height:1.5}
+.career-track-meta{font-size:.75rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .career-form{background:#fff;border:1px solid var(--border-hairline);border-radius:18px;padding:clamp(20px,3.5vw,32px);display:grid;gap:16px}
 .career-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:640px){.career-form-grid{grid-template-columns:1fr}}
-.career-field{display:grid;gap:6px;font-size:14px;font-weight:600}
+.career-field{display:grid;gap:6px;font-size:.875rem;font-weight:600}
 .career-field input,.career-field select,.career-field textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-control);border-radius:10px;background:var(--bg-surface);color:var(--text-primary);font:inherit;font-weight:400}
-.career-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--text-secondary);font-weight:400}
+.career-consent{display:flex;gap:10px;align-items:flex-start;font-size:.8125rem;line-height:1.45;color:var(--text-secondary);font-weight:400}
 .career-consent input{width:20px;height:20px;flex:0 0 auto;margin-top:2px}
 .career-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.career-status{padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45}
+.career-actions>.btn{font-size:.9375rem;white-space:normal;overflow-wrap:break-word}
+.career-status{padding:12px 14px;border-radius:10px;font-size:.875rem;line-height:1.45}
 .career-status.is-error{background:#fdf1f3;border:1px solid #8f163b;color:#68102b}
 .career-status.is-ready{background:#f3f8f4;border:1px solid #4c7c58;color:#1f3d28}
 

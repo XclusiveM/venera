@@ -11,7 +11,7 @@ html:not(.venera-search-ready) .venera-search-trigger{display:none}
 }
 .venera-search-dialog::backdrop{background:rgba(35,20,29,.54)}
 .venera-search-panel{position:relative;padding:clamp(16px,4vw,36px);min-width:0}
-.venera-search-heading{margin:0 50px 18px 0;color:var(--vs-ink);font:400 clamp(1.625rem,5.4vw,2.375rem)/1.15 var(--font-display,Georgia,serif)}
+.venera-search-heading{margin:0 50px 18px 0;color:var(--vs-ink);font:400 1.625rem/1.15 var(--font-display,Georgia,serif)}
 .venera-search-close,.venera-search-more{min-height:44px;background:var(--bg-surface,#fff);color:var(--vs-accent);border:1px solid var(--vs-line);font:inherit;cursor:pointer}
 .venera-search-close{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:44px;border-radius:50%;font-size:27px}
 .venera-search-input{display:block;width:100%;height:auto;min-height:48px;padding:10px 12px;border:1px solid var(--border-control,#937c87);border-radius:10px;color:var(--vs-ink);background:var(--bg-surface,#fff);font:inherit}
@@ -32,6 +32,8 @@ html:not(.venera-search-ready) .venera-search-trigger{display:none}
 .venera-search-dialog [hidden]{display:none}
 .venera-search-dialog :is(a,button,input):focus-visible{outline:2px solid var(--vs-accent);outline-offset:3px}
 :is([id^="venera-faq-"],[id^="venera-price-"],[id^="venera-work-"],[id^="venera-master-"],[id^="venera-lab-idea-"]){scroll-margin-block-start:90px}
+@media (min-width:560px){.venera-search-heading{font-size:2rem}}
+@media (min-width:704px){.venera-search-heading{font-size:2.375rem}}
 @media (max-width:560px){
   .venera-search-dialog{margin:max(10px,env(safe-area-inset-top)) auto auto}
   .venera-search-dialog{max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 10px))}
