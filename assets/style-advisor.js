@@ -98,8 +98,8 @@
     out.cards.forEach((card,i)=>{
       const link=el('a',null,'vj-advisor-option');
       const q=new URLSearchParams({color:card.color[1],shade:card.color[0],shape:card.shape,len:out.length,finish:card.finish,accent:card.accent});
-      const previewAvailable=window.VeneraModules?.['design-studio']!==false;
-      const visit=new URLSearchParams({service:'mani-gel',idea:card.color[0]+' · '+description(card,out.length)});
+      const previewAvailable=window.VeneraModules?.['design-studio']===true;
+      const visit=new URLSearchParams({idea:card.color[0]+' · '+description(card,out.length)});
       link.href=previewAvailable?'idei-manikyura.html?'+q.toString()+'#tryon':'index.html?'+visit.toString()+'#calc';
       const swatch=el('i',null,'vj-advisor-swatch');swatch.style.setProperty('--swatch', '#'+card.color[1]);swatch.dataset.finish=card.finish;swatch.dataset.accent=card.accent;swatch.dataset.shape=card.shape;swatch.dataset.length=out.length;swatch.setAttribute('aria-hidden','true');
       const text=el('span');text.append(el('small',card.tag),el('strong',card.color[0]),el('span',description(card,out.length)),el('b',previewAvailable?'Примерить →':'К расчёту →'));
