@@ -79,6 +79,11 @@
   }
 
   function selectMoment(offer) {
+    if (!Ctx.isOfferFresh(offer)) {
+      renderAll(null, null);
+      document.dispatchEvent(new Event('venera:moment-update'));
+      return;
+    }
     Ctx.patch({
       selectedOffer: offer,
       masterId: offer.master,
@@ -108,9 +113,11 @@
       link.dataset.bookingFallback = id;
       link.addEventListener('click', function () {
         var previous = Ctx.get().selectedOffer;
-        Ctx.patch(previous && previous.master !== id
-          ? { masterId: id, selectedOffer: null, pendingOffer: false }
-          : { masterId: id });
+        if (previous && previous.master !== id) {
+          Ctx.clearOffer();
+          document.dispatchEvent(new Event('venera:moment-invalidated'));
+        }
+        Ctx.patch({ masterId: id });
       });
       actions.append(link);
     });
@@ -151,6 +158,7 @@
         alertBox.textContent = diff.selectedChanged ? 'Стоимость или длительность изменились. Проверьте обновлённые условия и выберите вариант снова.'
           : 'Выбранное время больше не отображается в расписании. Выберите другое время или уточните его у мастера.';
         Ctx.clearOffer();
+        document.dispatchEvent(new Event('venera:moment-invalidated'));
         document.dispatchEvent(new Event('venera:moment-update'));
       } else {
         if (Ctx.get().selectedOffer) alertBox.hidden = true;

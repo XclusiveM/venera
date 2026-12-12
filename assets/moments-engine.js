@@ -372,13 +372,33 @@
   /* ---------- 3. VisitContext ---------- */
   var CTX_KEY = 'venera_visit_context_v1';
   var listeners = [];
+  function isOfferFresh(offer) {
+    var now = Date.now() / 1000;
+    return Boolean(offer && offer.validUntil > now && offer.starts > now);
+  }
+  function withoutOffer(context) {
+    var offer = context.selectedOffer;
+    var next = Object.assign({}, context, { selectedOffer: null, pendingOffer: false });
+    if (offer) {
+      [['masterId','master'], ['serviceHint','serviceLabel'], ['date','date'], ['timePref','time']].forEach(function (keys) {
+        if (next[keys[0]] === offer[keys[1]]) delete next[keys[0]];
+      });
+    }
+    return next;
+  }
   var VisitContext = {
     get: function () {
       try {
         var raw = sessionStorage.getItem(CTX_KEY);
-        return raw ? JSON.parse(raw) : {};
+        var context = raw ? JSON.parse(raw) : {};
+        if (!context || typeof context !== 'object' || Array.isArray(context)) return {};
+        if (!context.selectedOffer || isOfferFresh(context.selectedOffer)) return context;
+        var clean = withoutOffer(context);
+        try { sessionStorage.setItem(CTX_KEY, JSON.stringify(clean)); } catch (e) {}
+        return clean;
       } catch (e) { return {}; }
     },
+    isOfferFresh: isOfferFresh,
     patch: function (partial) {
       var next = Object.assign({}, this.get(), partial || {});
       next.updatedAt = Date.now();
@@ -387,7 +407,13 @@
       return next;
     },
     clearOffer: function () {
-      return this.patch({ selectedOffer: null });
+      var current = this.get();
+      var clean = withoutOffer(current);
+      var diff = { selectedOffer: null, pendingOffer: false };
+      ['masterId', 'serviceHint', 'date', 'timePref'].forEach(function (key) {
+        if (key in current && !(key in clean)) diff[key] = null;
+      });
+      return this.patch(diff);
     },
     subscribe: function (fn) {
       if (typeof fn === 'function') listeners.push(fn);

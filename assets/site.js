@@ -9,10 +9,13 @@
   // A quick click in MOMENTS can arrive before the catalog resolves.
   // Keep the latest explicit choice in this page, even without sessionStorage.
   var earlyMoment = null, handleMoment = null;
-  if ($('#calc')) document.addEventListener('venera:moment-choice', function (event) {
-    if (handleMoment) handleMoment(event.detail);
-    else earlyMoment = event.detail;
-  });
+  if ($('#calc')) {
+    document.addEventListener('venera:moment-choice', function (event) {
+      if (handleMoment) handleMoment(event.detail);
+      else earlyMoment = event.detail;
+    });
+    document.addEventListener('venera:moment-invalidated', function () { earlyMoment = null; });
+  }
     if (window.ResizeObserver && $('.top')) {
       new ResizeObserver(function (entries) {
         document.documentElement.style.setProperty('--top-height', entries[0].target.offsetHeight + 'px');
@@ -1388,7 +1391,8 @@
       }
     }
     function applyMoment(offer) {
-      if (mensManicurePage || !masterById(offer.master)) return;
+      var ctx = window.VeneraMoments && window.VeneraMoments.VisitContext;
+      if (!ctx || !ctx.isOfferFresh(offer) || mensManicurePage || !masterById(offer.master)) return;
       master = offer.master;
       restoreOrder();
       var selected = (offer.serviceIds || [offer.serviceId]).filter(Boolean);
