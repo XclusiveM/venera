@@ -590,6 +590,7 @@
 
   /* ---------- Окно-шторка ---------- */
   var sheet = $('#sheet'), sheetBody = $('#sheetBody'), lastFocus = null;
+  var sheetPanel = sheet && $('.sheet-in', sheet);
   function openSheet(html, opener) {
     if (!sheet) return;
     lastFocus = opener || document.activeElement;
@@ -597,6 +598,7 @@
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
     var f = $('h3', sheetBody);
     if (f) { f.classList.add('sheet-display-title'); f.setAttribute('tabindex', '-1'); f.focus({preventScroll:true}); }
+    if (sheetPanel) sheetPanel.scrollTop = 0;
   }
   function closeSheet() { if (!sheet) return; if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); }
   if (sheet) {
