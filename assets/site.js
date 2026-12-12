@@ -414,7 +414,7 @@
     if (!response.ok) throw new Error('HTTP ' + response.status);
     var catalog = await response.json();
     if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.services) ||
-        !Array.isArray(catalog.categories) || !Array.isArray(catalog.extras)) {
+        !Array.isArray(catalog.categories) || !catalog.categories.length || !Array.isArray(catalog.extras)) {
       throw new Error('Некорректная структура каталога');
     }
     var categoryIds = catalog.categories.map(function (c) { return c.id; });
