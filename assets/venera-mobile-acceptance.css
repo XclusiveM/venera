@@ -24,7 +24,7 @@ body[data-journal-edition="men"] .men-hero-editorial :is(h1,.lead,.men-place){co
  #momentsConciergeResults .actions{grid-template-columns:minmax(0,1fr)}
 }
 
-.sheet-in{max-height:88vh;max-height:88dvh;container:service-sheet / inline-size}
+.sheet-in{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;container:service-sheet / inline-size}
 .sheet-in .sheet-display-title{max-width:100%;margin:0 0 12px;padding-inline-end:54px;line-height:1.04;overflow-wrap:anywhere;letter-spacing:-.038em}
 .sheet-in .sheet-title-break{hyphens:none}
 .sheet-in .sheet-display-title:focus{outline:none!important;box-shadow:none}
@@ -33,8 +33,9 @@ body[data-journal-edition="men"] .men-hero-editorial :is(h1,.lead,.men-place){co
 /* Keep whole Russian words when possible, and give the heading the whole row
    if enlarged type makes the service sheet too narrow for a side-by-side close. */
 @container service-sheet (max-width:16rem){
- .sheet-in .sheet-close{position:sticky;float:right;inset:auto;top:0;margin-block-end:8px}
- .sheet-in #sheetBody{clear:both}
+ /* Keep the control outside the scrollport so no line can run underneath. */
+ .sheet-in .sheet-close{position:static;align-self:end;flex:none;margin-block-end:8px}
+ .sheet-in #sheetBody{min-height:0;overflow:auto;overscroll-behavior:contain;margin-inline:-5px;padding-inline:5px}
  .sheet-in .sheet-display-title{padding-inline-end:0;hyphens:auto}
  .sheet-in .sheet-display-title.sheet-title-has-breaks{hyphens:manual;overflow-wrap:normal}
  .sheet-in .sheet-title-break{hyphens:manual;overflow-wrap:normal;word-break:normal}

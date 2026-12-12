@@ -625,7 +625,9 @@
       }
       f.focus({preventScroll:true});
     }
+    // Only the inner body scrolls when the enlarged layout has its own controls row.
     if (sheetPanel) sheetPanel.scrollTop = 0;
+    sheetBody.scrollTop = 0;
   }
   function closeSheet() { if (!sheet) return; if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); }
   if (sheet) {
