@@ -95,7 +95,7 @@
       families?.querySelector('[data-palette-filter="all"]')?.focus();
     });
   }
-  if(studio && window.VeneraModules?.['design-studio']!==false) {
+  if(studio && window.VeneraModules?.['design-studio']===true) {
     shades.forEach(function(shade) {
       var el=button('shade-pill',shade.hex,shade.label,'shade-nail');
       Object.assign(el.dataset,{tryonShade:'',hex:shade.hex,name:shade.shade,finish:shade.finish,accent:/^(french|microfrench)$/.test(shade.design||'')?shade.design:''});

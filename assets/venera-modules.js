@@ -8,9 +8,22 @@
   var options = Object.freeze({'color-lab': true, ideas: true, 'design-studio': true && privateDemo});
   var anchors = {'color-lab':['color-photos','color-ideas','color-finishes'],ideas:['catalog','collections','trends','atelier-concepts','ideasCompare']};
   window.VeneraModules = options;
+  if (options['design-studio'] === true) document.documentElement.setAttribute('data-venera-on-design-studio', '');
   var disabled = Object.keys(options).filter(function(name){return options[name]===false;});
   disabled.forEach(function (name) { document.documentElement.setAttribute('data-venera-off-' + name, ''); });
-  if(!disabled.length)return;
+  if (!disabled.length) {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[data-venera-preview-href]').forEach(function (link) {
+        var href = link.dataset.veneraPreviewHref;
+        if (!/^idei-manikyura[.]html\?[^#]+#tryon$/.test(href)) return;
+        link.href = href;
+        var label = link.querySelector('[data-venera-preview-label]');
+        if (label) label.textContent = 'Примерить →';
+        else link.textContent = 'Примерить';
+      });
+    }, {once:true});
+    return;
+  }
   function recoverAnchor() {
     var anchor=location.hash.slice(1);
     if (anchor === "myLookCard" && options["design-studio"] === false) {

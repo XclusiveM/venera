@@ -234,7 +234,7 @@
     var cfg=root.VeneraModules||{};
     if(cfg.ideas===false&&(e[0]==='idea'|| /#ideasCompare|#collections/.test(dest)))return false;
     if(cfg['color-lab']===false&&/palettePhoto|#color-photos|#color-comparison|#venera-lab-idea-/.test(dest))return false;
-    if(cfg['design-studio']===false&&/idei-manikyura\.html#tryon$/.test(dest))return false;
+    if(cfg['design-studio']!==true&&/idei-manikyura\.html(?:\?[^#]*)?#(?:tryon|myLookCard)$/.test(dest))return false;
     return true;
   }
   function results(query) {

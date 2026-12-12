@@ -160,7 +160,7 @@
       var hex = (btn.style.getPropertyValue('--swatch-color') || '').trim();
       var shadeName = btn.dataset.title || '';
       // Browsing shades only updates the preview and the explicit handoff link.
-      if (/^#[0-9a-f]{6}$/i.test(hex) && window.VeneraModules?.['design-studio']!==false) {
+      if (/^#[0-9a-f]{6}$/i.test(hex) && window.VeneraModules?.['design-studio']===true) {
         $$('[data-vj-use-shade]').forEach(function (link) {
           var finish = /^(gloss|matte|pearl|chrome|magnetic|glitter)$/.test(btn.dataset.finish || '') ? '&finish=' + btn.dataset.finish : '';
           var reference = /^[a-z0-9-]+$/i.test(btn.dataset.referenceId || '') ? '&reference=' + encodeURIComponent(btn.dataset.referenceId) : '';
@@ -209,6 +209,7 @@
         }
       }
     }
+    if(window.VeneraModules?.['design-studio']===true)activate(active);
     try{
       var previous=history.state?.veneraPaletteChoice;
       var previousActive=previous&&shade(previous.active), previousPinned=previous&&shade(previous.pinned);
