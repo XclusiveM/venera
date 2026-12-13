@@ -26,7 +26,11 @@
  function click(e){
   var button=e.target.closest?.('[data-venera-search]');if(!button||active||requested)return;
   requested=button;button.setAttribute('aria-busy','true');
-  ensure().then(function(){button.removeAttribute('aria-busy');button.click();requested=null;},function(){
+  ensure().then(function(){
+   button.removeAttribute('aria-busy');requested=null;
+   // A service or another modal may have opened while the search assets loaded.
+   if(button.isConnected&&!doc.querySelector('dialog[open]'))button.click();
+  },function(){
    button.removeAttribute('aria-busy');requested=null;
    var note=doc.getElementById('venera-search-unavailable');
    if(!note){note=doc.createElement('span');note.id='venera-search-unavailable';note.className='sr-only';note.setAttribute('role','status');button.after(note);}
