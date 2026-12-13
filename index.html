@@ -1623,8 +1623,7 @@ html[data-venera-hero] .home-hero .hero-meta li+li{padding-left:0}
   line-height:1.06;font-variant-numeric:lining-nums tabular-nums;
  }
  .venera-first-rates>a:focus-visible{outline:2px solid var(--action-primary);outline-offset:-2px;border-radius:var(--radius-control)}
- .home-hero+.quick-prices .quick-prices-inner>a[href^="manikyur.html#price-mani-"]{display:none}
- .home-hero+.quick-prices .quick-prices-inner>a:last-child{justify-content:space-between}
+ .home-hero+.quick-prices{display:none}
 }
 </style>
 
@@ -1765,10 +1764,7 @@ body[data-venera-system="v3"] #men .actions .btn{font-size:.9375rem;min-height:4
 <style id="venera-home-release-composition">
 .foot-site .foot-legal{display:flex;flex-wrap:wrap;column-gap:1.75rem;row-gap:0}
 .foot-site .foot-legal a{display:inline-flex;align-items:center;min-block-size:44px;font-size:.875rem;overflow-wrap:anywhere;max-inline-size:100%}
-@media(min-width:600px) and (max-width:899px){
- .home-hero+.quick-prices .quick-prices-inner{grid-template-columns:1fr}
- .home-hero+.quick-prices .quick-prices-inner>a:last-child{padding-inline:0;border:0}
-}
+.home-hero+.quick-prices .quick-prices-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:900px){
  .venera-visit-planning:not(:has(>details[open])){
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem;
@@ -1883,7 +1879,6 @@ body[data-venera-system="v3"] .home-hero .hero-diptych .hero-photo-caption b{fon
 <div class="quick-prices" role="group" aria-label="Популярные услуги"><div class="wrap quick-prices-inner">
 <a href="manikyur.html#price-mani-plain"><span>Без покрытия · Венера</span><strong><span data-price-id="mani-plain">1 200 ₽</span></strong></a>
 <a href="manikyur.html#price-mani-gel"><span>С гель-лаком · Венера</span><strong><span data-price-id="mani-gel">2 500 ₽</span></strong></a>
-<a href="pedikyur.html"><span>Педикюр</span><strong>от <span data-price-id="smart">2 800 ₽</span></strong></a>
 </div></div>
 <div class="venera-home-chapters">
 <div class="wrap"><details class="venera-home-chapters-mobile"><summary>Быстрый переход по странице</summary><nav aria-label="На этой странице"><a href="#services">Услуги</a><a href="#specialists">Мастера</a><a href="#moments-concierge">Расписание</a><a href="#calc-section">Калькулятор</a><a href="#works">Работы</a><a href="#visit">Как добраться</a></nav></details>
