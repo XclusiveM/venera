@@ -82,7 +82,7 @@ body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"
 
 /* V3. The homepage opts out of the legacy journal button skin. */
 body[data-venera-system="v3"]{
- --action-primary:#643247;--action-primary-hover:#462134;--radius-control:8px;
+ --radius-control:var(--action-radius);
  --accent:var(--action-primary);--accent-hover:var(--action-primary-hover);
  --header-cta-bg:var(--action-primary);--border-hairline:#e4d7d9;--border-control:#9b7d89;
 }
