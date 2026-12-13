@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/editorial.css">
-<script src="assets/site.js?v=folio-status-20261211" defer></script>
+<script src="assets/site.js?v=20261213-gift-ready" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Подарочный сертификат", "areaServed": "Новые Ватутинки, ТиНАО", "provider": {"@id": "index.html#salon", "@type": "NailSalon", "name": "Венера, ногтевая студия", "telephone": "+7 927 796-82-82", "address": {"@type": "PostalAddress", "streetAddress": "6-я Нововатутинская улица, 5", "addressLocality": "Москва", "postalCode": "108836", "addressCountry": "RU"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная"}, {"@type": "ListItem", "position": 2, "name": "Подарочный сертификат"}]}]}</script>
 <!-- social:begin -->
 <meta property="og:type" content="website">
@@ -45,17 +45,16 @@
 <noscript><link rel="stylesheet" href="assets/venera-nojs-nav.css"></noscript>
 <link rel="stylesheet" href="assets/venera-local-finish.css">
 <style>
-.gift-static-only{display:none!important}
+/* The static contact route is the default until the constructor is ready. */
+html[data-venera-gift-ready] .gift-static-only{display:none!important}
+html:not([data-venera-gift-ready]) #gift{grid-template-columns:minmax(0,1fr)}
+html:not([data-venera-gift-ready]) #gift :is(.gift-preview-stage,.gift-step,.gift-review,#gDownload),
+html:not([data-venera-gift-ready]) .gift-js-only{display:none!important}
+html:not([data-venera-gift-ready]) #gift .gift-settings{width:100%;max-width:44rem;margin-inline:auto;box-sizing:border-box}
 #giftPng #giftPngClose{min-height:44px;background:#fffdf9;color:#452831;border:1px solid #845963}
 #giftPng #giftPngClose:hover{background:#f5ebe7;color:#452831}
 #giftPng #giftPngClose:focus-visible{outline:2px solid #692843;outline-offset:3px}
 </style>
-<noscript><style>
-#gift{grid-template-columns:minmax(0,1fr)}
-#gift .gift-preview-stage,#gift .gift-step,#gift .gift-review,#gift #gDownload,.gift-js-only{display:none!important}
-#main .gift-static-only{display:block!important}
-#gift .gift-settings{width:100%;max-width:44rem;margin-inline:auto;box-sizing:border-box}
-</style></noscript>
 <script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
 <style id="gift-editorial-composition">
 .gift-page #gift .gift-step{background:transparent;border:0;border-top:1px solid #d5bdbe;padding-inline:0;padding-block-start:18px}
@@ -90,7 +89,7 @@
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / Подарочный сертификат</nav>
 <h1>Подарочный сертификат</h1><p class="lead gift-js-only">Выберите сумму или услугу и подпишите открытку. Дату и доступность мастера уточнит студия.</p><p class="lead gift-static-only">Подарите маникюр, педикюр или сумму на выбор. Оформление и возможность записи к мастеру уточнит студия.</p>
-<div class="actions" data-hero-end><a class="btn" href="#gift-settings">Собрать сертификат <span aria-hidden="true">↓</span></a></div>
+<div class="actions" data-hero-end><a class="btn" href="#gift-settings"><span class="gift-js-only">Собрать сертификат</span><span class="gift-static-only">Как оформить сертификат</span> <span aria-hidden="true">↓</span></a></div>
 </div></section><section class="section "><div class="wrap"><div class="gift" id="gift">
 <div class="gift-preview-stage" id="gift-preview" tabindex="-1" role="region" aria-labelledby="gift-preview-title"><span class="gift-preview-kicker" id="gift-preview-title">Образец открытки</span><canvas id="giftCanvas" width="1200" height="760" role="img" aria-label="Превью подарочного сертификата"></canvas><p class="note" style="text-align:center;margin:12px 0 0">Образец открытки обновляется при вводе. Оформление и отправку подтверждает мастер.</p><a class="gift-review" href="#gift-settings">Вернуться к настройкам <span aria-hidden="true">↓</span></a></div>
 <div class="gift-panel gift-settings" id="gift-settings" tabindex="-1"><h2 class="gift-js-only">Соберите сертификат</h2><div class="gift-static-only"><h2>Оформление сертификата</h2><p>Конструктор открыток сейчас недоступен. Чтобы оформить сертификат, напишите мастеру и укажите сумму или услугу.</p></div><section class="gift-step" aria-labelledby="gift-step-design"><h3 id="gift-step-design"><span>01</span> Оформление</h3><div class="tabs" role="tablist" aria-label="Кому подарок"><button class="tab" role="tab" type="button" data-gift="her" aria-selected="true">Для неё</button><button class="tab" role="tab" type="button" data-gift="him" aria-selected="false">Для него</button></div>

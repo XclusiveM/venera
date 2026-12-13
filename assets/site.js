@@ -1799,7 +1799,7 @@
   /* ---------- Сертификат ---------- */
   safe('gift', function () {
     var root = $('#gift'); if (!root) return;
-    var cv = $('#giftCanvas'), ctx = cv.getContext('2d'); if (!ctx) return;
+    var cv = $('#giftCanvas'), ctx = cv && cv.getContext('2d'); if (!ctx) return;
     var byName = function (n) { return [n, null]; };
     function giftServices(g) {
       return SVC.filter(function(service){return service.name === g[0];});
@@ -2008,7 +2008,9 @@
       giftMaster.value=savedGift.master;opts();
     }
     var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('58px Tenor'), document.fonts.load('30px Golos'), document.fonts.load('600 24px Golos')]) : Promise.resolve();
-    draw(); ready.then(draw, draw);
+    draw();
+    document.documentElement.setAttribute('data-venera-gift-ready', '');
+    ready.then(draw, draw);
   });
 
 
