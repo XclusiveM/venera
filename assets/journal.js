@@ -79,8 +79,8 @@
         img.replaceWith(cover);
         card.querySelector('[data-journal-cover-source]')?.remove();
       };
+      // A lazy srcset can report complete with no chosen source yet (WebKit).
       img.addEventListener('error', showTextCover, {once:true});
-      if (img.complete && !img.naturalWidth) showTextCover();
     }
   }
 
