@@ -1057,7 +1057,8 @@
     miniLink.className = 'btn';
     miniLink.textContent = 'К итогу';
     mini.append(miniInfo, miniLink);
-    root.prepend(mini);
+    // The mini total follows service selection, never the detailed review.
+    list.parentNode.prepend(mini);
     var bookingLink=$('.summary > a.btn:not(#sendReq)',root);
     copyButton=document.createElement('button');copyButton.type='button';copyButton.id='copyRequest';copyButton.className='booking-copy-btn';copyButton.textContent='Скопировать услуги и пожелания';
     statusNode=document.createElement('span');statusNode.className='booking-hint';statusNode.setAttribute('role','status');

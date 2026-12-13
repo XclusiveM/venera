@@ -278,8 +278,8 @@
 @media(max-width:480px){.preview-fields{grid-template-columns:1fr}}
 .calc-compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
 .calc-compare-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
-.calc-compare-card h3{margin:0;font-size:20px}
-.calc-compare-card p{margin:0;font-size:13px;line-height:1.4}
+.calc-compare-card h3{margin:0;font-size:1.25rem}
+.calc-compare-card p{margin:0;font-size:.8125rem;line-height:1.4}
 .calc-compare-price{color:var(--accent);font-weight:600}
 
 /* The mobile hand preview stays in the grid and cannot cover adjacent fields. */

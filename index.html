@@ -191,45 +191,47 @@ p{margin:0 0 14px}
 .section.dark .chip[aria-pressed="true"],.summary .chip[aria-pressed="true"]{background:var(--text-on-dark);color:var(--bg-dark);border-color:var(--text-on-dark)}
 
 /* calculator */
-.calc{display:grid;gap:20px}
+.calc{display:grid;gap:20px;font-size:1rem}
+.calc .btn{font-size:.9375rem;line-height:1.3;white-space:normal;min-inline-size:0;max-inline-size:100%;overflow-wrap:break-word}
 .calc>div{min-width:0}
-.svc-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.svc-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;container-type:inline-size}
 .svc{display:flex;align-items:center;gap:12px;background:var(--bg-surface);border:1.5px solid var(--border-hairline);border-radius:12px;padding:12px 14px;min-height:60px;transition:border-color .16s ease-out,background-color .16s ease-out}
 .svc[aria-checked="true"],.svc[data-selected="true"]{border-color:var(--accent);background:var(--bg-tint)}
 .svc .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--border-control);background:var(--bg-surface)}
 .svc[aria-checked="true"] .dot,.svc[data-selected="true"] .dot{border-color:var(--accent);box-shadow:inset 0 0 0 4px var(--bg-surface);background:var(--accent)}
-.svc .nm{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font-weight:600;font-size:15px}
+.svc .nm{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font-weight:600;font-size:.9375rem}
 .svc .nm{overflow-wrap:anywhere}
-.svc .nm small{display:block;font-weight:400;color:var(--text-secondary);font-size:13px}
+.svc .nm small{display:block;font-weight:400;color:var(--text-secondary);font-size:.8125rem}
 .svc .pr{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.svc .pr small{display:block;font-weight:400;color:var(--text-secondary);font-size:13px}
+.svc .pr small{display:block;font-weight:400;color:var(--text-secondary);font-size:.8125rem}
 .info-btn{flex:none;width:44px;height:44px;min-width:44px;border:0;background:transparent;padding:0;color:var(--accent);font:600 14px/1 var(--serif);display:grid;place-items:center}
 .info-btn>span[aria-hidden="true"]{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-control);background:var(--bg-surface);display:grid;place-items:center;transition:border-color .16s ease-out,background-color .16s ease-out}
 .info-btn:hover>span[aria-hidden="true"]{border-color:var(--accent);background:var(--bg-tint)}
 .extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.extra{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border-control);background:var(--bg-surface);border-radius:var(--radius-control);padding:8px 14px;min-height:44px;font-weight:600;font-size:14px;color:var(--text-primary)}
+.extra{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border-control);background:var(--bg-surface);border-radius:var(--radius-control);padding:8px 14px;min-height:44px;font-weight:600;font-size:.875rem;color:var(--text-primary)}
 .extra[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--bg-tint)}
 .summary{background:var(--bg-dark);color:var(--text-on-dark);border-radius:var(--radius-card);padding:20px}
-.summary .total{font-family:var(--serif);font-size:clamp(34px,3vw,42px);line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums}
-.summary .total.ask{font-size:26px}
-.summary .time{color:var(--text-on-dark-muted);margin-bottom:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.summary .total{font-family:var(--serif);font-size:2.125rem;line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(min-width:1200px){.summary .total{font-size:2.625rem}}
+.summary .total.ask{font-size:1.625rem}
+.summary .time{color:var(--text-on-dark-muted);margin-bottom:10px;font-size:.875rem;font-variant-numeric:tabular-nums}
 .summary ul{list-style:none;padding:0;margin:0 0 12px;border-top:1px solid var(--border-on-dark)}
-.summary li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border-on-dark);font-size:14px}
+.summary li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border-on-dark);font-size:.875rem}
 .summary li span:last-child{flex-shrink:0;font-variant-numeric:tabular-nums}
 .summary .btn{width:100%;min-height:44px;margin-top:6px}
 .summary>a.btn:not(#sendReq){background:transparent;color:var(--text-on-dark);border-color:rgba(250,245,243,.45)}
 .summary>a.btn:not(#sendReq):hover{background:var(--text-on-dark);color:var(--bg-dark);border-color:var(--text-on-dark)}
-.summary #sendReq{background:var(--header-cta-bg);color:var(--bg-dark);border-color:transparent}
-.summary #sendReq:hover{background:#fff;color:var(--bg-dark)}
+.summary #sendReq{background:var(--action-primary,#643247);color:var(--action-primary-ink,#fff);border-color:transparent}
+.summary #sendReq:hover{background:var(--action-primary-hover,#462134);color:var(--action-primary-ink,#fff)}
 .summary .btn-line{color:var(--text-on-dark);border-color:rgba(250,245,243,.50)}
 .summary .btn-line:hover{background:var(--text-on-dark);color:var(--bg-dark);border-color:var(--text-on-dark)}
 .summary .btn:disabled,.summary .btn[aria-disabled="true"]{opacity:.48;pointer-events:none;cursor:not-allowed}
-.summary .note,.summary .muted{color:var(--text-on-dark-muted);font-size:13px}
+.summary .note,.summary .muted{color:var(--text-on-dark-muted);font-size:.8125rem}
 .summary .btn-ghost{border-color:rgba(250,245,243,.45);color:var(--text-on-dark)}
 .summary .btn-ghost:hover{background:var(--text-on-dark);color:var(--bg-dark);border-color:var(--text-on-dark)}
-.summary .label{font-size:13px;color:var(--text-on-dark-muted);margin:12px 0 6px}
+.summary .label{font-size:.8125rem;color:var(--text-on-dark-muted);margin:12px 0 6px}
 .summary .chips{gap:6px}
-.summary .chip{padding:6px 11px;min-height:44px;font-size:13px}
+.summary .chip{padding:6px 11px;min-height:44px;font-size:.8125rem}
 
 /* try-on (for subpage compatibility until phase 2) */
 .tryon{display:grid;gap:18px;align-items:center}
@@ -421,13 +423,13 @@ ol.steps li{margin-bottom:8px}
 
 /* Booking calculator controls, selection states and utility bar */
 .booking-entry{display:grid;gap:6px;margin:12px 0 8px}
-.booking-entry label{font-size:13px;font-weight:600;color:var(--text-on-dark)}
-.booking-entry textarea{box-sizing:border-box;display:block;width:100%;min-height:56px;resize:vertical;background:var(--bg-dark-2);color:var(--text-on-dark);border:1.5px solid var(--border-on-dark-control);border-radius:var(--radius-control);font:inherit;font-size:14px;line-height:1.4;padding:8px 11px}
+.booking-entry label{font-size:.8125rem;font-weight:600;color:var(--text-on-dark)}
+.booking-entry textarea{box-sizing:border-box;display:block;width:100%;min-height:56px;resize:vertical;background:var(--bg-dark-2);color:var(--text-on-dark);border:1.5px solid var(--border-on-dark-control);border-radius:var(--radius-control);font:inherit;font-size:.875rem;line-height:1.4;padding:8px 11px}
 .booking-entry textarea::placeholder{color:var(--text-on-dark-muted)}
 .booking-entry textarea:focus-visible{border-color:var(--accent-soft);outline:3px solid var(--accent-soft);outline-offset:2px}
-.booking-hint{font-size:12px;line-height:1.4;color:var(--text-on-dark-muted);margin:0}
+.booking-hint{font-size:.75rem;line-height:1.4;color:var(--text-on-dark-muted);margin:0}
 .booking-master-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px;padding:10px 12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);border-radius:var(--radius-card)}
-.booking-master-switch strong{grid-column:1 / -1;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.booking-master-switch strong{grid-column:1 / -1;font-size:.8125rem;font-weight:600;color:var(--text-secondary)}
 .booking-master-note{grid-column:1 / -1;margin:0;font-size:13px;line-height:1.45;color:var(--text-secondary)}
 .booking-master-switch button{min-height:44px;background:var(--bg-surface);border-color:var(--border-control);color:var(--text-primary)}
 .booking-master-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -437,12 +439,12 @@ ol.steps li{margin-bottom:8px}
 .booking-private .booking-hint{color:var(--text-secondary);margin:10px 0;font-size:14px}
 .booking-private-price{font-weight:600;margin:10px 0 0;font-variant-numeric:tabular-nums}
 .booking-actions-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border-on-dark)}
-.booking-actions-row .booking-copy-btn{background:transparent;border:0;padding:8px 0;min-height:44px;font-size:13px;font-weight:600;color:var(--text-on-dark);text-decoration:underline;text-underline-offset:4px}
+.booking-actions-row .booking-copy-btn{background:transparent;border:0;padding:8px 0;min-height:44px;font-size:.8125rem;font-weight:600;color:var(--text-on-dark);text-decoration:underline;text-underline-offset:4px}
 .booking-actions-row .booking-copy-btn:disabled{opacity:.48;cursor:not-allowed;text-decoration:none}
 .booking-preview{width:100%;margin:0}
-.booking-preview summary{font-size:13px;font-weight:600;cursor:pointer;color:var(--text-on-dark-muted);min-height:44px;padding:10px 0;line-height:24px}
+.booking-preview summary{font-size:.8125rem;font-weight:600;cursor:pointer;color:var(--text-on-dark-muted);min-height:44px;padding:10px 0;line-height:max(24px,1.35em)}
 .booking-preview summary:hover{color:var(--text-on-dark)}
-.booking-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.5;color:var(--text-on-dark);background:var(--bg-dark-2);border:1px solid var(--border-on-dark);border-radius:var(--radius-control);padding:12px;margin:8px 0 0}
+.booking-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.8125rem;line-height:1.5;color:var(--text-on-dark);background:var(--bg-dark-2);border:1px solid var(--border-on-dark);border-radius:var(--radius-control);padding:12px;margin:8px 0 0}
 .svc .nm{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .svc .nm:focus-visible,.info-btn:focus-visible,.extra:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .svc .nm[aria-checked="true"] .dot{border-color:var(--accent);box-shadow:inset 0 0 0 4px var(--bg-surface);background:var(--accent)}
@@ -586,14 +588,14 @@ body{padding-bottom:0}
 @media(max-width:650px){.specialist-grid,.booking-v3-grid{grid-template-columns:1fr}.specialist-card,.booking-v3-card{padding:22px}}
 
 .booking-selection{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 0 8px;border:0;border-bottom:1px solid var(--border-hairline);background:transparent;border-radius:0;margin-bottom:8px;color:var(--text-secondary);font-size:13px}
-.booking-selection strong{font-size:13px;font-weight:600;color:var(--text-primary)}
-.booking-reset{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font-size:13px;font-weight:600;min-height:44px;padding:0 4px}
-.svc .nm{display:flex;gap:10px;align-items:center;text-align:left;min-width:0;flex:1;font-size:14px;line-height:1.35}
+.booking-selection strong{font-size:.8125rem;font-weight:600;color:var(--text-primary)}
+.booking-reset{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font-size:.8125rem;font-weight:600;min-height:44px;padding:0 4px}
+.svc .nm{display:flex;gap:10px;align-items:center;text-align:left;min-width:0;flex:1;font-size:.875rem;line-height:1.35}
 .svc .nm .dot{display:block;flex:0 0 18px}
 .svc .nm>span:last-child{display:block;min-width:0;flex:1}
 .svc .nm small{margin-top:3px;line-height:1.4}
-.svc .pr{min-width:84px;flex:0 0 auto;font-size:14px}
-.svc .pr small{font-size:12px}
+.svc .pr{min-width:84px;flex:0 0 auto;font-size:.875rem}
+.svc .pr small{font-size:.75rem}
 
 /* VENЕRA / PORTFOLIO — curated real photographs */
 #works{background:var(--bg-surface);scroll-margin-top:82px}
@@ -688,38 +690,44 @@ body{padding-bottom:0}
 body.folio-open{overflow:hidden;overscroll-behavior:none}
 
 /* Service calculator: grouped choices & compact mobile hierarchy */
-.booking-context{font-size:13px;line-height:1.55;color:var(--text-secondary);margin:12px 0 18px}
+.booking-context{font-size:.8125rem;line-height:1.55;color:var(--text-secondary);margin:12px 0 18px}
 .booking-group{margin:0 0 22px}
-.booking-group-title{font:600 13px/1.3 var(--sans);letter-spacing:.04em;color:var(--text-secondary);margin:0 0 10px}
+.booking-group-title{font:600 .8125rem/1.3 var(--sans);letter-spacing:.04em;color:var(--text-secondary);margin:0 0 10px}
 .booking-group-choices{display:grid;gap:8px}
 .svc-compact{padding:12px 14px;gap:10px;min-height:64px}
-.svc-compact .nm{font-size:14px;line-height:1.35;gap:11px}
-.svc-compact .nm small{font-size:12px;line-height:1.35;margin-top:3px}
-.svc-compact .pr{font-size:15px;min-width:77px}
-.svc-compact .pr small{font-size:12px}
+.svc-compact .nm{font-size:.875rem;line-height:1.35;gap:11px}
+.svc-compact .nm small{font-size:.75rem;line-height:1.35;margin-top:3px}
+.svc-compact .pr{font-size:.9375rem;min-width:77px}
+.svc-compact .pr small{font-size:.75rem}
 .svc-compact .dot{width:18px;height:18px}
 .booking-selection-v2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.booking-selection-v2 strong{font-size:13px;line-height:1.45}
+.booking-selection-v2 strong{font-size:.8125rem;line-height:1.45}
 .booking-selection-v2 .booking-reset{flex:none}
 #calc .tabs{scrollbar-width:none}
+#calc .tab{font-size:.9375rem}
 #calc .tabs::-webkit-scrollbar{display:none}
 @media(max-width:560px){
   #calc .tabs{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:5px;padding:5px;border-radius:var(--radius-control);scroll-snap-type:x proximity}
-  #calc .tab{flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-size:13px;scroll-snap-align:start}
+  #calc .tab{flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-size:.8125rem;scroll-snap-align:start}
   .booking-selection-v2{padding:0 0 8px;border-radius:0}
   .svc-compact{padding:10px 12px;gap:8px;min-height:62px}
-  .svc-compact .nm{font-size:14px;gap:9px}
-  .svc-compact .nm small{font-size:12px}
-  .svc-compact .pr{font-size:14px;min-width:72px}
-  .svc-compact .pr small{font-size:12px}
+  .svc-compact .nm{font-size:.875rem;gap:9px}
+  .svc-compact .nm small{font-size:.75rem}
+  .svc-compact .pr{font-size:.875rem;min-width:72px}
+  .svc-compact .pr small{font-size:.75rem}
   .svc-compact .dot{width:16px;height:16px}
   .booking-group{margin-bottom:18px}
   .booking-group-title{margin-bottom:8px}
   .booking-context{margin:10px 0 16px}
   #calc .extras{gap:7px}
-  #calc .extra{font-size:13px;padding:8px 12px}
+  #calc .extra{font-size:.8125rem;padding:8px 12px}
 }
 
+@container (max-width:13rem){
+  .svc-compact{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+  .svc-compact .nm{grid-column:1/-1}
+  .svc-compact .pr{min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
 .summary .chips+.chips{margin-top:6px}
 .summary .note:last-child{margin-top:8px}
 .podo .ctl-label{margin-top:20px}
@@ -771,20 +779,22 @@ html{scroll-padding-top:calc(var(--top-height) + 10px)}
 #menu.menu-sheet{top:var(--top-height);max-height:calc(100dvh - var(--top-height));overflow:auto;padding-bottom:max(18px,env(safe-area-inset-bottom))}
 :where(a,button,input,select,textarea,summary):focus-visible{scroll-margin-block:12px}
 .booking-mini{display:none}
+#booking-review{scroll-margin-block-start:calc(var(--top-height,65px) + 1rem)}
 @media(max-width:768px){
   .top .wrap{min-height:54px;gap:8px}
   .top .brand b{font-size:22px}
   .top .brand small{font-size:8px;letter-spacing:.13em}
   .top .btn{min-height:44px;padding-inline:10px;font-size:13px}
   .top .menu-btn{width:44px;height:44px}
-  .booking-mini{position:sticky;top:var(--top-height);z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  .booking-mini{position:sticky;top:var(--top-height);z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
     background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:var(--radius-control);padding:6px 8px 6px 10px}
   .booking-mini strong,.booking-mini span{display:block}
-  .booking-mini span{font-size:12px;color:var(--text-secondary)}
-  .booking-mini .btn{flex-shrink:0;min-height:44px;padding-inline:12px;font-size:13px}
+  .booking-mini span{font-size:.75rem;color:var(--text-secondary)}
+  .booking-mini .btn{flex-shrink:0;min-height:44px;padding-inline:12px;font-size:.8125rem}
   .booking-mini .btn[hidden]{display:none}
   .calc:has(:is(textarea,input[type=text],input[type=tel]):focus) .booking-mini{position:relative;top:auto}
-  .svc .nm,.summary :is(input,select,textarea),.gift :is(input,select,textarea){font-size:16px}
+  .svc .nm,.summary :is(input,select,textarea){font-size:1rem}
+  .gift :is(input,select,textarea){font-size:16px}
   .foot-site{padding-block:24px max(24px,env(safe-area-inset-bottom))}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
   .foot-grid>div:first-child{grid-column:1 / -1}
@@ -808,7 +818,7 @@ html{scroll-padding-top:calc(var(--top-height) + 10px)}
 
 /* The team grid adapts to the number of active profiles. */
 .booking-v3-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.booking-master-switch{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
+.booking-master-switch{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.625rem),1fr))}
 .booking-v3-actions .hero-textlink{min-height:44px;display:inline-flex;align-items:center}
 .folio-master-filter{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-block:0 14px}
 .folio-master-filter select,#gift .field-label select{min-height:44px;max-width:100%;border:1px solid var(--border-control);border-radius:var(--radius-control);padding:8px 12px;background:var(--bg-surface);color:var(--text-primary);font:inherit;font-size:16px}
@@ -1095,8 +1105,8 @@ html{scroll-padding-top:calc(var(--top-height) + 10px)}
 @media(max-width:480px){.preview-fields{grid-template-columns:1fr}}
 .calc-compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
 .calc-compare-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
-.calc-compare-card h3{margin:0;font-size:20px}
-.calc-compare-card p{margin:0;font-size:13px;line-height:1.4}
+.calc-compare-card h3{margin:0;font-size:1.25rem}
+.calc-compare-card p{margin:0;font-size:.8125rem;line-height:1.4}
 .calc-compare-price{color:var(--accent);font-weight:600}
 
 /* The mobile hand preview stays in the grid and cannot cover adjacent fields. */
@@ -1937,7 +1947,7 @@ body[data-venera-system="v3"] .home-hero .hero-diptych .hero-photo-caption b{fon
 <div class="svc-list" id="svcList" role="group" aria-label="Выбор услуг"></div>
 <div class="extras" id="extras" role="group" aria-label="Дополнительно"><button class="extra" type="button" data-extra="french" aria-pressed="false">+ Френч <small><span data-price-id="french">500 ₽</span></small></button><button class="extra" type="button" data-extra="design" aria-pressed="false">+ Дизайн <small>от <span data-price-id="design">100 ₽</span></small></button></div>
 <noscript><table class="prices"><tr data-service-id="mani-gel"><td>Маникюр с гель-лаком <button class="link-btn" type="button" data-info="Маникюр с гель-лаком">что это?</button><small>1 ч 30 мин · Снятие, маникюр, укрепление, покрытие</small></td><td>2 500 ₽</td></tr><tr data-service-id="mani-plain"><td>Маникюр без покрытия <button class="link-btn" type="button" data-info="Маникюр без покрытия">что это?</button><small>30 мин</small></td><td>1 200 ₽</td></tr><tr data-service-id="ext"><td>Наращивание ногтей <button class="link-btn" type="button" data-info="Наращивание ногтей">что это?</button><small>1 ч 30 мин</small></td><td>4 000 ₽</td></tr><tr data-service-id="corr-gel"><td>Коррекция гелем <button class="link-btn" type="button" data-info="Коррекция гелем">что это?</button><small>1 ч 30 мин</small></td><td>3 000 ₽</td></tr><tr data-service-id="corr-poly"><td>Коррекция полигелем <button class="link-btn" type="button" data-info="Коррекция полигелем">что это?</button><small>1 ч 30 мин</small></td><td>3 000 ₽</td></tr><tr data-service-id="smart"><td>Смарт-педикюр <button class="link-btn" type="button" data-info="Смарт-педикюр">что это?</button><small>1 ч</small></td><td>2 800 ₽</td></tr><tr data-service-id="pedi-toes"><td>Педикюр пальчиков с гель-лаком <button class="link-btn" type="button" data-info="Педикюр пальчиков с гель-лаком">что это?</button><small>1 ч</small></td><td>2 800 ₽</td></tr><tr data-service-id="pedi-gel"><td>Педикюр с гель-лаком <button class="link-btn" type="button" data-info="Педикюр с гель-лаком">что это?</button><small>1 ч</small></td><td>3 300 ₽</td></tr><tr data-service-id="podo-pedi"><td>Подологический педикюр <button class="link-btn" type="button" data-info="Подологический педикюр">что это?</button><small>1 ч</small></td><td>3 300 ₽</td></tr><tr data-service-id="ingrown"><td>Обработка вросшего ногтя <button class="link-btn" type="button" data-info="Обработка вросшего ногтя">что это?</button><small>1 ч · Один ноготь, без установки системы. Состав уточняйте у мастера</small></td><td>1 000 ₽</td></tr><tr data-service-id="feet"><td>Обработка стоп <button class="link-btn" type="button" data-info="Обработка стоп">что это?</button><small>1 ч</small></td><td>1 700 ₽</td></tr><tr data-service-id="toes"><td>Обработка пальчиков <button class="link-btn" type="button" data-info="Обработка пальчиков">что это?</button><small>1 ч</small></td><td>1 700 ₽</td></tr><tr data-service-id="callus"><td>Обработка мозоли<small>30 мин</small></td><td>300 ₽</td></tr><tr data-service-id="system"><td>Коррекционная система <button class="link-btn" type="button" data-info="Коррекционная система">что это?</button><small>1 ч · Если ноготь врастает снова</small></td><td>3 000 ₽</td></tr><tr data-service-id="consult"><td>Консультация <button class="link-btn" type="button" data-info="Консультация">что это?</button><small>30 мин</small></td><td>700 ₽</td></tr><tr data-service-id="men-mani"><td>Мужской маникюр <button class="link-btn" type="button" data-info="Мужской маникюр">что это?</button><small>45 мин · Без лака и блеска. Запись через Telegram Венеры. Цена и время предварительные</small></td><td>1 700 ₽</td></tr><tr data-service-id="men-pedi"><td>Мужской педикюр <button class="link-btn" type="button" data-info="Мужской педикюр">что это?</button><small>1 ч 15 мин · Стопы, ногти, натоптыши. Запись через Telegram Венеры. Цена и время предварительные</small></td><td>3 000 ₽</td></tr><tr data-service-id="men-both"><td>Мужской маникюр и педикюр <button class="link-btn" type="button" data-info="Мужской маникюр и педикюр">что это?</button><small>2 ч · За один визит. Запись через Telegram Венеры. Цена и время предварительные</small></td><td>4 700 ₽</td></tr></table></noscript></div>
-<aside class="summary" aria-live="polite"><div class="note">Ориентировочно</div><div class="total" id="total">—</div><div class="time" id="time"></div><ul id="lines"></ul>
+<aside class="summary" id="booking-review" aria-live="polite"><div class="note">Ориентировочно</div><div class="total" id="total">—</div><div class="time" id="time"></div><ul id="lines"></ul>
 <a class="btn" href="index.html#specialists">Выбрать мастера</a>
 <div class="label">Подготовьте заявку в Telegram</div>
 <div class="chips" id="whenDay"><button class="chip" type="button" aria-pressed="false">Сегодня</button><button class="chip" type="button" aria-pressed="false">Завтра</button><button class="chip" type="button" aria-pressed="false">В будни</button><button class="chip" type="button" aria-pressed="false">В выходные</button></div>
