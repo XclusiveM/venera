@@ -579,7 +579,7 @@ function card(n){
     catch{favoritesTemporary=true;}
     const notice=document.getElementById("ideaFavoritesNotice");
     notice.hidden=!favoritesTemporary;
-    notice.textContent=favoritesTemporary?"Избранное сохранится только до закрытия или обновления этой страницы.":"";
+    notice.textContent=favoritesTemporary?"Изменения в избранном не сохранились. После обновления страницы их может не быть.":"";
     updateFavoriteButton(fav,n.name);
     if(favoritesOnly){
       const grid=document.getElementById("cards");
@@ -669,8 +669,8 @@ function render(){
     empty.textContent=favoritesOnly&&!favorites.size
       ?"В избранном пока нет идей. Нажмите «Избранное» ещё раз, чтобы вернуться к подборке."
       :favoritesOnly
-        ?"В избранном нет идей с такими фильтрами. Измените условия или нажмите «Сбросить»."
-        :"Для этого сочетания идей пока нет. Измените условия или нажмите «Сбросить».";
+        ?"В избранном нет идей с такими фильтрами. Измените или сбросьте фильтры."
+        :"Нет идей с такими фильтрами. Измените или сбросьте фильтры.";
   }
 }
 filters.forEach(k=>document.getElementById(k).addEventListener("change",()=>{clearPhotoSelection();render();}));
