@@ -85,7 +85,6 @@ body[data-venera-system="v3"]{
 #works .folio-bottom a,.visit-editorial-link{align-items:center;display:inline-flex;min-height:44px;color:var(--action-primary);text-underline-offset:.25em}
 #works .folio-bottom a{border:0;text-decoration:underline}
 #works .folio-grid-editorial .folio-thumb{border:0}
-#works .folio-grid-editorial .folio-card:first-child .folio-thumb{border-start-end-radius:clamp(12px,4vw,48px)}
 @media(min-width:900px){
  #works .folio-grid-editorial{grid-template-columns:1.25fr 1fr 1fr .87fr;align-items:start}
  #works .folio-grid-editorial .folio-card:nth-child(even){margin-top:clamp(10px,2.4vw,36px)}
