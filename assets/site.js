@@ -2029,9 +2029,20 @@
     var list = json('reviews-data');
     var grid = $('#reviewsGrid'), empty = $('#reviewsEmpty'), moreBtn = $('#reviewsMore');
     var status = $('#reviewsStatus'), heading = $('#reviews-title');
+    var intro = $('#reviewsIntro'), filter = $('#reviewsFilter'), fallback = $('#reviewsFallback');
     var filterBtns = $$('[data-rev-master]');
-    if (!grid || !Array.isArray(list)) return;
+    if (!grid || !Array.isArray(list) || !list.length) return;
+    // A cached legacy page has neither the explanatory intro nor the named filter/fallback.
+    var supportsEditorial = !!(intro && filter && fallback && heading && moreBtn &&
+      filter.querySelector('[data-rev-master="all"]') &&
+      filter.querySelector('[data-rev-master="venera"]') &&
+      filter.querySelector('[data-rev-master="julia"]'));
     var activeMaster = 'all', expanded = false;
+    // The source is already newest-first within each of the two published masters.
+    var selectedReviews = supportsEditorial ? ['venera', 'julia'].map(function (master) {
+      return list.find(function (r) { return r.master === master; });
+    }).filter(Boolean) : [];
+    var editorial = selectedReviews.length === 2;
 
     function renderReviews() {
       var filtered = activeMaster === 'all' ? list : list.filter(function (r) { return r.master === activeMaster; });
@@ -2054,7 +2065,8 @@
       }
       if (empty) empty.hidden = true;
       var limit = expanded ? filtered.length : Math.min(5, filtered.length);
-      var visible = filtered.slice(0, limit);
+      var visible = editorial ? selectedReviews : filtered.slice(0, limit);
+      if (intro) intro.textContent = editorial ? 'Подборка отзывов о Венере и Юлии из Bumpix.' : 'Отзывы о Венере и Юлии из Bumpix.';
       if (status) status.textContent = 'Показано отзывов: ' + visible.length + ' из ' + filtered.length + '.';
       var featuredItem = visible[0];
       var streamItems = visible.slice(1);
@@ -2099,14 +2111,15 @@
       }
 
       if (moreBtn) {
-        moreBtn.hidden = filtered.length <= 5 || expanded;
+        moreBtn.hidden = editorial ? filtered.length <= visible.length : filtered.length <= 5 || expanded;
         moreBtn.textContent = 'Показать все отзывы';
       }
     }
 
-    function setMaster(m) {
+    function setMaster(m, showAll) {
       activeMaster = m;
-      expanded = false;
+      editorial = false;
+      expanded = !!showAll;
       filterBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.dataset.revMaster === m));
       });
@@ -2114,16 +2127,21 @@
     }
 
     filterBtns.forEach(function (b) {
-      b.addEventListener('click', function () { setMaster(b.dataset.revMaster); });
+      b.addEventListener('click', function () { setMaster(b.dataset.revMaster, supportsEditorial && b.dataset.revMaster === 'all'); });
     });
     if (moreBtn) moreBtn.addEventListener('click', function () {
-      var previousCount = grid.querySelectorAll('article').length;
-      expanded = true;
-      renderReviews();
-      var firstNew = grid.querySelectorAll('article')[previousCount];
-      if (firstNew) {
-        firstNew.tabIndex = -1;
-        firstNew.focus();
+      if (supportsEditorial) {
+        setMaster(activeMaster, true);
+        // The editorial selection is not a prefix of the full list.
+        if (heading) heading.focus();
+      } else {
+        var previousCount = grid.querySelectorAll('article').length;
+        setMaster(activeMaster, true);
+        var firstNew = grid.querySelectorAll('article')[previousCount];
+        if (firstNew) {
+          firstNew.tabIndex = -1;
+          firstNew.focus();
+        }
       }
     });
     $$('[data-filter-review]').forEach(function (link) {
@@ -2133,7 +2151,12 @@
         if (heading) requestAnimationFrame(function () { heading.focus({preventScroll:true}); });
       });
     });
-    renderReviews();
+    if (supportsEditorial && !editorial) setMaster(activeMaster, false);
+    else renderReviews();
+    if (supportsEditorial) {
+      filter.hidden = false;
+      fallback.hidden = true;
+    }
   });
 
   /* ---------- Яндекс Метрика с согласием ---------- */
