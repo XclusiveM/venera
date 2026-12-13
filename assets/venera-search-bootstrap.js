@@ -2,7 +2,7 @@
  'use strict';
  var doc=document, triggers=doc.querySelectorAll('[data-venera-search]');
  if(!triggers.length||!window.HTMLDialogElement||typeof HTMLDialogElement.prototype.showModal!=='function')return;
- var source=doc.currentScript.src, pending, requested, active=false;
+ var source=doc.currentScript.src, pending, styles, requested, active=false;
  var readyStyle=doc.createElement('style');readyStyle.textContent='.venera-search-trigger:is(:hover,:focus-visible){background:var(--header-cta-bg,#f2e4e8);color:var(--bg-dark,#23141d)}';doc.head.append(readyStyle);
  doc.documentElement.classList.add('venera-search-ready');
  triggers.forEach(function(el){el.style.removeProperty('display');});
@@ -15,7 +15,9 @@
  }
  function ensure(){
   if(!pending){
-   pending=fetchAsset('link','venera-search.css').then(function(){return fetchAsset('script','venera-search.js');})
+   // Keep the loaded stylesheet when only the script needs another attempt.
+   if(!styles)styles=fetchAsset('link','venera-search.css').catch(function(err){styles=null;throw err;});
+   pending=styles.then(function(){return fetchAsset('script','venera-search.js');})
     .then(function(){active=true;doc.removeEventListener('click',click,true);})
     .catch(function(err){pending=null;throw err;});
   }
