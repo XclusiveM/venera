@@ -373,14 +373,14 @@ ol.steps{padding-left:22px;margin:0}
 ol.steps li{margin-bottom:8px}
 
 /* footer */
-.foot-site{background:var(--surface-graphite-plum);color:var(--text-on-dark);padding:48px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px;border-top:1px solid var(--border-on-dark)}
+.foot-site{background:var(--surface-graphite-plum);color:var(--text-on-dark);padding:48px 0 calc(40px + env(safe-area-inset-bottom));font-size:.9375rem;border-top:1px solid var(--border-on-dark)}
 .foot-site a{color:var(--text-on-dark)}
 .foot-grid{display:grid;gap:28px}
 .foot-site .brand{margin-bottom:14px}
 .foot-links{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .foot-links a{text-decoration:none;border-bottom:1px solid transparent}
 .foot-links a:hover{border-bottom-color:var(--accent-soft)}
-.foot-legal{border-top:1px solid var(--border-on-dark);margin-top:32px;padding-top:18px;font-size:13px;color:var(--text-on-dark-muted)}
+.foot-legal{border-top:1px solid var(--border-on-dark);margin-top:32px;padding-top:18px;font-size:.8125rem;color:var(--text-on-dark-muted)}
 .foot-legal a{color:var(--text-on-dark-muted)}
 
 /* consent */
@@ -810,9 +810,11 @@ html{scroll-padding-top:calc(var(--top-height) + 10px)}
   .svc .nm,.summary :is(input,select,textarea){font-size:1rem}
   .gift :is(input,select,textarea){font-size:16px}
   .foot-site{padding-block:24px max(24px,env(safe-area-inset-bottom))}
-  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .foot-grid{gap:16px 12px}
+  .foot-site > .wrap > .foot-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,calc((100% - 1.5rem) / 2))),1fr))}
   .foot-grid>div:first-child{grid-column:1 / -1}
-  .foot-grid ul{font-size:13px;line-height:1.45}
+  .foot-site .foot-grid>div:first-child p{overflow-wrap:anywhere;hyphens:auto}
+  .foot-grid ul{font-size:.8125rem;line-height:1.45}
   .page-hero{padding-block:20px 26px}
   .page-hero h1{font-size:clamp(29px,8.1vw,42px);margin-block:8px 10px}
   .page-hero .lead{font-size:16px;margin-block:0 14px}
