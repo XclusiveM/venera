@@ -1285,7 +1285,20 @@
       miniTime.textContent=sv.length?(mins==null?'Время уточняется':dur(mins)):'';
       miniLink.hidden=!sv.length;
       if(!sv.length){total.textContent=!master?'Выберите мастера':'Выберите услугу';total.classList.add('ask');time.textContent='';message='';previewText.textContent=!master?'Сначала выберите мастера и услуги':'Выберите услуги';send.removeAttribute('href');send.setAttribute('aria-disabled','true');copyButton.disabled=true;return;}
-      total.textContent=totalText;
+      var amountTail=/^(.*?)(\d+\u00a0)(₽)$/u.exec(totalText);
+      if(amountTail){
+        var tail=document.createElement('span'),currency=document.createElement('span');
+        tail.className='total-tail';currency.className='total-currency';
+        currency.textContent='\u00a0'+amountTail[3];
+        tail.append(amountTail[2].trimEnd(),currency);
+        var prefix=/^(≈ |от )/u.exec(amountTail[1]);
+        if(prefix){
+          var qualifier=document.createElement('span');
+          qualifier.className='total-qualifier';
+          qualifier.textContent=prefix[0];
+          total.replaceChildren(qualifier,amountTail[1].slice(prefix[0].length),tail);
+        }else total.replaceChildren(amountTail[1],tail);
+      }else total.textContent=totalText;
       total.classList.toggle('ask',unknown||privateUnknown);
       time.textContent=mins==null?'Время уточняется':'≈ '+dur(mins);
       var parts=['Здравствуйте! Хочу записаться к '+(selectedMaster?selectedMaster.bookingName:'мастеру')+' на следующие услуги:'];

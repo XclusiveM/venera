@@ -33,7 +33,8 @@
   --bg-tint:#FAF0F2;
   --bg-dark:#23141D;
   --bg-dark-2:#2F1C27;
-  --nav-panel:#322633;
+  --surface-graphite-plum:#322633;
+  --nav-panel:var(--surface-graphite-plum);
   --nav-panel-ink:#FAF5F3;
   --nav-panel-rule:#705666;
   --nav-panel-selected:rgba(255,255,255,.10);
@@ -210,10 +211,14 @@ p{margin:0 0 14px}
 .extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .extra{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border-control);background:var(--bg-surface);border-radius:var(--radius-control);padding:8px 14px;min-height:44px;font-weight:600;font-size:.875rem;color:var(--text-primary)}
 .extra[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--bg-tint)}
-.summary{background:var(--bg-dark);color:var(--text-on-dark);border-radius:var(--radius-card);padding:20px}
+.summary{--bg-dark:var(--surface-graphite-plum);--bg-dark-2:#403043;--text-on-dark:#FAF5F3;--text-on-dark-muted:#e4d7df;--border-on-dark:#705666;--border-on-dark-control:#ac8c9f;background:var(--bg-dark);color:var(--text-on-dark);border-radius:var(--radius-card);padding:20px;container-type:inline-size}
 .summary .total{font-family:var(--serif);font-size:2.125rem;line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(min-width:1200px){.summary .total{font-size:2.625rem}}
 .summary .total.ask{font-size:1.625rem}
+.summary .total-tail{display:inline-block;white-space:nowrap}
+.summary .total-currency{font-size:.54em}
+.summary .total-qualifier{font-size:.4em;white-space:nowrap}
+@container (max-width:8rem){.summary .total:not(.ask){margin-inline:-.375rem}}
 .summary .time{color:var(--text-on-dark-muted);margin-bottom:10px;font-size:.875rem;font-variant-numeric:tabular-nums}
 .summary ul{list-style:none;padding:0;margin:0 0 12px;border-top:1px solid var(--border-on-dark)}
 .summary li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border-on-dark);font-size:.875rem}
@@ -366,7 +371,7 @@ ol.steps{padding-left:22px;margin:0}
 ol.steps li{margin-bottom:8px}
 
 /* footer */
-.foot-site{background:var(--bg-dark);color:var(--text-on-dark);padding:48px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px;border-top:1px solid var(--border-on-dark)}
+.foot-site{background:var(--surface-graphite-plum);color:var(--text-on-dark);padding:48px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px;border-top:1px solid var(--border-on-dark)}
 .foot-site a{color:var(--text-on-dark)}
 .foot-grid{display:grid;gap:28px}
 .foot-site .brand{margin-bottom:14px}
@@ -436,7 +441,7 @@ ol.steps li{margin-bottom:8px}
 .booking-private{margin-top:22px;padding:18px;border:1px solid var(--accent);border-radius:var(--radius-card);background:var(--bg-surface)}
 .booking-private label{display:flex;align-items:flex-start;gap:10px;font-weight:600;cursor:pointer}
 .booking-private input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:3px 0 0}
-.booking-private .booking-hint{color:var(--text-secondary);margin:10px 0;font-size:14px}
+.booking-private .booking-hint{color:var(--text-secondary);margin:10px 0;font-size:.875rem}
 .booking-private-price{font-weight:600;margin:10px 0 0;font-variant-numeric:tabular-nums}
 .booking-actions-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border-on-dark)}
 .booking-actions-row .booking-copy-btn{background:transparent;border:0;padding:8px 0;min-height:44px;font-size:.8125rem;font-weight:600;color:var(--text-on-dark);text-decoration:underline;text-underline-offset:4px}
@@ -1714,7 +1719,7 @@ body[data-venera-system="v3"] #visit .venera-way-actions .btn-line{color:var(--a
 body[data-venera-system="v3"] #visit .venera-way-actions .btn:not(.btn-line){background:var(--action-primary);border-color:var(--action-primary);color:white}
 body[data-venera-system="v3"] #faq .faq-group details{border:0;border-top:1px solid var(--border-hairline);border-radius:0;background:transparent}
 body[data-venera-system="v3"] #faq .faq-group summary{min-height:44px;font-size:1rem}
-body[data-venera-system="v3"] .foot-site{background:#322633;color:#eee2e9;border-color:#695568}
+body[data-venera-system="v3"] .foot-site{background:var(--surface-graphite-plum);color:#eee2e9;border-color:#695568}
 body[data-venera-system="v3"] .foot-site :is(.brand, a){color:#fff8fa}
 body[data-venera-system="v3"] .foot-site :is(.foot-legal,.venera-return-top){border-color:#695568;color:#e4d7df}
 .foot-site .foot-grid nav{min-width:0}
