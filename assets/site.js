@@ -1318,7 +1318,7 @@
       var selectedMaster=masterById(master);
       var studioChannel=selectedMaster&&selectedMaster.availability==='listed'&&selectedMaster.requestChannel==='studio';
       send.hidden=!studioChannel;
-      send.textContent='Открыть заявку в Telegram ↗︎';
+      send.textContent='Открыть черновик в Telegram ↗︎';
       var price=sv.reduce(function(v,x){return v+(x.price||0);},0)+add.reduce(function(v,x){return v+x.price;},0);
       var timed=sv.concat(add);
       var mins=sv.length&&timed.every(function(x){return Number.isInteger(x.min)&&x.min>0;})?timed.reduce(function(v,x){return v+x.min;},0):null;

@@ -67,7 +67,7 @@
     left.append(top, what, meta);
 
     var actions = el('div', 'moment-offer-actions');
-    var pickBtn = el('button', 'btn btn-sm' + (selectedId === offer.id ? '' : ' btn-line'), selectedId === offer.id ? 'Выбрано ✓' : 'Выбрать момент');
+    var pickBtn = el('button', 'btn btn-sm' + (selectedId === offer.id ? '' : ' btn-line'), selectedId === offer.id ? 'Выбрано ✓' : 'Отметить время');
     pickBtn.type = 'button';
     pickBtn.dataset.momentChoice = offer.id;
     pickBtn.setAttribute('aria-pressed', String(selectedId === offer.id));
@@ -221,7 +221,7 @@
         ctxBanner.hidden = false;
         ctxBanner.append(el('span', '', 'Ваш контекст: ' + parts.join(' · ') + ' '));
         if (hasOffer) {
-          var next = el('a', 'hero-textlink', 'Перейти к записи');
+          var next = el('a', 'hero-textlink', 'Посмотреть расчёт');
           next.href = '#booking-review';
           ctxBanner.append(next);
         }
