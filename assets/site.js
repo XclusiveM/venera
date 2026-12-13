@@ -49,6 +49,7 @@
     var credit = $('#veneraPalettePhotoCredit'), compareCredit = $('#veneraPaletteCompareCredit');
     var title = $('#editorialShadeTitle'), desc = $('#editorialShadeDesc');
     if (!swatches.length || !photo) return;
+    var lab = photo.closest('[data-venera-module="color-lab"]');
     var active = swatches.find(function(b){return b.getAttribute('aria-pressed')==='true';}) || swatches[0];
     var pinned = null, media = photo.closest('.editorial-media'), compare = $('.vj-compare-figure',media);
     var pin=$('#vjComparePin'), clear=$('#vjCompareClear'), compareStatus=$('#vjCompareStatus');
@@ -186,8 +187,14 @@
       });
     });
     if(pairBox && pairButtons.length) {
-      pairBox.hidden=false;
-      pairButtons.forEach(function(button){
+      // A failed library load leaves the native swatches usable, but not every ready pair.
+      var usablePairs=pairButtons.filter(function(button){
+        var ids=button.dataset.palettePair.split(',');
+        button.hidden=ids.length!==2||ids[0]===ids[1]||!shade(ids[0])||!shade(ids[1]);
+        return !button.hidden;
+      });
+      pairBox.hidden=!usablePairs.length;
+      usablePairs.forEach(function(button){
         button.addEventListener('click',function(){
           var ids=button.dataset.palettePair.split(',');
           applyPair(shade(ids[0]),shade(ids[1]));
@@ -219,6 +226,7 @@
         photo.closest('[data-venera-module="color-lab"]')?.setAttribute('data-palette-history-restored','');
       }
     }catch{}
+    if(lab)lab.setAttribute('data-palette-ready','');
   });
 
   /* ---------- Отзывы мастеров с Bumpix ---------- */
