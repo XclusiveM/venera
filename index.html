@@ -1775,6 +1775,18 @@ body[data-venera-system="v3"] #men .actions .btn{font-size:.9375rem;min-height:4
  #works .folio-grid-editorial .folio-card:first-child .folio-thumb img{object-position:center 53%}
  #works .folio-grid-editorial .folio-card-caption strong{overflow-wrap:anywhere}
 }
+body[data-venera-system="v3"][data-journal-edition="main"] #services .services-menu{
+ container:service-list / inline-size;
+}
+@container service-list (max-width:14rem){
+ body[data-venera-system="v3"][data-journal-edition="main"] #services .service-row{
+  grid-template-columns:minmax(0,1fr);
+ }
+ body[data-venera-system="v3"][data-journal-edition="main"] #services .service-row-meta{
+  justify-content:space-between;text-align:start;
+ }
+}
+
 @media(max-width:360px){#services .service-row-meta>span{display:none}}
 </style>
 <style id="venera-color-zoom">

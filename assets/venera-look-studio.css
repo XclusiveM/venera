@@ -30,6 +30,8 @@
  #podo .foot-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px}
  #podo .foot-choices .podo-card{padding:16px;margin:0 0 4px;border-left:3px solid #87382d}
  #podo .foot-choices .podo-card h3{margin:0 0 8px;line-height:1.15}
+}
+@media(max-width:768px){
  #reviews #reviewsGrid{grid-template-columns:minmax(0,1fr);gap:12px}
  #reviews .review-featured{padding:8px 0 8px 14px;gap:12px}
  #reviews .review-featured blockquote{font-size:clamp(18px,5vw,22px);line-height:1.44}
