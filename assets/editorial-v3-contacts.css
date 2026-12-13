@@ -17,3 +17,11 @@
  #main .v3-contact-entry .v3-contact-kicker{font-size:.72rem}
  #main .v3-contact-entry .v3-contact-landmark{font-size:21px}
 }
+
+/* The first route is the primary action on the light contacts hero. */
+#main .venera-way-hero .venera-way-actions a.btn[data-route-current]{
+ color:var(--action-primary-ink);background:var(--action-primary);border-color:var(--action-primary)
+}
+#main .venera-way-hero .venera-way-actions a.btn[data-route-current]:hover{
+ background:var(--action-primary-hover);border-color:var(--action-primary-hover)
+}
