@@ -813,16 +813,48 @@
       });
       if (pastTimeHint) pastTimeHint.hidden=!hasPastTime;
     }
-    var draftAvailable=false;
+    var estimateScope = mensManicurePage ? 'men' : 'main';
+    var hadEntryEstimate = !!readEntryEstimate();
     var draft = readDraft();
     var master = mensManicurePage ? 'venera' : (masterById(draft.master) ? draft.master : '');
 
-    function readDraft() {
+    function objectRecord(value) {
+      return !!value && typeof value === 'object' && !Array.isArray(value);
+    }
+    function validOrder(value) {
+      return objectRecord(value) && objectRecord(value.picks) && Array.isArray(value.addons);
+    }
+    function readEntryEstimate() {
+      var entry = history.state?.veneraEstimateEntry;
+      if (entry?.scope !== estimateScope || !masterById(entry.master) || !validOrder(entry.order)) return null;
+      if (mensManicurePage && entry.master !== 'venera') return null;
+      return entry;
+    }
+    function readSessionDraft() {
+      var orders = Object.create(null), savedMaster = '';
+      try { savedMaster = sessionStorage.getItem('venera_master') || ''; } catch (_) {}
       try {
         var stored = JSON.parse(sessionStorage.getItem(draftKey));
-        if (stored && stored.orders && typeof stored.orders === 'object') {draftAvailable=true;return stored;}
-        return {master: sessionStorage.getItem('venera_master') || '', orders: {}};
-      } catch (e) { return {master: '', orders: {}}; }
+        if (objectRecord(stored?.orders)) {
+          masters.forEach(function (item) {
+            var order = stored.orders[item.id];
+            if (validOrder(order)) orders[item.id] = order;
+          });
+          if (masterById(stored.master)) savedMaster = stored.master;
+        }
+      } catch (_) {}
+      return {master: savedMaster, orders: orders};
+    }
+    function readDraft() {
+      var entryEstimate = readEntryEstimate();
+      var saved = readSessionDraft();
+      // Each estimate entry restores its edited selection, independently of newer links.
+      // The session draft remains the default for a fresh, neutral visit.
+      if (entryEstimate) {
+        saved.master = entryEstimate.master;
+        saved.orders[entryEstimate.master] = entryEstimate.order;
+      }
+      return saved;
     }
 
     function restoreOrder() {
@@ -852,27 +884,33 @@
       });
     }
 
+    function mergeMenSelection(base) {
+      // Scope the male editor to its own choice and the established conflicts.
+      // Other retained services and shared timing belong to the latest tab draft.
+      var order = Object.assign({}, base);
+      var selected = Object.assign({}, base?.picks);
+      var men = picks.men;
+      if (men) {
+        delete selected.podo;
+        if (men === 'men-mani' || men === 'men-both') delete selected.mani;
+        if (men === 'men-pedi' || men === 'men-both') delete selected.pedi;
+        selected.men = men;
+      } else delete selected.men;
+      order.picks = selected;
+      var existingAddons = Array.isArray(base?.addons) ? base.addons : [];
+      order.addons = (CFG.extras || []).filter(function (extra) {
+        return (extra.master || 'venera') === master && existingAddons.includes(extra.id) &&
+          (extra.appliesTo || []).some(function (id) { return Object.values(selected).includes(id); });
+      }).map(function (extra) { return extra.id; });
+      order.privateVisit = privateInput.checked && Boolean(men);
+      return order;
+    }
+
     function saveOrder() {
       if (!master) return;
       var order = draft.orders[master] || {};
       if (mensManicurePage) {
-        // This view edits men's services only. Replay its selection over the full order.
-        var scoped = picks;
-        picks = Object.assign({}, order.picks);
-        addons = Object.fromEntries((Array.isArray(order.addons) ? order.addons : []).map(function (id) { return [id, true]; }));
-        if (scoped.men) {
-          var selected = available().find(function (s) { return s.id === scoped.men; });
-          if (selected) clearConflicts(selected);
-          picks.men = scoped.men;
-        } else delete picks.men;
-        order.picks = picks;
-        order.addons = (CFG.extras || []).filter(function (extra) {
-          return (extra.master || 'venera') === master && addons[extra.id] &&
-            (extra.appliesTo || []).some(function (id) { return Object.values(picks).includes(id); });
-        }).map(function (extra) { return extra.id; });
-        order.privateVisit = privateInput.checked && Boolean(scoped.men);
-        picks = scoped;
-        addons = {};
+        order = mergeMenSelection(order);
       } else {
         draft.master = master;
         order.picks = picks;
@@ -883,7 +921,25 @@
       order.date = dateStamp;
       timeGroups.forEach(function (id) { order[id] = selectedChip(id); });
       draft.orders[master] = order;
-      try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); return true; } catch (e) {return false;}
+      rememberEntryEstimate(order);
+      // Update only this master's selection; a historical entry must not replace
+      // newer estimates belonging to other masters.
+      try {
+        var latest = readSessionDraft();
+        latest.orders[master] = mensManicurePage ? mergeMenSelection(latest.orders[master]) : order;
+        if (!mensManicurePage) latest.master = master;
+        sessionStorage.setItem(draftKey, JSON.stringify(latest));
+      } catch (_) {}
+    }
+
+    function rememberEntryEstimate(order) {
+      // Only calculator selections go into this snapshot; free text is separate.
+      if (!master || !validOrder(order)) return;
+      try {
+        history.replaceState(Object.assign({},history.state,{veneraEstimateEntry:{
+          scope:estimateScope,master:master,order:order
+        }}),'');
+      } catch (_) {}
     }
 
     function compatibleServices(id) {
@@ -958,14 +1014,15 @@
     noteInput=document.createElement('textarea');noteInput.id='bookingComment';noteInput.rows=2;noteInput.maxLength=500;
     noteInput.placeholder='Например: хочу маникюр и педикюр в один визит';
     var idea = params.get('idea');
-    if (idea && !mensManicurePage) noteInput.value = ('Идея маникюра: ' + idea).slice(0, noteInput.maxLength);
+    var noteScope=estimateScope;
     // Keep edits for this estimate's history entry, not in URL, shared storage, or analytics.
-    var noteScope=mensManicurePage?'men':'main';
-    try {
+    function restoreEstimateNote() {
       var noteState=history.state?.veneraEstimateNote;
-      if(noteState?.scope===noteScope && typeof noteState.value==='string')
-        noteInput.value=noteState.value.slice(0,noteInput.maxLength);
-    } catch (e) {}
+      var originIdea=idea && !mensManicurePage ? 'Идея маникюра: ' + idea : '';
+      var value=noteState?.scope===noteScope && typeof noteState.value==='string' ? noteState.value : originIdea;
+      noteInput.value=value.slice(0,noteInput.maxLength);
+    }
+    restoreEstimateNote();
     function rememberEstimateNote() {
       try {
         history.replaceState(Object.assign({},history.state,{veneraEstimateNote:{
@@ -988,7 +1045,7 @@
       try {
         var next=new URL(location.href);
         next.searchParams.delete('ideaPhoto');
-        if (next.href!==location.href) history.replaceState(Object.assign({},history.state,{veneraBookingLink:next.search}),'',next);
+        if (next.href!==location.href) history.replaceState(history.state,'',next);
       } catch (_) {}
     }
     if (hasIdeaPhoto) {
@@ -1056,6 +1113,25 @@
     miniLink.href = '#booking-review';
     miniLink.className = 'btn';
     miniLink.textContent = 'К итогу';
+    window.addEventListener('hashchange', function (event) {
+      // Preserve native anchor navigation. A new review record starts from
+      // the visible estimate; traversing to an existing one restores its own.
+      var from = new URL(event.oldURL);
+      if (from.pathname !== location.pathname || from.search !== location.search) return;
+      var reviewHash = '#booking-review';
+      if (from.hash !== reviewHash && location.hash !== reviewHash) return;
+      if (readEntryEstimate()) {
+        draft = readDraft();
+        if (!mensManicurePage) master = draft.master;
+        restoreOrder();
+        restoreEstimateNote();
+        updateMasterTransferNotice([]);
+        render();
+      } else if (location.hash === reviewHash) {
+        rememberEntryEstimate(draft.orders[master]);
+        if (!history.state?.veneraEstimateNote) rememberEstimateNote();
+      }
+    });
     mini.append(miniInfo, miniLink);
     // The mini total follows service selection, never the detailed review.
     list.parentNode.prepend(mini);
@@ -1411,7 +1487,7 @@
     var requestedService = params.get('service');
     var initial = SVC.find(function(s){return s.id === requestedService && (!mensManicurePage || s.cat === 'men');});
     var unavailableLink = Boolean(requestedService && !initial);
-    var applyLink = !draftAvailable || !(history.state && history.state.veneraBookingLink === location.search);
+    var applyLink = !hadEntryEstimate;
     if (applyLink && !mensManicurePage && !unavailableLink) {
       if (initial) master = initial.master || 'venera';
       else if (requestedMaster) master = requestedMaster.id;
@@ -1437,11 +1513,7 @@
         picks[tab] = initial.id;
         if (!picks.men) privateInput.checked = false;
       }
-      if(saveOrder()){
-        try {
-          history.replaceState(Object.assign({}, history.state, {veneraBookingLink:location.search}), '');
-        } catch (e) {}
-      }
+      saveOrder();
     }
     function applyMoment(offer) {
       var ctx = window.VeneraMoments && window.VeneraMoments.VisitContext;
