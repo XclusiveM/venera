@@ -1,0 +1,78 @@
+/* Price destination; public ledger styles stay the fallback. */
+#rates-options{--price-destination-ready:1}
+.rates-page #rates-options[data-price-view] .rate-shell{display:block}
+.rates-page #rates-options [hidden]{display:none}
+.rates-page #rates-options :is(tr[id^="venera-price-"],tr[id^="price-"]){scroll-margin-block-start:calc(var(--top-height,65px) + 1rem)}
+@media(max-width:768px){.rates-page #rates-options:not([data-price-view]) .rate-shell:has(.price-mobile-jump) tr[id^="venera-price-"]{scroll-margin-block-start:calc(var(--top-height,65px) + max(52px,1.25rem + 18px) + .75rem)}}
+.rates-page #rates-options[data-price-view] .rate-aside[data-eff-master-ready]{background:transparent;padding:0}
+.rates-page #rates-options[data-price-view] .eff-rate-actions button.info-btn{min-inline-size:44px;min-block-size:44px}
+.eff-rate-controls[hidden],.eff-rate-compare[hidden],.eff-rate-master-layout[hidden]{display:none}
+.rates-page #rates-options[data-price-view] .rate-destination-layout:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:start}
+@media(min-width:769px){.rates-page #rates-options[data-price-view] .rate-destination-layout:not([hidden]){grid-template-columns:minmax(10rem,16rem) minmax(0,1fr)}}
+.eff-rate-controls{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:0 0 1.25rem}
+.eff-rate-controls button{border:0;border-bottom:1px solid #dbc9c8;background:none;min-height:44px;padding:.55rem .8rem;color:var(--venera-ink,#412134);font:inherit;text-align:start}
+.eff-rate-controls button[aria-pressed=true]{border-bottom:2px solid var(--venera-plum,#643247);background:#f0e2e4;color:#412134;font-weight:650}
+.eff-rate-filter{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+.eff-rate-filter select{max-inline-size:100%;min-block-size:44px;min-inline-size:min(100%,14rem);border:1px solid #917583;border-radius:.4rem;background:#fffaf6;color:#412134;font:inherit;padding:.45rem 1.5rem .45rem .7rem}
+.eff-rate-note{color:#623e4f;font-size:.95rem;margin:.75rem 0 1.25rem}
+.eff-rate-compare{max-inline-size:56rem;margin-inline:auto}
+.eff-rate-item{padding:1rem 0;border-block-start:1px solid #dbc9c8}
+.eff-rate-item h3{margin:0 0 .45rem;font-size:1.2rem;overflow-wrap:anywhere}
+.eff-rate-offers{margin:0;padding:0;list-style:none}
+.eff-rate-offers li{display:grid;grid-template-columns:minmax(0,1fr) minmax(min-content,auto);gap:.25rem 1rem;padding:.45rem 0;align-items:start}
+.eff-rate-label small{display:block;color:#644b54;overflow-wrap:anywhere}
+.eff-rate-money{justify-self:end;text-align:end;color:#412134;overflow-wrap:anywhere}
+.eff-rate-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 1rem}
+.eff-inline{display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:#643247;text-underline-offset:.2em;overflow-wrap:anywhere}
+.eff-rate-controls button:focus-visible,.eff-rate-master-buttons button:focus-visible,.eff-rate-all:focus-visible,.eff-rate-filter select:focus-visible,.eff-inline:focus-visible{outline:2px solid #922b4f;outline-offset:3px}
+
+.eff-rate-master-layout .rate-master[hidden]{display:none}
+.rates-page #rates-options{scroll-margin-block-start:calc(var(--top-height,65px) + 10px)}
+.rates-page .rate-aside[data-eff-master-ready] :is(.rate-aside-title,.rate-master-jump,.price-mobile-jump){display:none}
+.rates-page .rate-aside[data-eff-master-ready]{position:static;background:transparent;border:0;padding:0}
+.eff-rate-master-label{margin:0 0 .45rem;font-weight:650;color:var(--venera-ink,#412134)}
+.eff-rate-master-buttons{border-block-start:1px solid var(--border-hairline,#dbc9c8)}
+.eff-rate-master-buttons button{
+ display:flex;align-items:center;justify-content:space-between;gap:.45rem;inline-size:100%;min-block-size:44px;
+ padding:.45rem .65rem;border:0;border-block-end:1px solid var(--border-hairline,#dbc9c8);background:transparent;
+ color:var(--venera-plum,#643247);cursor:pointer;text-align:start;font:550 1.15rem/1.2 var(--serif,Georgia,serif)
+}
+.eff-rate-master-buttons button::after{content:'';flex:none;inline-size:.45em;block-size:.45em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:.1em .2em .3em}
+.eff-rate-master-buttons button[aria-expanded=true]{background:var(--bg-subtle,#f0e2e4)}
+.eff-rate-master-buttons button[aria-expanded=true]::after{transform:rotate(225deg);margin-block:.3em .1em}
+.eff-rate-all{
+ min-block-size:44px;padding:.3rem .65rem;border:0;background:transparent;color:var(--venera-plum,#643247);
+ font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer
+}
+.eff-rate-all[aria-pressed=true]{font-weight:700}
+
+.rates-page .eff-rate-master-cue{
+ max-inline-size:36rem;margin:0 0 .85rem;padding:.65rem 0 .15rem;border-block-start:1px solid var(--border-hairline,#dbc9c8)
+}
+.rates-page .eff-rate-master-cue h2{
+ margin:0 0 .3rem;color:var(--venera-ink,#412134);font:500 1.15rem/1.2 var(--serif,Georgia,serif)
+}
+.rates-page .eff-rate-master-cue p{
+ margin:0;color:var(--text-secondary,#66515b);font-size:.95rem;overflow-wrap:break-word
+}
+.rates-page .eff-rate-master-cue button{
+ border:0;background:transparent;padding:0;text-align:start;text-decoration:underline;font:inherit;cursor:pointer
+}
+@media(max-width:768px){.rates-page .eff-rate-master-cue p{display:none}}
+@media(min-width:769px){
+ .rates-page .eff-rate-master-cue{padding-block-start:1rem}
+ .rates-page .eff-rate-master-cue h2{font-size:1.55rem}
+}
+
+.rates-page .eff-rate-master-layout:not([hidden]) :is(h2[id^="prices-"],table.prices[id^="prices-"],tr[id^="price-"],tr[id^="venera-price-"]){
+ scroll-margin-block-start:calc(var(--top-height,65px) + 1rem)
+}
+.rates-page .eff-rate-groups .eff-rate-item h3{color:var(--venera-ink,#412134);font-family:var(--serif,Georgia,serif)}
+.rates-page .eff-rate-groups .eff-rate-actions{align-items:center}
+.rates-page .eff-rate-filter select{
+ appearance:none;min-height:44px;background-repeat:no-repeat;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23643247' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-position:right .55rem center;background-size:.75rem;padding-inline-end:1.75rem
+}
+@media(min-width:769px){.rates-page .rate-aside[data-eff-master-ready]{position:sticky;inset-block-start:calc(var(--top-height,65px) + 1rem)}}
+@media(max-width:380px){.rates-page .eff-rate-offers li{grid-template-columns:minmax(0,1fr)}.rates-page .eff-rate-money{justify-self:start;text-align:start}}

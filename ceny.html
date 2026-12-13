@@ -54,6 +54,9 @@ body[data-journal-edition] main .page-hero .actions>a.btn{background:#562c41;col
 body[data-journal-edition] main .page-hero .actions>a.btn:hover{background:#452033;border-color:#452033}
 body[data-journal-edition] main .page-hero .lead{max-width:49ch}
 </style><link rel="stylesheet" href="assets/editorial-v3-visit.css">
+<style>.rates-page .rate-destination-layout:not([hidden]){display:contents}</style>
+<link rel="stylesheet" href="assets/venera-price-destination.css">
+<script defer src="assets/venera-price-destination.js"></script>
 </head>
 <body data-editorial-v3-visit="prices" data-journal-edition="ledger" class="rates-page">
 <a class="skip" href="#main">К содержанию</a>
@@ -83,88 +86,88 @@ body[data-journal-edition] main .page-hero .lead{max-width:49ch}
 <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / Цены</nav>
 <span class="eyebrow">Стоимость и длительность</span><h1>Цены</h1><p class="lead">Выберите мастера и категорию. Стоимость дизайна уточните перед записью.</p>
 <div class="actions" data-hero-end><a class="btn" href="#rates-menu">К прайсу <span aria-hidden="true">↓</span></a></div></div><aside class="v3-rates-guide" aria-label="Как пользоваться прайсом"><p><b>01</b><span>Выберите мастера: цены и длительность у каждого свои.</span></p><p><b>02</b><span>Услуги со ссылкой можно добавить к расчёту.</span></p></aside>
-</div></section><section class="section rate-section" aria-label="Прайс мастеров"><div class="wrap rate-shell"><aside class="rate-aside" id="rates-menu" tabindex="-1" aria-label="Навигация по прайсу"><p class="rate-aside-title">К прайсу мастера</p><nav class="price-jump rate-master-jump" aria-label="Перейти к прайсу мастера"><a href="#prices-venera">Венера</a><a href="#prices-julia">Юлия</a><a href="#prices-diana">Диана</a></nav>
-</aside><div class="rate-ledger"><section class="rate-master" aria-labelledby="prices-venera"><h2 id="prices-venera">Венера</h2><noscript><nav class="price-jump rate-nojs-categories" aria-label="Категории: Венера"><a href="#prices-venera-category-1">Маникюр</a><a href="#prices-venera-category-2">Педикюр</a><a href="#prices-venera-category-3">Подология</a><a href="#prices-venera-category-4">Мужской</a><a href="#prices-venera-category-5">Дополнительно</a></nav></noscript>
+</div></section><section class="section rate-section" id="rates-options" aria-label="Прайс мастеров"><div class="wrap rate-shell"><div class="eff-rate-controls" role="group" hidden aria-label="Как показать цены"><button type="button" aria-pressed="false" aria-controls="eff-by-service">По услуге</button><button type="button" aria-pressed="true" aria-controls="eff-by-master">По мастеру</button></div><div class="eff-rate-compare" id="eff-by-service" hidden></div><div class="eff-rate-master-layout rate-destination-layout" id="eff-by-master"><aside class="rate-aside" id="rates-menu" tabindex="-1" aria-label="Навигация по прайсу"><p class="rate-aside-title">К прайсу мастера</p><nav class="price-jump rate-master-jump" aria-label="Перейти к прайсу мастера"><a href="#prices-venera">Венера</a><a href="#prices-julia">Юлия</a><a href="#prices-diana">Диана</a></nav>
+</aside><div class="rate-ledger" id="eff-rate-master-ledger"><section class="rate-master" aria-labelledby="prices-venera"><h2 id="prices-venera">Венера</h2><noscript><nav class="price-jump rate-nojs-categories" aria-label="Категории: Венера"><a href="#prices-venera-category-1">Маникюр</a><a href="#prices-venera-category-2">Педикюр</a><a href="#prices-venera-category-3">Подология</a><a href="#prices-venera-category-4">Мужской</a><a href="#prices-venera-category-5">Дополнительно</a></nav></noscript>
 <table role="table" class="prices" id="prices-venera-category-1"><caption class="cat">Маникюр</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="mani-gel"><td role="cell">Маникюр с гель-лаком<small>1&nbsp;ч 30&nbsp;мин · Снятие, маникюр, укрепление, покрытие</small></td><td role="cell">2&nbsp;500&nbsp;₽</td></tr>
-<tr role="row" data-service-id="mani-plain"><td role="cell">Маникюр без покрытия<small>30&nbsp;мин</small></td><td role="cell">1&nbsp;200&nbsp;₽</td></tr>
-<tr role="row" data-service-id="ext"><td role="cell">Наращивание ногтей<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">4&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="corr-gel"><td role="cell">Коррекция гелем<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">3&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="corr-poly"><td role="cell">Коррекция полигелем<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">3&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="mani-gel" id="venera-price-mani-gel"><td role="cell">Маникюр с гель-лаком<small>1&nbsp;ч 30&nbsp;мин · Снятие, маникюр, укрепление, покрытие</small></td><td role="cell">2&nbsp;500&nbsp;₽</td></tr>
+<tr role="row" data-service-id="mani-plain" id="venera-price-mani-plain"><td role="cell">Маникюр без покрытия<small>30&nbsp;мин</small></td><td role="cell">1&nbsp;200&nbsp;₽</td></tr>
+<tr role="row" data-service-id="ext" id="venera-price-ext"><td role="cell">Наращивание ногтей<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">4&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="corr-gel" id="venera-price-corr-gel"><td role="cell">Коррекция гелем<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">3&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="corr-poly" id="venera-price-corr-poly"><td role="cell">Коррекция полигелем<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">3&nbsp;000&nbsp;₽</td></tr>
 </tbody></table>
 <table role="table" class="prices" id="prices-venera-category-2"><caption class="cat">Педикюр</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="smart"><td role="cell">Смарт-педикюр<small>1&nbsp;ч</small></td><td role="cell">2&nbsp;800&nbsp;₽</td></tr>
-<tr role="row" data-service-id="pedi-toes"><td role="cell">Педикюр пальчиков с гель-лаком<small>1&nbsp;ч</small></td><td role="cell">2&nbsp;800&nbsp;₽</td></tr>
-<tr role="row" data-service-id="pedi-gel"><td role="cell">Педикюр с гель-лаком<small>1&nbsp;ч</small></td><td role="cell">3&nbsp;300&nbsp;₽</td></tr>
+<tr role="row" data-service-id="smart" id="venera-price-smart"><td role="cell">Смарт-педикюр<small>1&nbsp;ч</small></td><td role="cell">2&nbsp;800&nbsp;₽</td></tr>
+<tr role="row" data-service-id="pedi-toes" id="venera-price-pedi-toes"><td role="cell">Педикюр пальчиков с гель-лаком<small>1&nbsp;ч</small></td><td role="cell">2&nbsp;800&nbsp;₽</td></tr>
+<tr role="row" data-service-id="pedi-gel" id="venera-price-pedi-gel"><td role="cell">Педикюр с гель-лаком<small>1&nbsp;ч</small></td><td role="cell">3&nbsp;300&nbsp;₽</td></tr>
 </tbody></table>
 <table role="table" class="prices" id="prices-venera-category-3"><caption class="cat">Подология</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="podo-pedi"><td role="cell">Подологический педикюр<small>1&nbsp;ч</small></td><td role="cell">3&nbsp;300&nbsp;₽</td></tr>
-<tr role="row" data-service-id="ingrown"><td role="cell">Обработка вросшего ногтя<small>1&nbsp;ч · Один ноготь, без установки системы. Состав уточняйте у мастера</small></td><td role="cell">1&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="feet"><td role="cell">Обработка стоп<small>1&nbsp;ч</small></td><td role="cell">1&nbsp;700&nbsp;₽</td></tr>
-<tr role="row" data-service-id="toes"><td role="cell">Обработка пальчиков<small>1&nbsp;ч</small></td><td role="cell">1&nbsp;700&nbsp;₽</td></tr>
-<tr role="row" data-service-id="callus"><td role="cell">Обработка мозоли<small>30&nbsp;мин</small></td><td role="cell">300&nbsp;₽</td></tr>
-<tr role="row" data-service-id="system"><td role="cell">Коррекционная система<small>1&nbsp;ч · Если ноготь врастает снова</small></td><td role="cell">3&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="consult"><td role="cell">Консультация<small>30&nbsp;мин</small></td><td role="cell">700&nbsp;₽</td></tr>
-<tr role="row" data-service-id="podo-dressing"><td role="cell">Перевязка<small>30&nbsp;мин</small></td><td role="cell">500 ₽</td></tr>
-<tr role="row" data-service-id="podo-taping"><td role="cell">Тейпирование<small>Длительность уточняется</small></td><td role="cell">300 ₽</td></tr>
-<tr role="row" data-service-id="podo-sampling"><td role="cell">Забор материала на анализ<small>Длительность и стоимость самого анализа уточняются</small></td><td role="cell">300 ₽</td></tr>
-<tr role="row" data-service-id="podo-tamponade"><td role="cell">Тампонада<small>Длительность уточняется</small></td><td role="cell">100 ₽</td></tr>
-<tr role="row" data-service-id="podo-callus-relief"><td role="cell">Разгрузка мозоли<small>30&nbsp;мин</small></td><td role="cell">300 ₽</td></tr>
-<tr role="row" data-service-id="podo-onycholysis"><td role="cell">Обработка ногтя при онихолизисе<small>30&nbsp;мин · Цена за один ноготь</small></td><td role="cell">400 ₽</td></tr>
-<tr role="row" data-service-id="podo-onychomycosis"><td role="cell">Обработка ногтя при онихомикозе<small>30&nbsp;мин</small></td><td role="cell">500 ₽</td></tr>
+<tr role="row" data-service-id="podo-pedi" id="venera-price-podo-pedi"><td role="cell">Подологический педикюр<small>1&nbsp;ч</small></td><td role="cell">3&nbsp;300&nbsp;₽</td></tr>
+<tr role="row" data-service-id="ingrown" id="venera-price-ingrown"><td role="cell">Обработка вросшего ногтя<small>1&nbsp;ч · Один ноготь, без установки системы. Состав уточняйте у мастера</small></td><td role="cell">1&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="feet" id="venera-price-feet"><td role="cell">Обработка стоп<small>1&nbsp;ч</small></td><td role="cell">1&nbsp;700&nbsp;₽</td></tr>
+<tr role="row" data-service-id="toes" id="venera-price-toes"><td role="cell">Обработка пальчиков<small>1&nbsp;ч</small></td><td role="cell">1&nbsp;700&nbsp;₽</td></tr>
+<tr role="row" data-service-id="callus" id="venera-price-callus"><td role="cell">Обработка мозоли<small>30&nbsp;мин</small></td><td role="cell">300&nbsp;₽</td></tr>
+<tr role="row" data-service-id="system" id="venera-price-system"><td role="cell">Коррекционная система<small>1&nbsp;ч · Если ноготь врастает снова</small></td><td role="cell">3&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="consult" id="venera-price-consult"><td role="cell">Консультация<small>30&nbsp;мин</small></td><td role="cell">700&nbsp;₽</td></tr>
+<tr role="row" data-service-id="podo-dressing" id="venera-price-podo-dressing"><td role="cell">Перевязка<small>30&nbsp;мин</small></td><td role="cell">500 ₽</td></tr>
+<tr role="row" data-service-id="podo-taping" id="venera-price-podo-taping"><td role="cell">Тейпирование<small>Длительность уточняется</small></td><td role="cell">300 ₽</td></tr>
+<tr role="row" data-service-id="podo-sampling" id="venera-price-podo-sampling"><td role="cell">Забор материала на анализ<small>Длительность и стоимость самого анализа уточняются</small></td><td role="cell">300 ₽</td></tr>
+<tr role="row" data-service-id="podo-tamponade" id="venera-price-podo-tamponade"><td role="cell">Тампонада<small>Длительность уточняется</small></td><td role="cell">100 ₽</td></tr>
+<tr role="row" data-service-id="podo-callus-relief" id="venera-price-podo-callus-relief"><td role="cell">Разгрузка мозоли<small>30&nbsp;мин</small></td><td role="cell">300 ₽</td></tr>
+<tr role="row" data-service-id="podo-onycholysis" id="venera-price-podo-onycholysis"><td role="cell">Обработка ногтя при онихолизисе<small>30&nbsp;мин · Цена за один ноготь</small></td><td role="cell">400 ₽</td></tr>
+<tr role="row" data-service-id="podo-onychomycosis" id="venera-price-podo-onychomycosis"><td role="cell">Обработка ногтя при онихомикозе<small>30&nbsp;мин</small></td><td role="cell">500 ₽</td></tr>
 
 </tbody></table>
 <table role="table" class="prices" id="prices-venera-category-4"><caption class="cat">Мужской</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="men-mani"><td role="cell">Мужской маникюр<small>45&nbsp;мин · Без лака и блеска. Запись через Telegram Венеры. Цена и время предварительные</small></td><td role="cell">≈ 1&nbsp;700&nbsp;₽</td></tr>
-<tr role="row" data-service-id="men-pedi"><td role="cell">Мужской педикюр<small>1&nbsp;ч 15&nbsp;мин · Стопы, ногти, натоптыши. Запись через Telegram Венеры. Цена и время предварительные</small></td><td role="cell">≈ 3&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="men-both"><td role="cell">Мужской маникюр и педикюр<small>2&nbsp;ч · За один визит. Запись через Telegram Венеры. Цена и время предварительные</small></td><td role="cell">≈ 4&nbsp;700&nbsp;₽</td></tr>
+<tr role="row" data-service-id="men-mani" id="venera-price-men-mani"><td role="cell">Мужской маникюр<small>45&nbsp;мин · Без лака и блеска. Запись через Telegram Венеры. Цена и время предварительные</small></td><td role="cell">≈ 1&nbsp;700&nbsp;₽</td></tr>
+<tr role="row" data-service-id="men-pedi" id="venera-price-men-pedi"><td role="cell">Мужской педикюр<small>1&nbsp;ч 15&nbsp;мин · Стопы, ногти, натоптыши. Запись через Telegram Венеры. Цена и время предварительные</small></td><td role="cell">≈ 3&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="men-both" id="venera-price-men-both"><td role="cell">Мужской маникюр и педикюр<small>2&nbsp;ч · За один визит. Запись через Telegram Венеры. Цена и время предварительные</small></td><td role="cell">≈ 4&nbsp;700&nbsp;₽</td></tr>
 </tbody></table>
 <table role="table" class="prices" id="prices-venera-category-5"><caption class="cat">Дополнительно</caption>
 <tbody role="rowgroup">
-<tr role="row"><td role="cell">Френч</td><td role="cell">500&nbsp;₽</td></tr>
-<tr role="row"><td role="cell">Дизайн</td><td role="cell">от 100&nbsp;₽</td></tr>
+<tr role="row" id="venera-price-prices-venera-category-5-row-1"><td role="cell">Френч</td><td role="cell">500&nbsp;₽</td></tr>
+<tr role="row" id="venera-price-prices-venera-category-5-row-2"><td role="cell">Дизайн</td><td role="cell">от 100&nbsp;₽</td></tr>
 </tbody></table>
 </section><section class="rate-master" aria-labelledby="prices-julia"><h2 id="prices-julia">Юлия</h2><noscript><nav class="price-jump rate-nojs-categories" aria-label="Категории: Юлия"><a href="#prices-julia-category-1">Маникюр</a><a href="#prices-julia-category-2">Дополнительно</a></nav></noscript>
 <p class="note">Актуальные цены и длительность подтвердите в профиле мастера.</p>
 <table role="table" class="prices" id="prices-julia-category-1"><caption class="cat">Маникюр</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="julia-mani"><td role="cell">Маникюр<small>30&nbsp;мин</small></td><td role="cell">≈ 1&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="julia-gel"><td role="cell">Маникюр с гель-лаком<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">≈ 2&nbsp;200&nbsp;₽</td></tr>
-<tr role="row" data-service-id="julia-hard-gel"><td role="cell">Укрепление гелем<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">≈ 2&nbsp;300&nbsp;₽</td></tr>
-<tr role="row" data-service-id="julia-hard-poly"><td role="cell">Укрепление полигелем<small>2&nbsp;ч 30&nbsp;мин</small></td><td role="cell">≈ 2&nbsp;500&nbsp;₽</td></tr>
+<tr role="row" data-service-id="julia-mani" id="venera-price-julia-mani"><td role="cell">Маникюр<small>30&nbsp;мин</small></td><td role="cell">≈ 1&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="julia-gel" id="venera-price-julia-gel"><td role="cell">Маникюр с гель-лаком<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">≈ 2&nbsp;200&nbsp;₽</td></tr>
+<tr role="row" data-service-id="julia-hard-gel" id="venera-price-julia-hard-gel"><td role="cell">Укрепление гелем<small>1&nbsp;ч 30&nbsp;мин</small></td><td role="cell">≈ 2&nbsp;300&nbsp;₽</td></tr>
+<tr role="row" data-service-id="julia-hard-poly" id="venera-price-julia-hard-poly"><td role="cell">Укрепление полигелем<small>2&nbsp;ч 30&nbsp;мин</small></td><td role="cell">≈ 2&nbsp;500&nbsp;₽</td></tr>
 <tr role="row" id="price-julia-ext" data-service-id="julia-ext"><td role="cell"><span class="rate-deep-context">Юлия</span><span class="rate-deep-title">Наращивание ногтей</span>Наращивание ногтей<small>3&nbsp;ч</small><a class="rate-deep-action price-service-link" href="index.html?service=julia-ext&amp;master=julia#calc">К расчёту у Юлии</a></td><td role="cell">≈ 3&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="julia-remove"><td role="cell">Снятие покрытия без последующего покрытия<small>30&nbsp;мин</small></td><td role="cell">≈ 600&nbsp;₽</td></tr>
+<tr role="row" data-service-id="julia-remove" id="venera-price-julia-remove"><td role="cell">Снятие покрытия без последующего покрытия<small>30&nbsp;мин</small></td><td role="cell">≈ 600&nbsp;₽</td></tr>
 </tbody></table>
 <table role="table" class="prices" id="prices-julia-category-2"><caption class="cat">Дополнительно</caption>
 <tbody role="rowgroup">
-<tr role="row"><td role="cell">Френч</td><td role="cell">300&nbsp;₽</td></tr>
-<tr role="row"><td role="cell">Дизайн</td><td role="cell">от 100&nbsp;₽</td></tr>
-<tr role="row"><td role="cell">Втирка</td><td role="cell">300&nbsp;₽</td></tr>
+<tr role="row" id="venera-price-prices-julia-category-2-row-1"><td role="cell">Френч</td><td role="cell">300&nbsp;₽</td></tr>
+<tr role="row" id="venera-price-prices-julia-category-2-row-2"><td role="cell">Дизайн</td><td role="cell">от 100&nbsp;₽</td></tr>
+<tr role="row" id="venera-price-prices-julia-category-2-row-3"><td role="cell">Втирка</td><td role="cell">300&nbsp;₽</td></tr>
 </tbody></table>
 </section><section class="rate-master" aria-labelledby="prices-diana"><h2 id="prices-diana">Диана</h2><noscript><nav class="price-jump rate-nojs-categories" aria-label="Категории: Диана"><a href="#prices-diana-category-1">Маникюр</a><a href="#prices-diana-category-2">Педикюр</a><a href="#prices-diana-category-3">Дополнительно</a></nav></noscript>
 <p class="note">Актуальные цены и длительность подтвердите в профиле мастера.</p>
 <table role="table" class="prices" id="prices-diana-category-1"><caption class="cat">Маникюр</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="diana-mani"><td role="cell">Маникюр<small>1&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 1&nbsp;200&nbsp;₽</td></tr>
-<tr role="row" data-service-id="diana-gel"><td role="cell">Маникюр с гель-лаком<small>2&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 2&nbsp;500&nbsp;₽</td></tr>
-<tr role="row" data-service-id="diana-gel-correction"><td role="cell">Коррекция ногтей гелем<small>2&nbsp;ч 30&nbsp;мин · По прайсу Bumpix</small></td><td role="cell">≈ 3&nbsp;000&nbsp;₽</td></tr>
-<tr role="row" data-service-id="diana-remove"><td role="cell">Снятие гель-лака<small>30&nbsp;мин · По прайсу Bumpix</small></td><td role="cell">≈ 500&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-mani" id="venera-price-diana-mani"><td role="cell">Маникюр<small>1&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 1&nbsp;200&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-gel" id="venera-price-diana-gel"><td role="cell">Маникюр с гель-лаком<small>2&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 2&nbsp;500&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-gel-correction" id="venera-price-diana-gel-correction"><td role="cell">Коррекция ногтей гелем<small>2&nbsp;ч 30&nbsp;мин · По прайсу Bumpix</small></td><td role="cell">≈ 3&nbsp;000&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-remove" id="venera-price-diana-remove"><td role="cell">Снятие гель-лака<small>30&nbsp;мин · По прайсу Bumpix</small></td><td role="cell">≈ 500&nbsp;₽</td></tr>
 </tbody></table>
 <table role="table" class="prices" id="prices-diana-category-2"><caption class="cat">Педикюр</caption>
 <tbody role="rowgroup">
-<tr role="row" data-service-id="diana-pedi-toes"><td role="cell">Педикюр пальчиков с гель-лаком<small>1&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 2&nbsp;800&nbsp;₽</td></tr>
-<tr role="row" data-service-id="diana-pedi-gel"><td role="cell">Педикюр с гель-лаком<small>1&nbsp;ч 30&nbsp;мин · По прайсу Bumpix</small></td><td role="cell">≈ 3&nbsp;300&nbsp;₽</td></tr>
-<tr role="row" data-service-id="diana-smart"><td role="cell">Смарт-педикюр без покрытия<small>1&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 2&nbsp;800&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-pedi-toes" id="venera-price-diana-pedi-toes"><td role="cell">Педикюр пальчиков с гель-лаком<small>1&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 2&nbsp;800&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-pedi-gel" id="venera-price-diana-pedi-gel"><td role="cell">Педикюр с гель-лаком<small>1&nbsp;ч 30&nbsp;мин · По прайсу Bumpix</small></td><td role="cell">≈ 3&nbsp;300&nbsp;₽</td></tr>
+<tr role="row" data-service-id="diana-smart" id="venera-price-diana-smart"><td role="cell">Смарт-педикюр без покрытия<small>1&nbsp;ч · По прайсу Bumpix</small></td><td role="cell">≈ 2&nbsp;800&nbsp;₽</td></tr>
 </tbody></table>
 <table role="table" class="prices" id="prices-diana-category-3"><caption class="cat">Дополнительно</caption>
 <tbody role="rowgroup">
-<tr role="row"><td role="cell">Френч<small>30&nbsp;мин · Совместимость уточняет мастер</small></td><td role="cell">500&nbsp;₽</td></tr>
-<tr role="row"><td role="cell">Дизайн<small>Стоимость и длительность уточняются</small></td><td role="cell">По запросу</td></tr>
-</tbody></table></section><p class="disclaimer">Услуги подологии не являются медицинскими.</p><div class="actions rate-next-actions"><a class="btn" href="index.html#specialists">Выбрать мастера</a><a class="btn btn-ghost" href="https://t.me/Venera_Ni?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4ZM9.3 14.2l8.9-5.6c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2-1.6-4.6Z"/></svg>Написать в Telegram</a></div></div></div></section></main>
+<tr role="row" id="venera-price-prices-diana-category-3-row-1"><td role="cell">Френч<small>30&nbsp;мин · Совместимость уточняет мастер</small></td><td role="cell">500&nbsp;₽</td></tr>
+<tr role="row" id="venera-price-prices-diana-category-3-row-2"><td role="cell">Дизайн<small>Стоимость и длительность уточняются</small></td><td role="cell">По запросу</td></tr>
+</tbody></table></section><p class="disclaimer">Услуги подологии не являются медицинскими.</p><div class="actions rate-next-actions"><a class="btn" href="index.html#specialists">Выбрать мастера</a><a class="btn btn-ghost" href="https://t.me/Venera_Ni?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4ZM9.3 14.2l8.9-5.6c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2-1.6-4.6Z"/></svg>Написать в Telegram</a></div></div></div></div></section></main>
 <footer class="foot-site"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand venera-brand" aria-label="Венера, ногтевая студия. Главная" href="index.html"><svg class="venera-monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><path d="M7 10h7.5M28 10h5M9 10l11 21 11-21M12.5 10 20 24.3M14.5 34.5h11" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="venera-wordmark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="54 7 325 63">
