@@ -8,3 +8,6 @@
 .top .venera-static-menu:not([open]) nav{display:none}
 .top .venera-static-menu a{min-height:44px;padding:6px 2px;box-sizing:border-box;display:flex;align-items:center;color:#36272a;text-decoration:underline;text-underline-offset:.18em;border-bottom:1px solid #d5ccc0}
 .top .venera-static-menu a:last-child{border-bottom:0}
+
+/* Service explanations require their dialog script; prices and links remain available. */
+main button.link-btn[data-info]{display:none!important}

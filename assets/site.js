@@ -692,7 +692,8 @@
     info.type = 'button'; info.className = 'info-btn';
     var infoBadge = document.createElement('span'); infoBadge.setAttribute('aria-hidden', 'true'); infoBadge.textContent = 'i';
     info.append(infoBadge);
-    info.setAttribute('aria-label', 'Подробнее: ' + service.name);
+    var master = masterById(service.master || 'venera');
+    info.setAttribute('aria-label', 'Подробнее: ' + service.name + (master ? '. Мастер: ' + master.label : ''));
     info.dataset.info = service.name; info.dataset.serviceId = service.id;
     return info;
   }
