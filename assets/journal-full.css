@@ -4,12 +4,8 @@ body[data-journal-edition] .top,body[data-journal-edition] .top>.wrap{background
 body[data-journal-edition] .top{border-bottom:1px solid #d8d1c9;box-shadow:none}
 body[data-journal-edition] .top .brand{width:clamp(93px,10.5vw,150px);color:#141922}
 body[data-journal-edition] .top .brand svg{width:100%;height:auto;overflow:visible}
-body[data-journal-edition] .top :is(.nav a,.nav-drop-btn,.icon-btn){color:#141922}
+body[data-journal-edition] .top :is(.nav>a,.nav-drop-btn,.icon-btn){color:#141922}
 body[data-journal-edition] .top .nav-drop-btn:is(:hover,[aria-expanded="true"]){text-decoration:underline;text-underline-offset:5px}
-body[data-journal-edition] .top .nav-drop-menu{background:var(--bg-dark-2)}
-body[data-journal-edition] .top .nav-drop-menu a{color:var(--text-on-dark)}
-body[data-journal-edition] .top .nav-drop-menu a:is(:hover,[aria-current="page"]){background:rgba(255,255,255,.10);color:var(--text-on-dark)}
-body[data-journal-edition] .top .nav-drop-menu a:focus-visible{outline:2px solid var(--text-on-dark);outline-offset:-2px}
 body[data-journal-edition] .top :focus-visible{outline-color:#141922}
 body[data-journal-edition]:where(:not([data-venera-system])) .btn:not(.btn-ghost),body[data-journal-edition]:where(:not([data-venera-system])) .top .btn{background:#ff6353;color:#141922;border-color:#ff6353;border-radius:1px;box-shadow:none}
 body[data-journal-edition]:where(:not([data-venera-system])) .btn:not(.btn-ghost):hover{background:#ff8376;color:#141922}

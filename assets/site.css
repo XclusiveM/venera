@@ -17,6 +17,10 @@
   --bg-tint:#FAF0F2;
   --bg-dark:#23141D;
   --bg-dark-2:#2F1C27;
+  --nav-panel:#322633;
+  --nav-panel-ink:#FAF5F3;
+  --nav-panel-rule:#705666;
+  --nav-panel-selected:rgba(255,255,255,.10);
 
   --text-primary:#261720;
   --text-secondary:#66515B;
@@ -112,8 +116,8 @@ p{margin:0 0 14px}
 .icon-btn svg{width:20px;height:20px}
 .top .btn{flex:none;min-height:44px;padding:0 16px;font-size:15px;border-radius:var(--radius-control);background:var(--header-cta-bg);color:var(--bg-dark)}
 .top .btn:hover{background:#fff}
-.menu-sheet{position:fixed;inset:65px 0 auto 0;z-index:39;background:var(--bg-dark-2);color:var(--text-on-dark);padding:12px var(--gut) 24px;border-bottom:1px solid var(--border-on-dark);box-shadow:0 24px 48px -16px rgba(0,0,0,.5)}
-.menu-sheet a:not(.btn){display:block;color:var(--text-on-dark);text-decoration:none;font-size:1.0625rem;overflow-wrap:break-word;padding:12px 0;border-bottom:1px solid var(--border-on-dark)}
+.menu-sheet{position:fixed;inset:65px 0 auto 0;z-index:39;background:var(--nav-panel);color:var(--nav-panel-ink);padding:12px var(--gut) 24px;border-bottom:1px solid var(--nav-panel-rule);box-shadow:0 24px 48px -16px rgba(0,0,0,.5)}
+.menu-sheet a:not(.btn){display:block;color:var(--nav-panel-ink);text-decoration:none;font-size:1.0625rem;overflow-wrap:break-word;padding:12px 0;border-bottom:1px solid var(--nav-panel-rule)}
 .menu-sheet .actions{margin-top:18px}
 .menu-sheet .btn{flex:1 1 100%;font-size:.9375rem;white-space:normal;overflow-wrap:anywhere}
 
