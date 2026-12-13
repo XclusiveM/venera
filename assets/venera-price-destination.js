@@ -277,6 +277,29 @@
       modeControl.hidden = false;
     }
   }
-  if (styled()) init();
-  else stylesheet?.addEventListener('load', init, {once:true});
+  if (!modeControl || !stylesheet) return;
+  let initialized = false;
+  function tryInit() {
+    if (initialized) return true;
+    if (!stylesheet.sheet || !styled()) return false;
+    initialized = true;
+    init();
+    return true;
+  }
+  if (!tryInit()) {
+    // At link load, WebKit can still be applying the destination stylesheet.
+    let timer;
+    function rearm() {
+      clearTimeout(timer);
+      if (tryInit() || !stylesheet.sheet) return;
+      let remaining = 8;
+      const settle = () => {
+        if (!tryInit() && --remaining) timer = setTimeout(settle, 64);
+      };
+      timer = setTimeout(settle, 64);
+    }
+    stylesheet.addEventListener('load', rearm, {once:true});
+    window.addEventListener('load', rearm, {once:true});
+    rearm();
+  }
 })();
