@@ -551,7 +551,8 @@ section[id],div[id]{scroll-margin-top:calc(var(--top-height,68px) + 18px)}
 a[href^="tel:"]{white-space:nowrap}
 .price-jump a{text-decoration:none}
 .price-jump a:hover,.price-jump a:focus-visible{border-color:var(--accent);background:#fdf5f7}
-.prices .link-btn{min-height:auto;padding:2px 0;margin-left:4px;font-size:13px;font-weight:500;vertical-align:baseline}
+/* Tariff information uses the shared action size, with a quiet text treatment. */
+.prices .link-btn{box-sizing:border-box;min-inline-size:44px;min-block-size:44px;max-inline-size:100%;padding:.2em .125em;margin-inline-start:.25em;font-size:.875rem;font-weight:500;line-height:1.3;vertical-align:middle;white-space:normal;overflow-wrap:break-word;color:var(--action-primary)}
 .summary .booking-copy-btn{color:#fff6ee;border-color:rgba(255,246,238,.4)}
 .summary .booking-copy-btn:disabled{opacity:.85;color:#f5ebe4!important;border-color:rgba(255,246,238,.38)}
 @media(max-width:768px){.nail-preview canvas{background:transparent}}
