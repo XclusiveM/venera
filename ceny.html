@@ -53,6 +53,27 @@
 body[data-journal-edition] main .page-hero .actions>a.btn{background:#562c41;color:#fff;border-color:#562c41}
 body[data-journal-edition] main .page-hero .actions>a.btn:hover{background:#452033;border-color:#452033}
 body[data-journal-edition] main .page-hero .lead{max-width:49ch}
+/* Only the hydrated by-service comparison; preserve the canonical master ledger. */
+.rates-page #rates-options .eff-rate-compare{max-inline-size:43rem}
+.rates-page #rates-options .eff-rate-note{margin-block:.55rem .85rem}
+.rates-page #rates-options .eff-rate-offers li{gap:0 .7rem;padding-block:.35rem}
+.rates-page #rates-options .eff-rate-offers li + li{border-block-start:1px solid var(--border-hairline,#dbc9c8)}
+.rates-page #rates-options .eff-rate-label small{line-height:1.35}
+.rates-page #rates-options .eff-rate-actions{gap:0 .75rem;align-items:center}
+.rates-page #rates-options .eff-rate-actions .eff-inline{font-size:.875rem;line-height:1.2}
+@media(min-width:1050px){
+ .rates-page #rates-options .eff-rate-compare{max-inline-size:66rem}
+ .rates-page #rates-options .eff-rate-offers:has(> li:only-child){max-inline-size:31rem}
+ .rates-page #rates-options .eff-rate-offers:has(> li + li){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+ .rates-page #rates-options .eff-rate-offers li + li{border-block-start:0;border-inline-start:1px solid var(--border-hairline,#dbc9c8);padding-inline-start:1rem}
+}
+@media(max-width:1049px){
+ .rates-page #rates-options .eff-rate-extras{max-inline-size:100%}
+ .rates-page #rates-options .eff-rate-extras summary{box-sizing:border-box;cursor:pointer;min-height:44px;padding:.65rem .3rem;color:var(--action-primary);font-size:.875rem;line-height:1.55}
+ .rates-page #rates-options .eff-rate-extras summary:focus-visible{outline:2px solid var(--action-primary);outline-offset:2px}
+ .rates-page #rates-options .eff-rate-extras[open]{flex-basis:100%}
+ .rates-page #rates-options .eff-rate-extra-actions{display:flex;flex-wrap:wrap;gap:0 .9rem;align-items:center;padding-inline-start:.35rem}
+}
 </style><link rel="stylesheet" href="assets/editorial-v3-visit.css">
 <style>.rates-page .rate-destination-layout:not([hidden]){display:contents}</style>
 <link rel="stylesheet" href="assets/venera-price-destination.css">
@@ -84,8 +105,8 @@ body[data-journal-edition] main .page-hero .lead{max-width:49ch}
 <main id="main" tabindex="-1">
 <section class="page-hero"><div class="wrap"><div class="v3-ledger-note">
 <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / Цены</nav>
-<span class="eyebrow">Стоимость и длительность</span><h1>Цены</h1><p class="lead">Выберите мастера и категорию. Стоимость дизайна уточните перед записью.</p>
-<div class="actions" data-hero-end><a class="btn" href="#rates-menu">К прайсу <span aria-hidden="true">↓</span></a></div></div><aside class="v3-rates-guide" aria-label="Как пользоваться прайсом"><p><b>01</b><span>Выберите мастера: цены и длительность у каждого свои.</span></p><p><b>02</b><span>Услуги со ссылкой можно добавить к расчёту.</span></p></aside>
+<span class="eyebrow">Стоимость и длительность</span><h1>Цены</h1><p class="lead">Стоимость дизайна уточните перед записью.</p>
+<div class="actions" data-hero-end><a class="btn" href="#rates-menu">К прайсу <span aria-hidden="true">↓</span></a></div></div><aside class="v3-rates-guide" aria-label="Как пользоваться прайсом"><p><b>01</b><span>Цены и длительность зависят от мастера.</span></p><p><b>02</b><span>Услуги можно добавить к расчёту по ссылке.</span></p></aside>
 </div></section><section class="section rate-section" id="rates-options" aria-label="Прайс мастеров"><div class="wrap rate-shell"><div class="eff-rate-controls" role="group" hidden aria-label="Как показать цены"><button type="button" aria-pressed="false" aria-controls="eff-by-service">По услуге</button><button type="button" aria-pressed="true" aria-controls="eff-by-master">По мастеру</button></div><div class="eff-rate-compare" id="eff-by-service" hidden></div><div class="eff-rate-master-layout rate-destination-layout" id="eff-by-master"><aside class="rate-aside" id="rates-menu" tabindex="-1" aria-label="Навигация по прайсу"><p class="rate-aside-title">К прайсу мастера</p><nav class="price-jump rate-master-jump" aria-label="Перейти к прайсу мастера"><a href="#prices-venera">Венера</a><a href="#prices-julia">Юлия</a><a href="#prices-diana">Диана</a></nav>
 </aside><div class="rate-ledger" id="eff-rate-master-ledger"><section class="rate-master" aria-labelledby="prices-venera"><h2 id="prices-venera">Венера</h2><noscript><nav class="price-jump rate-nojs-categories" aria-label="Категории: Венера"><a href="#prices-venera-category-1">Маникюр</a><a href="#prices-venera-category-2">Педикюр</a><a href="#prices-venera-category-3">Подология</a><a href="#prices-venera-category-4">Мужской</a><a href="#prices-venera-category-5">Дополнительно</a></nav></noscript>
 <table role="table" class="prices" id="prices-venera-category-1"><caption class="cat">Маникюр</caption>

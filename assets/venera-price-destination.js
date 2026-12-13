@@ -136,6 +136,31 @@
       compare.append(form, note, visibleGroups, ...(disclaimer ? [disclaimer] : []), action);
       form.append(label, select);
 
+      const compactActions = window.matchMedia('(max-width:1049px)');
+      const actionOrder = new WeakMap();
+      function arrangeActions(anchors) {
+        const {controls, primary, master} = actionOrder.get(anchors);
+        const focused = document.activeElement;
+        const hadFocus = anchors.contains(focused);
+        if (!compactActions.matches || controls.length < 2) {
+          anchors.replaceChildren(...controls);
+        } else {
+          const disclosure = el('details', 'eff-rate-extras');
+          const summary = el('summary', '', 'Другие действия');
+          summary.setAttribute('aria-label', 'Другие действия: ' + master);
+          const secondary = el('div', 'eff-rate-extra-actions');
+          const remaining = controls.filter(control => control !== primary);
+          disclosure.open = remaining.includes(focused);
+          secondary.append(...remaining);
+          disclosure.append(summary, secondary);
+          anchors.replaceChildren(primary, disclosure);
+        }
+        if (hadFocus) (controls.includes(focused) ? focused : primary).focus({preventScroll:true});
+      }
+      compactActions.addEventListener('change', () => {
+        all('.eff-rate-actions', visibleGroups).forEach(arrangeActions);
+      });
+
       function render() {
         if (disclaimer) disclaimer.hidden = select.value !== 'Подология';
         const services = groups.get(select.value);
@@ -164,12 +189,20 @@
             const master = heading.id.slice(7);
             if (standardCalendar(id, master) || (id === 'consult' && master === 'venera')) {
               const route = 'booking.html?service=' + encodeURIComponent(id) + '&master=' + encodeURIComponent(master) + '#booking-choose';
-              anchors.append(makeLink(standardCalendar(id, master) ? 'Календарь мастера' : 'Уточнить запись', route));
+              anchors.append(makeLink(standardCalendar(id, master) ? 'К записи' : 'Уточнить запись', route));
             }
             if (id === 'ingrown') anchors.append(makeLink('О вросшем ногте', 'vrosshij-nogot.html'));
             if (id === 'system') anchors.append(makeLink('О подологическом уходе', 'podolog-novye-vatutinki.html#podo-prices-heading'));
             item.append(desc, amount);
-            if (anchors.childElementCount) item.append(anchors);
+            if (anchors.childElementCount) {
+              const controls = Array.from(anchors.children);
+              const primary = controls.find(control => control.getAttribute('href')?.startsWith('booking.html?'))
+                || controls.find(control => control.textContent === 'К расчёту')
+                || controls[0];
+              actionOrder.set(anchors, {controls, primary, master:heading.textContent.trim()});
+              arrangeActions(anchors);
+              item.append(anchors);
+            }
             list.append(item);
           });
           article.append(list);
