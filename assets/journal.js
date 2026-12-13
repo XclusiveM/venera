@@ -56,6 +56,7 @@
         </a>
         <div class="journal-card-body">
           <div class="journal-card-meta">${isIssue && a.slug === issueLead ? '<span class="journal-issue-pick">Выбор редакции</span>' : ''}<span>${esc(a.readTime)} чтения</span></div>
+          ${a.cover && a.coverSource ? `<div class="venera-image-credit" data-journal-cover-source>${esc(a.coverSource)}</div>` : ''}
           <h3><a href="article-${encodeURIComponent(a.slug)}.html">${esc(a.title)}</a></h3>
           <p>${esc(a.excerpt)}</p>
           <a class="hero-textlink journal-read-link" href="article-${encodeURIComponent(a.slug)}.html">Читать статью →</a>
@@ -76,6 +77,7 @@
         cover.append(mark, textCovers[meta.slug] || meta.categoryLabel);
         img.parentElement.setAttribute('aria-label', meta.title);
         img.replaceWith(cover);
+        card.querySelector('[data-journal-cover-source]')?.remove();
       };
       img.addEventListener('error', showTextCover, {once:true});
       if (img.complete && !img.naturalWidth) showTextCover();
@@ -137,6 +139,7 @@
       <p class="journal-article-lead">${esc(art.excerpt)}</p>
       ${art.cover ? `<figure class="journal-article-cover">
         <img src="${esc(art.cover)}" alt="${esc(art.coverAlt)}" width="960" height="720" loading="eager" decoding="async">
+      ${art.coverSource ? `<figcaption class="venera-image-credit" data-journal-cover-source>${esc(art.coverSource)}</figcaption>` : ''}
       </figure>` : ''}
       <div class="journal-article-body">
         <div class="journal-reader-prose">${articleMarkup(art)}</div>
