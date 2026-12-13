@@ -50,6 +50,19 @@
 <script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
 <meta name="referrer" content="no-referrer">
 <style>.visit-page .visit-hero-quick{display:none}@media(max-width:768px){.visit-page .visit-hero-quick{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px}.visit-page .visit-hero-quick .visit-path-jump{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0}.visit-page .visit-hero-more{display:inline-flex;align-items:center;gap:.22em;min-height:44px;color:#763247;text-underline-offset:.2em}.visit-page .visit-hero-more:focus-visible{outline:2px solid #922b4f;outline-offset:3px}}@media(max-width:360px){.visit-page .visit-hero-quick{column-gap:8px}.visit-page .visit-hero-quick .visit-path-jump{padding-inline:11px}.visit-page .visit-hero-more{font-size:.84rem}}</style><link rel="stylesheet" href="assets/editorial-v3-visit.css">
+<style id="booking-context-layout">
+[data-booking-entry] [data-booking-body]{grid-column:1/-1;min-inline-size:0}
+[data-booking-entry] [hidden]{display:none!important}
+[data-booking-entry] [data-booking-filter]{margin:.55rem 0;display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap}
+[data-booking-entry] select{max-inline-size:100%;min-block-size:44px}
+[data-booking-entry] [data-booking-list]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem 1rem;margin-block:.6rem 0}
+[data-booking-entry] [data-booking-master]{min-inline-size:0;overflow-wrap:break-word}
+[data-booking-entry] [data-booking-master][data-booking-selected]{border-inline-start:2px solid var(--action-primary);padding-inline-start:.5rem}
+[data-booking-entry] [data-booking-master] .btn{max-inline-size:100%;margin-block-start:.25rem}
+[data-booking-entry] [data-booking-tariff]{margin:0 0 .25rem}
+[data-booking-entry] [data-booking-context]>a{color:inherit;text-underline-offset:.18em}
+</style>
+<script defer src="assets/venera-booking-context.js"></script>
 </head>
 <body data-editorial-v3-visit="visit" data-journal-edition="ledger" class="visit-page">
 <a class="skip" href="#main">К содержанию</a>
@@ -82,7 +95,13 @@
 <section class="section visit-paths" id="booking-choose" tabindex="-1" aria-labelledby="visit-paths-title"><div class="wrap">
  <header class="visit-path-heading"><span class="eyebrow">Как вам удобнее</span><h2 id="visit-paths-title">Три способа начать запись</h2></header>
  <div class="visit-path-grid">
-  <article class="visit-path visit-path-primary"><span class="visit-path-label">01 · Запись онлайн</span><h3>Обычный визит</h3><p>Если услуга уже понятна, выберите мастера. Конкретную услугу и свободное время выберите в Bumpix.</p><a class="btn" href="index.html#specialists">Выбрать мастера</a></article>
+  <article class="visit-path visit-path-primary" data-booking-entry><span class="visit-path-label">01 · Запись онлайн</span><h3>Обычный визит</h3><div data-booking-body>
+   <div data-booking-filter hidden><label for="booking-context-service">Услуга</label><select class="field" id="booking-context-service"><option value="">Не выбрана</option></select></div>
+   <p role="status" data-booking-context hidden></p>
+   <p data-booking-fallback-note>При обычной записи услуга и мастер из ссылки не применяются. Услугу и время выберите в Bumpix. Запись подтверждается там же.</p>
+   <details class="visit-orient" data-booking-fallback><summary>Обычная запись без выбранной услуги</summary><div data-booking-list><div data-booking-master="venera"><strong data-booking-name hidden>Венера</strong><p data-booking-tariff hidden></p><a class="btn" href="https://bumpix.net/188382" target="_blank" rel="noopener noreferrer" aria-label="Венера — календарь Bumpix (новая вкладка)" data-booking-calendar>Венера</a></div><div data-booking-master="julia"><strong data-booking-name hidden>Юлия</strong><p data-booking-tariff hidden></p><a class="btn" href="https://bumpix.net/463374" target="_blank" rel="noopener noreferrer" aria-label="Юлия — календарь Bumpix (новая вкладка)" data-booking-calendar>Юлия</a></div><div data-booking-master="diana"><strong data-booking-name hidden>Диана</strong><p data-booking-tariff hidden></p><a class="btn" href="https://bumpix.net/561250" target="_blank" rel="noopener noreferrer" aria-label="Диана — календарь Bumpix (новая вкладка)" data-booking-calendar>Диана</a></div></div></details>
+   <p><a class="visit-price-link" href="index.html#specialists">Посмотреть профили мастеров</a></p>
+  </div></article>
   <article class="visit-path"><span class="visit-path-label">02 · Предварительный расчёт</span><h3>Визит с дополнениями</h3><p>Соберите услуги, чтобы оценить стоимость и длительность. Расчёт не бронирует время.</p><a class="btn btn-ghost" href="index.html#calc">Рассчитать визит</a><a class="visit-price-link" href="ceny.html">Сравнить цены мастеров <span aria-hidden="true">→</span></a></article>
   <article class="visit-path"><span class="visit-path-label">03 · Согласование в Telegram</span><h3>Мужской уход</h3><p>Выберите маникюр, педикюр или комплекс, затем обсудите время и стоимость с Венерой в Telegram.</p><a class="btn btn-ghost" href="muzhskoj-manikyur.html#calc">Выбрать мужской уход</a></article>
  </div>
