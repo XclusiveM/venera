@@ -34,7 +34,7 @@
    button.removeAttribute('aria-busy');requested=null;
    var note=doc.getElementById('venera-search-unavailable');
    if(!note){note=doc.createElement('span');note.id='venera-search-unavailable';note.className='sr-only';note.setAttribute('role','status');button.after(note);}
-   note.textContent='Поиск пока недоступен. Цены и запись есть в меню.';
+   note.textContent='Не удалось открыть поиск. Попробуйте ещё раз. Цены и запись также доступны в навигации сайта.';
   });
  }
  function anchor(){if(!active&&/^#venera-(?:faq|price|work|master|lab-idea)-/.test(location.hash))ensure().catch(function(){});}

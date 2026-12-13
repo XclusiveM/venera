@@ -219,13 +219,13 @@
     starters.hidden=norm(query).length>=1;
     if(!starters.hidden){announce('');return;}
     if(engine){results(query);return;}
-    announce('Подготовка поиска…');
+    announce('Ищем по сайту…');
     readIndex().then(function(data){
       if(!engine)engine=makeSearch(data);
       if(i===queryGeneration&&dialog.open)results(query);
     },function(){
       if(i!==queryGeneration||!dialog.open)return;
-      announce('Поиск пока недоступен. Выберите один из основных разделов.');
+      announce('Поиск пока недоступен. Ниже есть ссылки на цены, запись и другие разделы.');
       starters.hidden=false;
     });
   }
@@ -240,7 +240,7 @@
   function results(query) {
     var matches=engine(query).filter(enabledModule);
     list.replaceChildren();more.hidden=matches.length<=visible;
-    announce(matches.length?'Найдено: '+matches.length:'Ничего не найдено. Попробуйте другое название услуги или раздела.');
+    announce(matches.length?'Найдено: '+matches.length:'Ничего не найдено. Попробуйте изменить запрос.');
     matches.slice(0,visible).forEach(function(e){
       var li=make('li'), a=make('a','venera-search-link');
       a.href=e[3];a.dataset.category=e[0];
