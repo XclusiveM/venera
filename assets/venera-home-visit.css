@@ -50,13 +50,6 @@ body[data-journal-edition="main"] #moments-concierge #momentsConciergeResults .a
  body[data-journal-edition="main"] #moments-concierge[data-vj-schedule="fallback"] #momentsConciergeResults .actions>.hero-textlink{margin-top:4px}
 }
 
-.booking-visit-preferences{margin:.65rem 0}
-.booking-visit-preferences>summary{min-height:44px;align-content:center;cursor:pointer;color:inherit;font-weight:650}
-@media(min-width:681px){.booking-visit-preferences>summary{margin-bottom:5px}}
-@media(max-width:680px){
- #calc .summary[data-has-selection="false"] :is(.booking-visit-preferences,.booking-actions-row,#sendReq,#sendReq ~ .note){display:none}
- #calc .booking-visit-preferences{border-block:1px solid #d5beb6;padding:0 2px}
-}
 #calc #whenTime .chip:disabled{opacity:.64;text-decoration:line-through;cursor:not-allowed}
 #calc .booking-past-time{margin:.25rem 0 .65rem}
 
@@ -86,8 +79,6 @@ body[data-venera-system="v3"]{
  --accent:var(--action-primary);--accent-hover:var(--action-primary-hover);
  --header-cta-bg:var(--action-primary);--border-hairline:#e4d7d9;--border-control:#9b7d89;
 }
-body[data-venera-system="v3"] .top .icon-btn{border-radius:var(--radius-control);border-color:#b69eaa;color:#49293a}
-body[data-venera-system="v3"] .icon-btn:focus-visible{outline:2px solid #643247;outline-offset:2px}
 .venera-rate-origin{grid-column:1/-1;color:#604853;font-size:.81rem;line-height:1.3;text-align:start}
 .venera-service-origin{display:block;color:#604853;font-size:.76rem;font-weight:400;line-height:1.25}
 #works .folio-bottom{justify-content:flex-start}

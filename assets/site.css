@@ -413,6 +413,13 @@ ol.steps li{margin-bottom:8px}
 
 
 /* Booking calculator controls, selection states and utility bar */
+.booking-visit-preferences{margin:.65rem 0}
+.booking-visit-preferences>summary{min-height:44px;align-content:center;cursor:pointer;color:inherit;font-weight:650}
+@media(min-width:681px){.booking-visit-preferences>summary{margin-bottom:5px}}
+@media(max-width:680px){
+ #calc .summary[data-has-selection="false"] :is(.booking-visit-preferences,.booking-actions-row,#sendReq,#sendReq ~ .note){display:none}
+ #calc .booking-visit-preferences{border-block:1px solid #d5beb6;padding:0 2px}
+}
 .booking-entry{display:grid;gap:6px;margin:12px 0 8px}
 .booking-entry label{font-size:.8125rem;font-weight:600;color:var(--text-on-dark)}
 .booking-entry textarea{box-sizing:border-box;display:block;width:100%;min-height:56px;resize:vertical;background:var(--bg-dark-2);color:var(--text-on-dark);border:1.5px solid var(--border-on-dark-control);border-radius:var(--radius-control);font:inherit;font-size:.875rem;line-height:1.4;padding:8px 11px}

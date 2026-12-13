@@ -70,17 +70,16 @@ body[data-journal-edition] .top .brand.venera-brand {flex:none}
 }
 
 /* VENERA shared shell: one primary action, quiet utilities, visible keyboard focus. */
-:root{--ve-action:#643247;--ve-action-hover:#462134;--ve-control-line:#b5a0a9;--ve-paper:#fffaf6}
 html body header.top .wrap>.btn[href*="#specialists"],
 html body header.top .wrap>.btn[href$="#calc"],
 html body header.top .wrap>.btn[href*="booking.html"]{
-  color:#fff;background:var(--ve-action);border-color:var(--ve-action);box-shadow:none;
-  min-height:44px;border-radius:var(--ve-action-radius,7px);
+  color:#fff;background:var(--action-primary);border-color:var(--action-primary);box-shadow:none;
+  min-height:44px;border-radius:var(--action-radius);
 }
 html body header.top .wrap>.btn[href*="#specialists"]:hover,
 html body header.top .wrap>.btn[href$="#calc"]:hover,
 html body header.top .wrap>.btn[href*="booking.html"]:hover{
-  color:#fff;background:var(--ve-action-hover);border-color:var(--ve-action-hover);
+  color:#fff;background:var(--action-primary-hover);border-color:var(--action-primary-hover);
 }
 html body header.top :is(.cta-short,.cta-full){color:inherit}
 @media(max-width:479px){
@@ -91,7 +90,7 @@ html body header.top :is(.cta-short,.cta-full){color:inherit}
 html body header.top :is(.venera-search-trigger,.menu-btn,.call,:not(.nav-drop-menu)>.nav-drop-btn):focus-visible,
 html body header.top .wrap>.btn:focus-visible,
 html body :is(.nav-drop-menu,.menu-sheet) a:focus-visible{
-  outline:2px solid #fffaf6;outline-offset:1px;box-shadow:0 0 0 4px var(--ve-action);
+  outline:2px solid #fffaf6;outline-offset:1px;box-shadow:0 0 0 4px var(--action-primary);
 }
 html body :is(.nav-drop-menu,.menu-sheet) a:not(.btn){min-height:44px}
 html body :is(.nav-drop-menu,.menu-sheet) a[aria-current="page"]{
@@ -102,10 +101,9 @@ html body :is(.nav-drop-menu,.menu-sheet) a[aria-current="page"]{
   html body .menu-sheet .menu-group-label{line-height:1.35}
 }
 
-/* Opt in after checking the page-specific button variants. */
-body[data-venera-system="v3"]{--ve-action-radius:8px}
-body[data-venera-system="v3"] .top .icon-btn{border-radius:var(--ve-action-radius);color:#49293a;border-color:#b69eaa}
-body[data-venera-system="v3"] .top .icon-btn:is(:hover,:focus-visible){background:#f1e4eb;color:#49293a}
+/* Shared header utilities, distinct from page-specific pictograms. */
+html body header.top .icon-btn{border-radius:var(--action-radius);color:var(--action-ink);border-color:var(--action-control-line)}
+html body header.top .icon-btn:is(:hover,:focus-visible){background:var(--action-soft);color:var(--action-ink)}
 
 /* Original image sources remain available without crowding the captions. */
 .venera-image-credit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:#62545a;font:400 .82rem/1.35 system-ui}
