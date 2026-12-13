@@ -465,11 +465,9 @@ compareShare.addEventListener("click", async()=>{
   compareShareStatus.textContent="Скопируйте выделенную ссылку.";
 });
 function calcFor(n){
-  const ref=galleryRefs[n.photo];
-  const service=creditFor(ref)==="Работа Дианы"?"diana-gel&master=diana":"mani-gel";
   const id=ideaPhotoId(n);
   const localPhoto=photoFlow?.relatedIdeas(id)?"&ideaPhoto="+encodeURIComponent(id):"";
-  return "index.html?service="+service+"&idea="+encodeURIComponent(n.name)+localPhoto+"#calc";
+  return "index.html?idea="+encodeURIComponent(n.name)+localPhoto+"#calc";
 }
 function focusedCompareLink(){
   comparison.focus({preventScroll:true});
