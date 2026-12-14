@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="assets/brand/brand-lockup.css">
 <noscript><link rel="stylesheet" href="assets/venera-nojs-nav.css"></noscript>
 <link rel="stylesheet" href="assets/venera-booking-rates.css">
-<script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
+<script defer src="assets/venera-search-bootstrap.sha256-68d16db5daca3efce5c823f501eaa44aaa5bc962246883682e0db6ba909ee862.js"></script><script defer src="assets/venera-disclosures.js"></script>
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="assets/editorial-v3-visit.css">
 <style id="booking-context-layout">
@@ -57,7 +57,9 @@
 [data-booking-entry] select{max-inline-size:100%;min-block-size:44px}
 [data-booking-entry] [data-booking-list]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem 1rem;margin-block:.6rem 0}
 [data-booking-entry] [data-booking-master]{min-inline-size:0;overflow-wrap:break-word}
-[data-booking-entry] [data-booking-master][data-booking-selected]{border-inline-start:2px solid var(--action-primary);padding-inline-start:.5rem}
+[data-booking-entry] [data-booking-master][data-booking-calendar-primary]{border-inline-start:2px solid var(--action-primary);padding-inline-start:.5rem}
+.visit-chooser [data-booking-calendar].btn-ghost{color:var(--action-primary);border-color:var(--border-control)}
+.visit-chooser [data-booking-calendar].btn-ghost:hover{background:var(--action-primary);border-color:var(--action-primary);color:var(--text-on-dark)}
 [data-booking-entry] [data-booking-master] .btn{max-inline-size:100%;margin-block-start:.25rem}
 [data-booking-entry] [data-booking-tariff]{margin:0 0 .25rem}
 [data-booking-entry] [data-booking-context]>a{color:inherit;text-underline-offset:.18em}
@@ -69,7 +71,24 @@
 .visit-chooser .visit-profile-link{margin-block-end:0}
 .visit-chooser [data-booking-context],.visit-chooser [data-booking-fallback-note]{font-size:.875rem;line-height:1.45}
 .visit-chooser [data-booking-filter]{margin:.6rem 0}
-.visit-page .visit-hero .visit-chooser [data-booking-filter] select.field{inline-size:100%;height:auto;min-height:44px;font-size:1rem;padding-block:.45rem}
+.visit-page .visit-hero .visit-chooser #booking-context-service{
+ appearance:none;inline-size:100%;height:auto;min-block-size:44px;font-size:1rem;
+ padding-block:.45rem;padding-inline-end:2.4em;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%2364344d' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right .8em center;background-size:.9em .9em;
+}
+@media (forced-colors: active){
+ .visit-page .visit-chooser [data-booking-filter]{display:grid;grid-template-columns:minmax(0,1fr)}
+ .visit-page .visit-chooser [data-booking-filter] > label{grid-area:1/1}
+ .visit-page .visit-hero .visit-chooser #booking-context-service{grid-area:2/1;background-image:none}
+ .visit-page .visit-chooser [data-booking-filter]::after{
+  content:"";grid-area:2/1;align-self:center;justify-self:end;pointer-events:none;
+  inline-size:.45em;block-size:.45em;margin-inline-end:1em;
+  border:solid CanvasText;border-width:0 2px 2px 0;
+  transform:translateY(-.1em) rotate(45deg);
+ }
+}
+
 .visit-chooser [data-booking-list]{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));gap:.5rem}
 .visit-chooser [data-booking-context]:not([hidden]) + [data-booking-list]:has([data-booking-tariff]:not([hidden])){grid-template-columns:1fr}
 .visit-chooser [data-booking-calendar]{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;min-block-size:44px;inline-size:100%;max-inline-size:22rem;font-size:.9375rem;line-height:1.2;white-space:normal;overflow-wrap:normal}
@@ -148,7 +167,7 @@
 </g>
 
 </svg></a>
-<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br>5&nbsp;минут пешком от ТЦ «Лайнер»</p>
+<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br><a href="kontakty.html#walk-from-liner">Схема от ТЦ «Лайнер» и фото входа</a></p>
 <p><a href="tel:+79277968282">+7 927 796-82-82</a><br>Приём по предварительной записи</p></div>
 <ul class="foot-links"><li><a href="raboty.html">Работы студии</a></li><li><a href="manikyur.html">Маникюр</a></li><li><a href="pedikyur.html">Педикюр</a></li><li><a href="narashchivanie-nogtey.html">Наращивание</a></li><li><a href="podolog-novye-vatutinki.html">Подолог</a></li><li><a href="vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="muzhskoj-manikyur.html">Мужской маникюр</a></li></ul>
 <ul class="foot-links"><li><a href="index.html#specialists">Выбрать мастера</a></li><li><a href="idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener noreferrer">Telegram</a></li><li></li><li><a href="ceny.html">Все цены</a></li><li><a href="booking.html">Как записаться</a></li><li><a href="podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="journal.html">Журнал</a></li><li><a href="karera.html">Карьера</a></li><li><a href="kontakty.html">Контакты</a></li></ul>

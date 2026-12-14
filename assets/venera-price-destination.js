@@ -275,6 +275,15 @@
       window.addEventListener('popstate', syncMode);
       syncMode();
       modeControl.hidden = false;
+      const jumpToPrices = q('.page-hero [data-hero-end] a[href="#rates-menu"]');
+      jumpToPrices?.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const activeView = q('button[aria-pressed="true"]', modeControl);
+        if (!activeView) return;
+        event.preventDefault();
+        root.scrollIntoView({block:'start', behavior:'instant'});
+        activeView.focus({preventScroll:true});
+      });
     }
   }
   if (!modeControl || !stylesheet) return;

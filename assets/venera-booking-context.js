@@ -27,6 +27,7 @@
   const fallbackCalendars = q('[data-booking-fallback]', booking);
   const cards = all('[data-booking-master]', booking);
   const cardMasters = new Set(cards.map(card => card.dataset.bookingMaster));
+  const calendarLabel = {venera: 'Календарь Венеры', julia: 'Календарь Юлии', diana: 'Календарь Дианы'};
   const names = new Map();
   const groupKey = item => item.cat + ':' + item.name;
   // Keep the generic no-script disclosure closed; do not apply context before validation.
@@ -113,11 +114,20 @@
       const calendar = q('[data-booking-calendar]', card);
       calendar.hidden = Boolean(card.hidden || (service && !(calendarContext && offer && standardCalendar(offer.id, id))));
       const name = q('[data-booking-name]', card);
-      name.hidden = !(offer || calendar.hidden);
-      calendar.textContent = offer ? 'Календарь мастера' : name.textContent;
-      calendar.setAttribute('aria-label', offer
-        ? 'Календарь мастера — ' + name.textContent + ', Bumpix (новая вкладка)'
-        : name.textContent + ' — календарь Bumpix (новая вкладка)');
+      name.hidden = !(offer || calendar.hidden || explicitMaster === id);
+      const primaryCalendar = Boolean(explicitMaster === id && !calendar.hidden);
+      const secondaryCalendar = Boolean(explicitMaster && explicitMaster !== id && !calendar.hidden && calendarContext);
+      card.toggleAttribute('data-booking-calendar-primary', primaryCalendar);
+      calendar.classList.toggle('btn-ghost', secondaryCalendar);
+      if (primaryCalendar || secondaryCalendar) {
+        calendar.textContent = calendarLabel[id];
+        calendar.setAttribute('aria-label', calendarLabel[id] + ' — Bumpix (новая вкладка)');
+      } else {
+        calendar.textContent = offer ? 'Календарь мастера' : name.textContent;
+        calendar.setAttribute('aria-label', offer
+          ? 'Календарь мастера — ' + name.textContent + ', Bumpix (новая вкладка)'
+          : name.textContent + ' — календарь Bumpix (новая вкладка)');
+      }
       const tariff = q('[data-booking-tariff]', card);
       tariff.hidden = !offer;
       if (!offer) { tariff.textContent = ''; return; }

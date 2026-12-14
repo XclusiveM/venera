@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="assets/venera-ideas-folio.css?v=20261211-size"><link rel="stylesheet" href="assets/venera-creative-modules.css">
 <noscript><link rel="stylesheet" href="assets/venera-nojs-nav.css"></noscript>
 <link rel="stylesheet" href="assets/venera-premium.css">
-<script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
+<script defer src="assets/venera-search-bootstrap.sha256-68d16db5daca3efce5c823f501eaa44aaa5bc962246883682e0db6ba909ee862.js"></script><script defer src="assets/venera-disclosures.js"></script>
 <noscript><style>[data-venera-module="design-studio"]{display:none!important}[data-venera-fallback="design-studio"]{display:block!important}</style></noscript>
 <style id="ideas-art-direction">
 #main .home-hero .hero-actions>a.hero-primary{background:#562c41;color:#fff;border-color:#562c41}
@@ -130,6 +130,23 @@
  #catalog .ideas-side-by-side {padding-block:.65rem}
  #catalog .ideas-compare-slots article {padding:.3rem .28rem 0}
 }
+</style><style id="ideas-photo-first-pilot">
+#catalog:not(.ideas-enhanced) .ideas-collection-fold{display:none}
+@media(min-width:680.01px){
+ #catalog .ideas-collection-fold>summary{display:none}
+}
+@media(max-width:680px){
+ #catalog .ideas-collection-fold{margin-block:0 .45rem;border-block-end:1px solid var(--idea-v3-line)}
+ #catalog .ideas-collection-fold>summary{box-sizing:border-box;min-block-size:44px;align-content:center;color:var(--action-primary);cursor:pointer}
+ #catalog .ideas-collection-fold .ideas-collections-switch{margin-block:.35rem .5rem}
+ #catalog .ideas-entry-heading{margin-block-end:.35rem}
+ #main .ideas-entry .hero-grid{padding-block-end:.5rem}
+}
+
+@media screen{
+  main > .section.dark.venera-final-visit{--bg-dark:var(--surface-graphite-plum)}
+  main > .section.dark.venera-final-visit .actions > .btn:not(.btn-ghost){border-color:var(--border-on-dark-control)}
+}
 </style></head>
 <body data-journal-edition="folio">
 <a class="skip" href="#main">К содержанию</a>
@@ -171,7 +188,7 @@
 
 <div class="wrap venera-module-fallback" data-venera-fallback="ideas" id="venera-fallback-ideas"><p>Коллекции отключены. <a href="raboty.html">Открыть фотографии студии</a>.</p></div><section class="section alt" id="catalog" data-venera-module="ideas"><div class="wrap">
 <div class="section-head ideas-entry-heading"><h2>Каталог идей</h2><a href="#collections">Темы и пары <span aria-hidden="true">↓</span></a><p class="muted">Сохраняйте, сравнивайте и добавляйте идеи к расчёту.</p></div>
-<nav class="ideas-collections-switch" aria-label="Подборки идей"><button type="button" data-idea-collection="all" aria-pressed="true">Все идеи</button><button type="button" data-idea-collection="classic" aria-pressed="false">На каждый день</button><button type="button" data-idea-collection="graphic" aria-pressed="false">Графика и цветы</button><button type="button" data-idea-collection="color" aria-pressed="false">Цвет как акцент</button><button type="button" data-idea-collection="shine" aria-pressed="false">Перламутр и сияние</button></nav><details class="ideas-filter-panel"><summary>Фильтры идей</summary><div class="ideas-controls">
+<details class="ideas-collection-fold" open><summary>Подборки идей</summary><nav class="ideas-collections-switch" aria-label="Подборки идей"><button type="button" data-idea-collection="all" aria-pressed="true">Все идеи</button><button type="button" data-idea-collection="classic" aria-pressed="false">На каждый день</button><button type="button" data-idea-collection="graphic" aria-pressed="false">Графика и цветы</button><button type="button" data-idea-collection="color" aria-pressed="false">Цвет как акцент</button><button type="button" data-idea-collection="shine" aria-pressed="false">Перламутр и сияние</button></nav></details><details class="ideas-filter-panel"><summary>Фильтры идей</summary><div class="ideas-controls">
 <div class="ideas-control"><label for="tone">Палитра</label><select id="tone"><option value="all">Все оттенки</option><option value="neutral">Нюд и молочный</option><option value="red">Красный и ягодный</option><option value="dark">Тёмные</option><option value="soft">Нежные</option><option value="bright">Яркие</option></select></div>
 <div class="ideas-control"><label for="shape">Форма</label><select id="shape"><option value="all">Любая</option><option value="almond">Миндаль</option><option value="square">Квадрат</option><option value="oval">Овал</option></select></div>
 <div class="ideas-control"><label for="length">Длина</label><select id="length"><option value="all">Любая</option><option value="short">Короткая</option><option value="medium">Средняя</option><option value="long">Длинная</option></select></div>
@@ -333,7 +350,7 @@
   </div>
 </div></section>
 
-<section class="section dark"><div class="wrap"><div class="grid-2" style="align-items:center">
+<section class="section dark venera-final-visit"><div class="wrap"><div class="grid-2" style="align-items:center">
 <div><span class="eyebrow" style="color:var(--accent-soft)">Запись к мастеру</span><h2>Нашли подходящий образ?</h2><p class="lead" style="color:var(--text-on-dark-muted)">Откройте расписание мастеров или отправьте выбранную идею Венере в Telegram — подскажем длительность и стоимость.</p></div>
 <div class="actions"><a class="btn" href="index.html#specialists">Выбрать мастера</a><a class="btn btn-ghost" href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Написать в Telegram</a></div>
 </div></div></section>
@@ -352,7 +369,7 @@
 </g>
 
 </svg></a>
-<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br>5&nbsp;минут пешком от ТЦ «Лайнер»</p>
+<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br><a href="kontakty.html#walk-from-liner">Схема от ТЦ «Лайнер» и фото входа</a></p>
 <p><a href="tel:+79277968282">+7 927 796-82-82</a><br>Приём по предварительной записи</p></div>
 <ul class="foot-links"><li><a href="raboty.html">Работы студии</a></li><li><a href="manikyur.html">Маникюр</a></li><li><a href="pedikyur.html">Педикюр</a></li><li><a href="narashchivanie-nogtey.html">Наращивание</a></li><li><a href="podolog-novye-vatutinki.html">Подолог</a></li><li><a href="vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="muzhskoj-manikyur.html">Мужской маникюр</a></li></ul>
 <ul class="foot-links"><li><a href="index.html#specialists">Выбрать мастера</a></li><li><a href="idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Telegram</a></li><li></li><li><a href="ceny.html">Все цены</a></li><li><a href="booking.html">Как записаться</a></li><li><a href="podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="journal.html">Журнал</a></li><li><a href="karera.html">Карьера</a></li><li><a href="kontakty.html">Контакты</a></li></ul>
@@ -464,6 +481,20 @@ pairTools.querySelector("summary").addEventListener("click",()=>{
 if(pairViewport.addEventListener)pairViewport.addEventListener("change",syncPairToolsViewport);
 else pairViewport.addListener(syncPairToolsViewport);
 syncPairToolsViewport();
+const collectionFold=document.querySelector(".ideas-collection-fold");
+const collectionSummary=collectionFold.querySelector("summary");
+const collectionNav=collectionFold.querySelector("nav");
+let collectionFoldOnMobile=false;
+function syncCollectionFoldViewport(){
+ const focused=document.activeElement;
+ collectionFold.open=!pairViewport.matches||collectionFoldOnMobile;
+ if(pairViewport.matches&&!collectionFold.open&&collectionNav.contains(focused))collectionSummary.focus({preventScroll:true});
+ if(!pairViewport.matches&&focused===collectionSummary)collectionNav.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+}
+collectionSummary.addEventListener("click",()=>{if(pairViewport.matches)collectionFoldOnMobile=!collectionFold.open;});
+if(pairViewport.addEventListener)pairViewport.addEventListener("change",syncCollectionFoldViewport);
+else pairViewport.addListener(syncCollectionFoldViewport);
+syncCollectionFoldViewport();
 const folioIcons={
  heart:'<path d="M20.8 8.6c0 3.8-4.9 6.7-8.8 10-3.9-3.3-8.8-6.2-8.8-10C3.2 4.3 8.5 2.8 12 7c3.5-4.2 8.8-2.7 8.8 1.6Z"/>',
  compare:'<rect x="3" y="6" width="7.5" height="12" rx="1"/><rect x="13.5" y="6" width="7.5" height="12" rx="1"/>',

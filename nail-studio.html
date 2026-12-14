@@ -45,7 +45,7 @@
 <noscript><link rel="stylesheet" href="assets/venera-nojs-nav.css"></noscript>
 <link rel="stylesheet" href="assets/venera-local-finish.css">
 <link rel="stylesheet" href="assets/venera-premium.css">
-<script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
+<script defer src="assets/venera-search-bootstrap.sha256-68d16db5daca3efce5c823f501eaa44aaa5bc962246883682e0db6ba909ee862.js"></script><script defer src="assets/venera-disclosures.js"></script>
 <style>/* Advisor: lighter input surface; the result remains the focus. */#style-advisor .advisor-form{padding:10px 0 0;background:transparent;border:0;border-radius:0}#style-advisor .advisor-form fieldset{margin-block:0 12px;padding-block:0 12px}#style-advisor .advisor-form fieldset:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}#style-advisor .advisor-options span{border-width:1px}#style-advisor .vj-advisor-jump{margin-top:12px}@media(max-width:620px){#style-advisor .advisor-form{padding:0}#style-advisor .advisor-form fieldset{margin-bottom:10px;padding-bottom:10px}#style-advisor .advisor-form fieldset:last-of-type{margin-bottom:0;padding-bottom:0}}</style><style>
 @media(max-width:600px){
  #style-advisor .advisor-form{padding:0}
@@ -102,11 +102,23 @@
 #style-advisor :is(a,button):focus-visible{outline:2px solid #672d48;outline-offset:3px}
 @media(max-width:600px){#style-advisor #advisor-result{padding:16px 14px}#style-advisor .vj-advisor-jump{border-radius:8px}}
 </style><style id="advisor-art-direction">
+#advisorInteractive[hidden],#advisorNativeRecovery[hidden],#editorialPalette[hidden],#editorialPaletteActions[hidden],#paletteNativeRecovery[hidden]{display:none!important}
+@layer venera-studio-native{
+ /* Use wrapping only when the base typography token is absent. */
+ :where(#main,header.top){overflow-wrap:var(--font-sans,anywhere)}
+ :where(#style-advisor .vj-advisor-option :is(small,strong,b),#style-advisor .vj-advisor-option>span>span){display:block}
+ :where(#main .vj-trend-example img){max-inline-size:100%;height:auto}
+}
 #main .page-hero .actions>a.btn:not(.btn-ghost){background:#562c41;color:#fff;border-color:#562c41}
 #main .page-hero .actions>a.btn:not(.btn-ghost):hover{background:#452033;border-color:#452033}
 @media(max-width:600px){
  #style-advisor #styleForm .advisor-options input:checked+span{background:#ecdee6;border-color:#7f5368;color:#402236;box-shadow:inset 0 0 0 1px #7f5368;font-weight:700}
  #style-advisor #styleForm .advisor-options input:focus-visible+span{outline:2px solid #672d48;outline-offset:2px}
+}
+
+@media screen{
+  main > .section.dark.venera-final-visit{--bg-dark:var(--surface-graphite-plum)}
+  main > .section.dark.venera-final-visit .actions > .btn:not(.btn-ghost){border-color:var(--border-on-dark-control)}
 }
 </style></head>
 <body data-journal-edition="atelier">
@@ -136,13 +148,17 @@
 <section class="page-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a> / <a href="idei-manikyura.html">Идеи маникюра</a> / Подбор образа</nav>
 <h1>Маникюр под ваш образ</h1>
-<p class="lead">Три идеи для вашего образа: основная, спокойнее и выразительнее. Выберите вариант и добавьте его к расчёту визита.</p>
-<div class="actions" data-hero-end><a class="btn" href="#style-advisor">Начать подбор <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="idei-manikyura.html">Галерея идей</a></div>
+<p class="lead" id="advisorIntro">Идеи оттенков, формы и дизайна для вашего образа.</p>
+<div class="actions" data-hero-end><a class="btn" href="#style-advisor"><span id="advisorStartLabel">Смотреть варианты</span> <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="idei-manikyura.html">Галерея идей</a></div>
 </div></section>
 
 <section class="section" id="style-advisor"><div class="wrap">
 <div class="section-head"><h2>Что вам подходит?</h2></div>
-<div class="advisor-layout">
+<div id="advisorNativeRecovery">
+<p>Если подбор ещё не загрузился, можно посмотреть идеи и реальные работы или открыть цены.</p>
+<ul><li><a href="idei-manikyura.html#catalog">Идеи маникюра</a></li><li><a href="raboty.html#gallery-photos">Работы студии</a></li><li><a href="ceny.html#rates-options">Все цены</a></li></ul>
+</div>
+<div class="advisor-layout" id="advisorInteractive" hidden>
 <div id="styleForm" class="advisor-form" role="group" aria-label="Подбор маникюра">
 <fieldset><legend>Куда собираетесь?</legend><div class="advisor-options" data-field="occasion"><label><input type="radio" name="occasion" value="everyday" checked><span>На каждый день</span></label><label><input type="radio" name="occasion" value="office"><span>Работа</span></label><label><input type="radio" name="occasion" value="date"><span>Свидание</span></label><label><input type="radio" name="occasion" value="wedding"><span>Свадьба</span></label><label><input type="radio" name="occasion" value="holiday"><span>Праздник</span></label><label><input type="radio" name="occasion" value="vacation"><span>Отпуск</span></label></div></fieldset>
 <fieldset><legend>Цвет вашего образа</legend><div class="advisor-options" data-field="outfit"><label><input type="radio" name="outfit" value="any" checked><span>Без привязки</span></label><label><input type="radio" name="outfit" value="neutral"><span>Светлый / бежевый</span></label><label><input type="radio" name="outfit" value="black"><span>Чёрный</span></label><label><input type="radio" name="outfit" value="bright"><span>Яркий</span></label><label><input type="radio" name="outfit" value="blue"><span>Синий / голубой</span></label><label><input type="radio" name="outfit" value="green"><span>Зелёный</span></label><label><input type="radio" name="outfit" value="red"><span>Красный / бордо</span></label></div></fieldset>
@@ -162,14 +178,14 @@
 <p class="small">Цвет на экране приблизительный. Форму, покрытие и стоимость подтвердит мастер.</p>
 <div class="advisor-finish-next"><h4>Дальше: сохраните идею или уточните детали</h4><div class="advisor-actions"><button class="btn btn-ghost" id="advisorCopy" type="button" disabled>Скопировать основной вариант</button><a class="btn btn-ghost" id="advisorDiscuss" href="https://t.me/Venera_Ni" target="_blank" rel="noopener noreferrer">Спросить у мастера ↗</a></div></div>
 <p id="advisorFeedback" class="small" role="status"></p><label class="vj-advisor-fallback" id="vjAdvisorFallback" hidden>Текст для мастера<textarea id="vjAdvisorText" rows="5" readonly></textarea></label>
-<noscript><p><a href="index.html#color-photos">Сравнить оттенки</a> или <a href="raboty.html">посмотреть работы</a>.</p></noscript>
 </aside>
 </div>
 </div></section>
 
 <section class="section alt"><div class="wrap">
-<div class="section-head"><span class="eyebrow">Палитра</span><h2>Цветовые направления</h2><p class="muted">От глубокого бордо до молочного нюда. Нажмите на оттенок, чтобы добавить его в свою подборку.</p></div>
-<div class="editorial-palette" id="editorialPalette">
+<div class="section-head"><span class="eyebrow">Палитра</span><h2>Цветовые направления</h2><p class="muted" id="editorialPaletteHint">От глубокого бордо до молочного нюда.</p></div>
+<p id="paletteNativeRecovery"><a href="index.html#color-photos">Посмотреть оттенки в Color Lab</a></p>
+<div class="editorial-palette" id="editorialPalette" hidden>
 <button type="button" class="palette-tile" data-name="Вишня" data-hex="#790b34" aria-pressed="false"><span style="background:#790b34"></span><strong>Вишня</strong></button>
 <button type="button" class="palette-tile" data-name="Бордо" data-hex="#65122a" aria-pressed="false"><span style="background:#65122a"></span><strong>Бордо</strong></button>
 <button type="button" class="palette-tile" data-name="Слива" data-hex="#4b2449" aria-pressed="false"><span style="background:#4b2449"></span><strong>Слива</strong></button>
@@ -183,22 +199,22 @@
 <button type="button" class="palette-tile" data-name="Коралловый" data-hex="#ed897b" aria-pressed="false"><span style="background:#ed897b"></span><strong>Коралловый</strong></button>
 <button type="button" class="palette-tile" data-name="Серебро" data-hex="#b6b6c1" aria-pressed="false"><span style="background:#b6b6c1"></span><strong>Серебро</strong></button>
 </div>
-<div class="editorial-picked"><span id="pickedLabel">Выберите оттенки для своей подборки</span><button id="copyPicked" class="btn btn-sm" type="button">Скопировать подборку</button><a class="btn btn-sm btn-line" id="embodyShadeBtn" data-venera-private-href="idei-manikyura.html#tryon" data-venera-private-label="Открыть примерку →" href="index.html#color-photos">Сравнить оттенки →</a><p id="pickedFeedback" role="status" class="small"></p></div>
+<div class="editorial-picked" id="editorialPaletteActions" hidden><span id="pickedLabel">Выберите оттенки для своей подборки</span><button id="copyPicked" class="btn btn-sm" type="button">Скопировать подборку</button><a class="btn btn-sm btn-line" id="embodyShadeBtn" data-venera-private-href="idei-manikyura.html#tryon" data-venera-private-label="Открыть примерку →" href="index.html#color-photos">Сравнить оттенки →</a><p id="pickedFeedback" role="status" class="small"></p></div>
 </div></section>
 
 <section class="section"><div class="wrap">
 <div class="section-head"><span class="eyebrow">Дизайны</span><h2>Идеи дизайна</h2><p class="muted">От тонкой линии френча до магнитных переливов. <a href="idei-manikyura.html#atelier-concepts">Рассмотрите идеи крупным планом</a> и обсудите детали с мастером.</p></div>
 <div class="trend-list">
-<article class="trend-item"><span class="trend-num">01</span><div><h3>Бархатный кошачий глаз</h3><p>Магнитное покрытие с мягким объёмным переливом в винных, шоколадных и глубоких синих тонах.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Бархатный кошачий глаз с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">02</span><div><h3>Молочный нюд</h3><p>Полупрозрачный розовый или молочный оттенок с естественным чистым блеском.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Молочный нюд с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">03</span><div><h3>Микрофренч</h3><p>Очень тонкая линия на кончике ногтя: от классической молочной до тёмно-бордовой.</p><div class="vj-trend-example"><a href="raboty.html?master=diana"><img src="assets/photos/diana/07-thumb.webp" width="480" height="628" loading="lazy" decoding="async" alt="Микрофренч на коротком квадрате"><span>Работа Дианы</span></a></div></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Микрофренч с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">04</span><div><h3>Графичный френч</h3><p>Прямая ровная линия по свободному краю в контрастных или спокойных тонах.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Графичный френч с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">05</span><div><h3>Черепаховый узор</h3><p>Рисунок в янтарных, карамельных и тёплых шоколадных оттенках.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Черепаховый узор с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">06</span><div><h3>Аура</h3><p>Мягкий градиентный переход цвета с акцентом в центре ногтя.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить дизайн Аура с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">07</span><div><h3>Хром и перламутр</h3><p>Жемчужная втирка или деликатный зеркальный финиш для выразительного сияния.</p><div class="vj-trend-example"><a href="raboty.html"><img src="assets/photos/gallery/28-thumb.webp" width="368" height="550" loading="lazy" decoding="async" alt="Молочное покрытие с жемчужным отливом"><span>Перламутр · из галереи студии</span></a></div></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Хром и перламутр с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">08</span><div><h3>Полупрозрачное покрытие</h3><p>Лёгкий тонированный гель с эффектом стеклянной глубины.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Полупрозрачное покрытие с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">09</span><div><h3>Минималистичный дизайн</h3><p>Тонкая линия, точка или сдержанный металлический акцент на одном-двух ногтях.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Минималистичный дизайн с мастером">Обсудить ↗︎</a></article>
-<article class="trend-item"><span class="trend-num">10</span><div><h3>Графика и принты</h3><p>Тонкие полоски, ажурные линии и другие рисунки на спокойной базе.</p></div><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Графику и принты с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">01</span><div><h3>Бархатный кошачий глаз</h3><p>Магнитное покрытие с мягким объёмным переливом в винных, шоколадных и глубоких синих тонах.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Бархатный кошачий глаз с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">02</span><div><h3>Молочный нюд</h3><p>Полупрозрачный розовый или молочный оттенок с естественным чистым блеском.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Молочный нюд с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">03</span><div><h3>Микрофренч</h3><p>Очень тонкая линия на кончике ногтя: от классической молочной до тёмно-бордовой.</p><div class="vj-trend-example"><a href="raboty.html?master=diana"><img src="assets/photos/diana/07-thumb.webp" width="480" height="628" loading="lazy" decoding="async" alt="Микрофренч на коротком квадрате"><span>Работа Дианы</span></a></div></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Микрофренч с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">04</span><div><h3>Графичный френч</h3><p>Прямая ровная линия по свободному краю в контрастных или спокойных тонах.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Графичный френч с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">05</span><div><h3>Черепаховый узор</h3><p>Рисунок в янтарных, карамельных и тёплых шоколадных оттенках.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Черепаховый узор с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">06</span><div><h3>Аура</h3><p>Мягкий градиентный переход цвета с акцентом в центре ногтя.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить дизайн Аура с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">07</span><div><h3>Хром и перламутр</h3><p>Жемчужная втирка или деликатный зеркальный финиш для выразительного сияния.</p><div class="vj-trend-example"><a href="raboty.html"><img src="assets/photos/gallery/28-thumb.webp" width="368" height="550" loading="lazy" decoding="async" alt="Молочное покрытие с жемчужным отливом"><span>Перламутр · из галереи студии</span></a></div></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Хром и перламутр с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">08</span><div><h3>Полупрозрачное покрытие</h3><p>Лёгкий тонированный гель с эффектом стеклянной глубины.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Полупрозрачное покрытие с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">09</span><div><h3>Минималистичный дизайн</h3><p>Тонкая линия, точка или сдержанный металлический акцент на одном-двух ногтях.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Минималистичный дизайн с мастером">Обсудить ↗︎</a></article>
+<article class="trend-item"><span class="trend-num">10</span><div><h3>Графика и принты</h3><p>Тонкие полоски, ажурные линии и другие рисунки на спокойной базе.</p></div><a data-trend-discuss href="https://t.me/Venera_Ni" target="_blank" rel="noopener" aria-label="Обсудить Графику и принты с мастером">Обсудить ↗︎</a></article>
 </div>
 <p class="disclaimer">Это обзор идей для вдохновения; реальные фотографии работ студии собраны в разделе <a href="raboty.html">«Работы»</a>.</p>
 </div></section>
@@ -215,7 +231,7 @@
 </div>
 </div></section>
 
-<section class="section dark"><div class="wrap"><div class="grid-2" style="align-items:center">
+<section class="section dark venera-final-visit"><div class="wrap"><div class="grid-2" style="align-items:center">
 <div><span class="eyebrow" style="color:var(--accent-soft)">Запись</span><h2>Готовы выбрать удобное время?</h2><p class="lead" style="color:var(--text-on-dark-muted)">Москва, Новые Ватутинки, 6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5. Выберите мастера или отправьте сохранённую подборку в Telegram.</p></div>
 <div class="actions"><a class="btn" href="index.html#specialists">Выбрать мастера</a><a class="btn btn-ghost" href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Написать в Telegram</a></div>
 </div></div></section>
@@ -233,7 +249,7 @@
 </g>
 
 </svg></a>
-<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br>5&nbsp;минут пешком от ТЦ «Лайнер»</p>
+<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br><a href="kontakty.html#walk-from-liner">Схема от ТЦ «Лайнер» и фото входа</a></p>
 <p><a href="tel:+79277968282">+7 927 796-82-82</a><br>Приём по предварительной записи</p></div>
 <ul class="foot-links"><li><a href="raboty.html">Работы студии</a></li><li><a href="manikyur.html">Маникюр</a></li><li><a href="pedikyur.html">Педикюр</a></li><li><a href="narashchivanie-nogtey.html">Наращивание</a></li><li><a href="podolog-novye-vatutinki.html">Подолог</a></li><li><a href="vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="muzhskoj-manikyur.html">Мужской маникюр</a></li></ul>
 <ul class="foot-links"><li><a href="index.html#specialists">Выбрать мастера</a></li><li><a href="idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Telegram</a></li><li></li><li><a href="ceny.html">Все цены</a></li><li><a href="booking.html">Как записаться</a></li><li><a href="podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="kontakty.html">Контакты</a></li></ul>
@@ -268,13 +284,23 @@ document.getElementById('copyPicked').addEventListener('click',async()=>{
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);document.getElementById('pickedFeedback').textContent='Скопировано. Вставьте этот текст в чат с мастером в Telegram.';}else{document.getElementById('pickedFeedback').textContent=text;}}
   catch(e){document.getElementById('pickedFeedback').textContent=text;}
 });
+const palette=document.getElementById('editorialPalette'), paletteActions=document.getElementById('editorialPaletteActions');
+const paletteRecovery=document.getElementById('paletteNativeRecovery'), paletteHint=document.getElementById('editorialPaletteHint');
+if(buttons.length&&palette&&paletteActions&&paletteRecovery&&paletteHint){
+  palette.hidden=false;paletteActions.hidden=false;
+  paletteHint.textContent='От глубокого бордо до молочного нюда. Нажмите на оттенок, чтобы добавить его в свою подборку.';
+  if(!paletteRecovery.contains(document.activeElement))paletteRecovery.hidden=true;
+  else paletteRecovery.addEventListener('focusout',function hideRecovery(){
+    requestAnimationFrame(()=>{if(!paletteRecovery.contains(document.activeElement)){paletteRecovery.hidden=true;paletteRecovery.removeEventListener('focusout',hideRecovery);}});
+  });
+}
 document.querySelectorAll('.trend-item').forEach(item=>{
   const title=item.querySelector('h3')?.textContent?.trim();
-  const link=item.querySelector('a');
+  const link=item.querySelector('a[data-trend-discuss]');
   if(title&&link){link.href='https://t.me/Venera_Ni?text='+encodeURIComponent('Здравствуйте! Хочу обсудить дизайн «'+title+'». Подскажите, можно ли его сделать и сколько это будет стоить?');}
 });
 })();
 </script>
-<script src="assets/venera-modules.js"></script><script src="assets/venera-photo-flow.js" defer></script><script src="assets/style-advisor.js" defer></script>
+<script src="assets/venera-modules.js"></script><script src="assets/venera-photo-flow.js" defer></script><script src="assets/style-advisor.sha256-8e6b20393d7b2ee58ecd16705ca496fa3070bc55f91af8571ec8e289b2fe375f.js" defer></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 .men-editorial-pages .men-place a{display:inline-flex;align-items:center;min-height:44px;color:#ffe1b9;text-underline-offset:.2em}
 .men-editorial-pages .men-hero-copy .actions{gap:8px;margin-block:0}
 .men-editorial-pages .men-hero-copy .actions .btn{min-height:44px;white-space:normal;text-align:center}
+.men-editorial-pages .men-hero-editorial .men-hero-copy .actions>a.btn.btn-ghost[href^="https://t.me/"]:focus-visible{outline-color:var(--accent-soft)}
 .men-editorial-pages .men-hero-media{border-radius:8px;box-shadow:none}
 .men-editorial-pages .men-hero-media figcaption{letter-spacing:0;line-height:1.45}
 .men-editorial-pages .men-care-note{background:transparent;border:0;border-left:1px solid #aa8b64;border-radius:0;padding:16px 0 16px clamp(18px,3vw,42px)}

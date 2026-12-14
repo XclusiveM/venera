@@ -7,8 +7,12 @@
 <title>Страница не найдена (404) | Венера, ногтевая студия</title>
 <meta name="description" content="Запрошенная страница не найдена. Перейдите на главную, в каталог услуг, прайс-лист или выберите мастера студии Венера в Новых Ватутинках.">
 <meta name="theme-color" content="#23141D">
-<base href="/venera/">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/editorial.css">
+<script>
+/* Shared site/search modules still resolve relative runtime routes from the project root. */
+var recoveryBase=document.createElement('base');
+recoveryBase.href='/venera/';document.head.append(recoveryBase);
+</script>
+<link rel="stylesheet" href="/venera/assets/site.css"><link rel="stylesheet" href="/venera/assets/editorial.css">
 <!-- social:begin -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ВенераNAILART">
@@ -26,20 +30,21 @@
 <meta name="twitter:description" content="Запрошенная страница не найдена. Вернитесь на главную или выберите мастера.">
 <meta name="twitter:image" content="assets/social/404-d5638bf97d.jpg">
 <meta name="twitter:image:alt" content="Страница не найдена — Венера · Новые Ватутинки. Фирменная обложка ВенераNAILART.">
-<link rel="icon" href="assets/brand/mark.svg?v=8c368b931f" type="image/svg+xml" sizes="any">
-<link rel="icon" href="assets/brand/favicon.ico?v=8c368b931f" type="image/x-icon">
-<link rel="icon" href="assets/brand/icon-16.png?v=8c368b931f" type="image/png" sizes="16x16">
-<link rel="icon" href="assets/brand/icon-32.png?v=8c368b931f" type="image/png" sizes="32x32">
-<link rel="icon" href="assets/brand/icon-48.png?v=8c368b931f" type="image/png" sizes="48x48">
-<link rel="apple-touch-icon" href="assets/brand/icon-180.png?v=8c368b931f" type="image/png" sizes="180x180">
-<link rel="manifest" href="assets/brand/site.webmanifest?v=8c368b931f" type="application/manifest+json">
+<link rel="icon" href="/venera/assets/brand/mark.svg?v=8c368b931f" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/venera/assets/brand/favicon.ico?v=8c368b931f" type="image/x-icon">
+<link rel="icon" href="/venera/assets/brand/icon-16.png?v=8c368b931f" type="image/png" sizes="16x16">
+<link rel="icon" href="/venera/assets/brand/icon-32.png?v=8c368b931f" type="image/png" sizes="32x32">
+<link rel="icon" href="/venera/assets/brand/icon-48.png?v=8c368b931f" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/venera/assets/brand/icon-180.png?v=8c368b931f" type="image/png" sizes="180x180">
+<link rel="manifest" href="/venera/assets/brand/site.webmanifest?v=8c368b931f" type="application/manifest+json">
 <!-- social:end -->
-<link rel="stylesheet" href="assets/journal-full.css">
-<link rel="stylesheet" href="assets/venera-mobile-acceptance.css">
-<link rel="stylesheet" href="assets/brand/brand-lockup.css">
-<noscript><link rel="stylesheet" href="assets/venera-nojs-nav.css"></noscript>
-<script defer src="assets/venera-search-bootstrap.js"></script><script defer src="assets/venera-disclosures.js"></script>
+<link rel="stylesheet" href="/venera/assets/journal-full.css">
+<link rel="stylesheet" href="/venera/assets/venera-mobile-acceptance.css">
+<link rel="stylesheet" href="/venera/assets/brand/brand-lockup.css">
+<noscript><link rel="stylesheet" href="/venera/assets/venera-nojs-nav.css"></noscript>
+<script defer src="/venera/assets/venera-search-bootstrap.sha256-68d16db5daca3efce5c823f501eaa44aaa5bc962246883682e0db6ba909ee862.js"></script><script defer src="/venera/assets/venera-disclosures.js"></script>
 <style id="recovery-visual-composition">
+#main>.page-hero{background-color:#23141d}
 #main .page-hero .actions>a.btn:not(.btn-ghost){background:#efd8e4;color:#47283a;border-color:#efd8e4}
 #main .page-hero .actions>a.btn:not(.btn-ghost):hover{background:#fff1f7;border-color:#fff1f7}
 #main .page-hero .actions>a.btn-ghost{background:transparent;color:#ffe9f2;border-color:#9e8190}
@@ -51,8 +56,15 @@
 </style></head>
 <body data-journal-edition="plain">
 <a class="skip" href="#main">К содержанию</a>
+<script>
+/* Keep the native fragment on this exact error URL, not on the runtime base. */
+(function(){
+ var url=new URL(location.href);url.hash='main';
+ document.currentScript.previousElementSibling.href=url.href;
+}());
+</script>
 <header class="top"><div class="wrap">
-<a class="brand venera-brand" aria-label="Венера, ногтевая студия. Главная" href="index.html"><svg class="venera-monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><path d="M7 10h7.5M28 10h5M9 10l11 21 11-21M12.5 10 20 24.3M14.5 34.5h11" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="venera-wordmark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="54 7 325 63">
+<a class="brand venera-brand" aria-label="Венера, ногтевая студия. Главная" href="/venera/index.html"><svg class="venera-monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><path d="M7 10h7.5M28 10h5M9 10l11 21 11-21M12.5 10 20 24.3M14.5 34.5h11" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="venera-wordmark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="54 7 325 63">
 <g fill="currentColor">
 <path d="M56 11h29c13 0 19 5 19 13 0 7-5 11-13 13 11 1 17 6 17 13 0 11-9 16-23 16H56v-2l7-1V14l-7-1zm18 3v21h9c8 0 12-4 12-11 0-6-4-10-12-10zm0 24v25h11c9 0 14-4 14-12 0-7-5-13-15-13z"/>
 <path d="M112 11h43l1 14h-2c-2-8-7-11-17-11h-8v22h6c9 0 12-3 13-9h2v21h-2c-1-7-4-9-13-9h-6v24h10c9 0 15-3 17-11h2l-2 14h-44v-2l6-1V14l-6-1z"/>
@@ -63,27 +75,27 @@
 </g>
 
 </svg></a>
-<nav class="nav" aria-label="Разделы"><div class="nav-drop"><button class="nav-drop-btn" type="button" id="navServicesBtn" aria-expanded="false" aria-controls="navServicesMenu">Услуги <span aria-hidden="true">▾</span></button><div class="nav-drop-menu" id="navServicesMenu" hidden><a href="manikyur.html">Маникюр</a><a href="narashchivanie-nogtey.html">Наращивание</a><a href="pedikyur.html">Педикюр</a><a href="podolog-novye-vatutinki.html">Подология</a><a href="muzhskoj-manikyur.html">Мужской уход</a><a href="podarochnyy-sertifikat.html">Сертификаты</a></div></div><a href="index.html#specialists">Мастера</a><a href="raboty.html">Работы</a><a href="idei-manikyura.html">Подбор образа</a><a href="ceny.html">Цены</a><a href="kontakty.html">Контакты</a></nav>
+<nav class="nav" aria-label="Разделы"><div class="nav-drop"><button class="nav-drop-btn" type="button" id="navServicesBtn" aria-expanded="false" aria-controls="navServicesMenu">Услуги <span aria-hidden="true">▾</span></button><div class="nav-drop-menu" id="navServicesMenu" hidden><a href="/venera/manikyur.html">Маникюр</a><a href="/venera/narashchivanie-nogtey.html">Наращивание</a><a href="/venera/pedikyur.html">Педикюр</a><a href="/venera/podolog-novye-vatutinki.html">Подология</a><a href="/venera/muzhskoj-manikyur.html">Мужской уход</a><a href="/venera/podarochnyy-sertifikat.html">Сертификаты</a></div></div><a href="/venera/index.html#specialists">Мастера</a><a href="/venera/raboty.html">Работы</a><a href="/venera/idei-manikyura.html">Подбор образа</a><a href="/venera/ceny.html">Цены</a><a href="/venera/kontakty.html">Контакты</a></nav>
 <a class="icon-btn call" href="tel:+79277968282" aria-label="Позвонить +7 927 796-82-82"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a>
-<a class="btn" href="index.html#specialists"><span class="cta-full">Выбрать мастера</span><span class="cta-short">Запись</span></a>
-<button class="icon-btn venera-search-trigger" style="display:none" type="button" data-venera-search aria-label="Поиск по сайту" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.1"></circle><path d="m15.4 15.4 4.4 4.4"></path></svg></button><button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><noscript><details class="venera-static-menu"><summary>Меню</summary><nav aria-label="Разделы сайта"><a href="index.html#services">Услуги</a><a href="index.html#specialists">Мастера</a><a href="raboty.html">Работы</a><a href="ceny.html">Цены</a><a href="journal.html">Журнал</a><a href="kontakty.html">Контакты</a></nav></details></noscript>
+<a class="btn" href="/venera/index.html#specialists"><span class="cta-full">Выбрать мастера</span><span class="cta-short">Запись</span></a>
+<button class="icon-btn venera-search-trigger" style="display:none" type="button" data-venera-search aria-label="Поиск по сайту" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.1"></circle><path d="m15.4 15.4 4.4 4.4"></path></svg></button><button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><noscript><details class="venera-static-menu"><summary>Меню</summary><nav aria-label="Разделы сайта"><a href="/venera/index.html#services">Услуги</a><a href="/venera/index.html#specialists">Мастера</a><a href="/venera/raboty.html">Работы</a><a href="/venera/ceny.html">Цены</a><a href="/venera/journal.html">Журнал</a><a href="/venera/kontakty.html">Контакты</a></nav></details></noscript>
 </div></header>
 <div class="menu-sheet" id="menu" role="navigation" aria-label="Мобильное меню" hidden>
-<a href="index.html#services">Услуги</a><a href="index.html#specialists">Мастера</a><a href="raboty.html">Работы</a><a href="idei-manikyura.html">Подбор образа</a><a href="ceny.html">Цены</a><a href="kontakty.html">Контакты</a><span class="menu-group-label">Направления и разделы</span><a href="podolog-novye-vatutinki.html">Подология</a><a href="muzhskoj-manikyur.html">Мужской уход</a><a href="podarochnyy-sertifikat.html">Сертификаты</a><a href="journal.html">Журнал</a><a href="karera.html">Карьера</a><a href="tel:+79277968282">+7 927 796-82-82</a>
-<div class="actions"><a class="btn" href="index.html#specialists">Выбрать мастера</a><a class="btn btn-ghost" href="https://t.me/Venera_Ni?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F." target="_blank" rel="noopener">Написать в Telegram</a></div>
+<a href="/venera/index.html#services">Услуги</a><a href="/venera/index.html#specialists">Мастера</a><a href="/venera/raboty.html">Работы</a><a href="/venera/idei-manikyura.html">Подбор образа</a><a href="/venera/ceny.html">Цены</a><a href="/venera/kontakty.html">Контакты</a><span class="menu-group-label">Направления и разделы</span><a href="/venera/podolog-novye-vatutinki.html">Подология</a><a href="/venera/muzhskoj-manikyur.html">Мужской уход</a><a href="/venera/podarochnyy-sertifikat.html">Сертификаты</a><a href="/venera/journal.html">Журнал</a><a href="/venera/karera.html">Карьера</a><a href="tel:+79277968282">+7 927 796-82-82</a>
+<div class="actions"><a class="btn" href="/venera/index.html#specialists">Выбрать мастера</a><a class="btn btn-ghost" href="https://t.me/Venera_Ni?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F." target="_blank" rel="noopener">Написать в Telegram</a></div>
 </div>
 <main id="main" tabindex="-1">
 <section class="page-hero"><div class="wrap">
-<nav class="crumbs" aria-label="Навигация" style="color:#e6ccb0"><a href="index.html" style="color:#fff6ee">Главная</a> / 404</nav>
+<nav class="crumbs" aria-label="Навигация" style="color:#e6ccb0"><a href="/venera/index.html" style="color:#fff6ee">Главная</a> / 404</nav>
 <span class="eyebrow" style="color:#e6ccb0">Ошибка 404</span>
 <h1>Страница не найдена</h1>
-<p class="lead">Возможно, ссылка устарела или в адресе есть опечатка. Вы можете вернуться на главную, открыть прайс или сразу выбрать мастера.</p>
-<div class="actions" data-hero-end><a class="btn" href="index.html">На главную</a><a class="btn btn-ghost" href="ceny.html">Все цены</a><a class="btn btn-ghost" href="index.html#specialists">Выбрать мастера</a></div>
+<p class="lead">Ссылка могла устареть. Выберите, куда перейти.</p>
+<div class="actions" data-hero-end><a class="btn" href="/venera/index.html">На главную</a><a class="btn btn-ghost" href="/venera/ceny.html">Все цены</a><a class="btn btn-ghost" href="/venera/index.html#specialists">Выбрать мастера</a></div>
 </div></section>
 </main>
 <footer class="foot-site"><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand venera-brand" aria-label="Венера, ногтевая студия. Главная" href="index.html"><svg class="venera-monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><path d="M7 10h7.5M28 10h5M9 10l11 21 11-21M12.5 10 20 24.3M14.5 34.5h11" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="venera-wordmark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="54 7 325 63">
+<div><a class="brand venera-brand" aria-label="Венера, ногтевая студия. Главная" href="/venera/index.html"><svg class="venera-monogram" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><path d="M7 10h7.5M28 10h5M9 10l11 21 11-21M12.5 10 20 24.3M14.5 34.5h11" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="venera-wordmark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="54 7 325 63">
 <g fill="currentColor">
 <path d="M56 11h29c13 0 19 5 19 13 0 7-5 11-13 13 11 1 17 6 17 13 0 11-9 16-23 16H56v-2l7-1V14l-7-1zm18 3v21h9c8 0 12-4 12-11 0-6-4-10-12-10zm0 24v25h11c9 0 14-4 14-12 0-7-5-13-15-13z"/>
 <path d="M112 11h43l1 14h-2c-2-8-7-11-17-11h-8v22h6c9 0 12-3 13-9h2v21h-2c-1-7-4-9-13-9h-6v24h10c9 0 15-3 17-11h2l-2 14h-44v-2l6-1V14l-6-1z"/>
@@ -94,15 +106,15 @@
 </g>
 
 </svg></a>
-<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br>5&nbsp;минут пешком от ТЦ «Лайнер»</p>
+<p>Москва, Новые Ватутинки,<br>6&#8209;я&nbsp;Нововатутинская улица,&nbsp;5, 108836<br><a href="/venera/kontakty.html#walk-from-liner">Схема от ТЦ «Лайнер» и фото входа</a></p>
 <p><a href="tel:+79277968282">+7 927 796-82-82</a><br>Приём по предварительной записи</p></div>
-<ul class="foot-links"><li><a href="raboty.html">Работы студии</a></li><li><a href="manikyur.html">Маникюр</a></li><li><a href="pedikyur.html">Педикюр</a></li><li><a href="narashchivanie-nogtey.html">Наращивание</a></li><li><a href="podolog-novye-vatutinki.html">Подолог</a></li><li><a href="vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="muzhskoj-manikyur.html">Мужской маникюр</a></li></ul>
-<ul class="foot-links"><li><a href="index.html#specialists">Выбрать мастера</a></li><li><a href="idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Telegram</a></li><li></li><li><a href="ceny.html">Все цены</a></li><li><a href="booking.html">Как записаться</a></li><li><a href="podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="kontakty.html">Контакты</a></li></ul>
+<ul class="foot-links"><li><a href="/venera/raboty.html">Работы студии</a></li><li><a href="/venera/manikyur.html">Маникюр</a></li><li><a href="/venera/pedikyur.html">Педикюр</a></li><li><a href="/venera/narashchivanie-nogtey.html">Наращивание</a></li><li><a href="/venera/podolog-novye-vatutinki.html">Подолог</a></li><li><a href="/venera/vrosshij-nogot.html">Вросший ноготь</a></li><li><a href="/venera/muzhskoj-manikyur.html">Мужской маникюр</a></li></ul>
+<ul class="foot-links"><li><a href="/venera/index.html#specialists">Выбрать мастера</a></li><li><a href="/venera/idei-manikyura.html">Идеи маникюра</a></li><li><a href="https://t.me/Venera_Ni" target="_blank" rel="noopener">Telegram</a></li><li></li><li><a href="/venera/ceny.html">Все цены</a></li><li><a href="/venera/booking.html">Как записаться</a></li><li><a href="/venera/podarochnyy-sertifikat.html">Сертификаты</a></li><li><a href="/venera/kontakty.html">Контакты</a></li></ul>
 </div>
-<div class="foot-legal"><p><a href="politika.html">Политика обработки персональных данных</a> · <a href="soglasie.html">Согласие на обработку данных</a></p></div>
+<div class="foot-legal"><p><a href="/venera/politika.html">Политика обработки персональных данных</a> · <a href="/venera/soglasie.html">Согласие на обработку данных</a></p></div>
 </div></footer>
 <div class="consent" id="consent" hidden></div>
-<script src="assets/site.js" defer></script>
+<script src="/venera/assets/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Страница не найдена (404)"}</script>
 </body>
 </html>
