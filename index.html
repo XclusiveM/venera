@@ -1955,6 +1955,34 @@ body[data-venera-system="v3"][data-journal-edition="main"] #specialists .master-
 .venera-home-chapters-desktop strong,.venera-home-chapters-mobile>summary{color:var(--action-primary)}
 .venera-home-chapters :is(a,summary):focus-visible{outline-color:var(--action-primary)}
 body[data-venera-system="v3"] .home-hero .hero-diptych .hero-photo-caption b{font:650 .875rem/1.28 var(--sans);text-decoration:underline;text-underline-offset:.2em;color:var(--action-primary);overflow-wrap:anywhere}
+/* Mobile hero: quiet caption links, both in the same editorial rail. */
+@media(max-width:599px){
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-photo-accent{
+  inline-size:100%;min-inline-size:0;justify-self:stretch
+ }
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-photo-caption{
+  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  inline-size:100%;min-block-size:44px;box-sizing:border-box;padding:.2rem 0;gap:0;
+  border-block-end:1px solid var(--border-hairline)
+ }
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-photo-caption b{
+  display:block;min-inline-size:0;padding-inline-end:calc(.875rem - 1px);font-weight:600;text-decoration:none;overflow-wrap:anywhere
+ }
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-caption-tail{white-space:normal}
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-caption-tail>span[aria-hidden="true"]{
+  position:absolute;inset-inline-end:0;inset-block-start:50%;transform:translateY(-50%);
+  color:var(--action-primary);font-size:0;line-height:0;
+ }
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-caption-tail>span[aria-hidden="true"]::before{
+  content:"→";display:block;font:400 .875rem/1 var(--sans);letter-spacing:normal
+ }
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-photo-frame:is(:hover,:focus-visible) .hero-photo-caption b{
+  text-decoration:underline;text-underline-offset:.2em
+ }
+}
+@media(max-width:359px){
+ body[data-venera-system="v3"][data-journal-edition="main"] .home-hero .hero-diptych .hero-photo-caption b{letter-spacing:-.012em}
+}
 #specialists .master-price-key{margin-block:.25rem 0;font-size:.875rem;color:#685561}
 #specialists .master-more>summary{font-weight:600}
 #specialists .master-more>summary::after{display:grid;place-items:center;inline-size:1.55rem;block-size:1.55rem;margin-inline-end:.04rem;border:1px solid #c9b0bb;border-radius:6px}
