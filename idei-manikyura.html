@@ -147,6 +147,12 @@
   main > .section.dark.venera-final-visit{--bg-dark:var(--surface-graphite-plum)}
   main > .section.dark.venera-final-visit .actions > .btn:not(.btn-ghost){border-color:var(--border-on-dark-control)}
 }
+/* Narrow-screen Ideas intro: keep room for the first photos. */
+#catalog .ideas-catalog-hint-short{display:none}
+@media screen and (width < 560px){
+ #main .ideas-entry .hero-location,#catalog .ideas-catalog-hint-full{display:none}
+ #catalog .ideas-catalog-hint-short{display:inline}
+}
 </style></head>
 <body data-journal-edition="folio">
 <a class="skip" href="#main">К содержанию</a>
@@ -187,7 +193,7 @@
 </div></section>
 
 <div class="wrap venera-module-fallback" data-venera-fallback="ideas" id="venera-fallback-ideas"><p>Коллекции отключены. <a href="raboty.html">Открыть фотографии студии</a>.</p></div><section class="section alt" id="catalog" data-venera-module="ideas"><div class="wrap">
-<div class="section-head ideas-entry-heading"><h2>Каталог идей</h2><a href="#collections">Темы и пары <span aria-hidden="true">↓</span></a><p class="muted">Сохраняйте, сравнивайте и добавляйте идеи к расчёту.</p></div>
+<div class="section-head ideas-entry-heading"><h2>Каталог идей</h2><a href="#collections">Темы и пары <span aria-hidden="true">↓</span></a><p class="muted"><span class="ideas-catalog-hint-full">Сохраняйте, сравнивайте и добавляйте идеи к расчёту.</span><span class="ideas-catalog-hint-short">Сравните и добавьте к расчёту.</span></p></div>
 <details class="ideas-collection-fold" open><summary>Подборки идей</summary><nav class="ideas-collections-switch" aria-label="Подборки идей"><button type="button" data-idea-collection="all" aria-pressed="true">Все идеи</button><button type="button" data-idea-collection="classic" aria-pressed="false">На каждый день</button><button type="button" data-idea-collection="graphic" aria-pressed="false">Графика и цветы</button><button type="button" data-idea-collection="color" aria-pressed="false">Цвет как акцент</button><button type="button" data-idea-collection="shine" aria-pressed="false">Перламутр и сияние</button></nav></details><details class="ideas-filter-panel"><summary>Фильтры идей</summary><div class="ideas-controls">
 <div class="ideas-control"><label for="tone">Палитра</label><select id="tone"><option value="all">Все оттенки</option><option value="neutral">Нюд и молочный</option><option value="red">Красный и ягодный</option><option value="dark">Тёмные</option><option value="soft">Нежные</option><option value="bright">Яркие</option></select></div>
 <div class="ideas-control"><label for="shape">Форма</label><select id="shape"><option value="all">Любая</option><option value="almond">Миндаль</option><option value="square">Квадрат</option><option value="oval">Овал</option></select></div>
