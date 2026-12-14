@@ -165,6 +165,22 @@
  #collections .collection-palette-chip{block-size:34px}
  #collections .collection-palette-label{text-align:start}
 }
+/* Curated idea cards: align their radius and preserve text enlargement. */
+#collections .collection-card{border-radius:var(--action-radius)}
+#collections .collection-card .collection-body h3{font-size:1.3125rem}
+#collections .collection-card .collection-body p{font-size:.875rem}
+#collections .collection-card .collection-meta{font-size:.75rem}
+#collections .collection-card .collection-media:not(.collection-media--palette)>.collection-badge{
+ font-size:.6875rem;max-inline-size:calc(100% - 24px);overflow-wrap:anywhere
+}
+#collections .collection-card .collection-actions .btn-sm{font-size:.9375rem;max-inline-size:100%;overflow-wrap:anywhere}
+#collections .collection-card .collection-actions>a.hero-textlink{
+ display:inline-flex;align-items:center;min-block-size:44px;min-inline-size:44px;max-inline-size:100%;
+ font-size:1rem;color:var(--action-primary);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere
+}
+#collections .collection-card .collection-actions :is(a,button):focus-visible{
+ outline:2px solid var(--action-primary);outline-offset:2px
+}
 </style></head>
 <body data-journal-edition="folio">
 <a class="skip" href="#main">К содержанию</a>
