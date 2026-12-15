@@ -106,7 +106,9 @@
     if (message) container.append(el('p', 'muted', message));
     var actions = el('div', 'actions');
     options.forEach(function (id) {
-      var link = el('a', 'btn btn-sm', (Core.MASTER_LABELS[id] || id) + ' · расписание ↗');
+      var icon = container.closest('#moments-concierge') && document.querySelector('#specialists .home-external-arrow');
+      var link = el('a', 'btn btn-sm', (Core.MASTER_LABELS[id] || id) + ' · расписание' + (icon ? ' ' : ' ↗'));
+      if (icon) link.append(icon.cloneNode(true));
       link.href = Core.MASTER_URLS[id];
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
