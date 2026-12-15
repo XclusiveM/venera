@@ -4,6 +4,22 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function loopModalTab(dialog) {
+    // Native modal behavior can move Tab into browser chrome. Mirror site search's local cycle.
+    dialog.addEventListener('keydown', function (e) {
+      if (!dialog.open || e.defaultPrevented || e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+      var controls = $$('button, a[href], input, select, textarea, [tabindex]', dialog).filter(function (el) {
+        return el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[hidden], [inert]') &&
+          el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible';
+      });
+      if (!controls.length) return;
+      var index = controls.indexOf(document.activeElement);
+      var next = index < 0 ? (e.shiftKey ? controls.length - 1 : 0) :
+        (index + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+      e.preventDefault();
+      controls[next].focus();
+    });
+  }
   function json(id) { try { return JSON.parse($('#' + id).textContent); } catch (e) { return {}; } }
   var CFG = json('site-data'), INFO = json('info-data');
   // A quick click in MOMENTS can arrive before the catalog resolves.
@@ -324,6 +340,7 @@
         openViewer(index, el);
       });
     });
+    loopModalTab(dialog);
     $('.folio-close', dialog).addEventListener('click', function () { dialog.close(); });
     $('.folio-prev', dialog).addEventListener('click', function () { move(-1); });
     $('.folio-next', dialog).addEventListener('click', function () { move(1); });
@@ -639,6 +656,7 @@
   }
   function closeSheet() { if (!sheet) return; if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); }
   if (sheet) {
+    loopModalTab(sheet);
     $('.sheet-close', sheet).addEventListener('click', closeSheet);
     sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
     sheet.addEventListener('close', function () {
@@ -2007,6 +2025,7 @@
     });
     if ($('#giftPngClose')) $('#giftPngClose').addEventListener('click', function(){ $('#giftPng').close(); });
     var giftPngDialog = $('#giftPng');
+    if (giftPngDialog) loopModalTab(giftPngDialog);
     if (giftPngDialog) giftPngDialog.addEventListener('close', function () {
       var opener = $('#gDownload');
       if (opener && !opener.disabled) opener.focus({preventScroll: true});
