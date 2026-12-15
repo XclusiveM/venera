@@ -131,6 +131,11 @@
  #catalog .ideas-compare-slots article {padding:.3rem .28rem 0}
 }
 </style><style id="ideas-photo-first-pilot">
+#main .ideas-entry-icon{display:inline-block;vertical-align:-.08em;margin-inline-start:.35em}
+#catalog :is(.ideas-collection-fold,.ideas-filter-panel)>summary{list-style:none}
+#catalog :is(.ideas-collection-fold,.ideas-filter-panel)>summary::-webkit-details-marker{display:none}
+#catalog .ideas-fold-icon{display:inline-block;width:.62em;height:.62em;margin-inline-end:.42em;vertical-align:.03em;background:currentColor;clip-path:polygon(20% 5%,85% 50%,20% 95%)}
+#catalog details[open]>summary>.ideas-fold-icon{transform:rotate(90deg)}
 #catalog:not(.ideas-enhanced) .ideas-collection-fold{display:none}
 @media(min-width:680.01px){
  #catalog .ideas-collection-fold>summary{display:none}
@@ -214,15 +219,15 @@
 <p class="lead">В каталоге — фото из альбома студии. Эскизы отмечены отдельно.</p>
 <div class="hero-actions" data-hero-end>
 <a class="btn hero-primary" href="#catalog">Смотреть готовые идеи <span aria-hidden="true">↓</span></a>
-<a class="hero-textlink" href="#tryon" data-venera-module="design-studio">Примерить маникюр <span aria-hidden="true">↓</span></a><a class="hero-textlink" href="raboty.html#gallery-photos" data-venera-fallback="design-studio">Смотреть работы студии ↗</a>
-<a class="hero-textlink" href="nail-studio.html">Подбор под образ ↗︎</a>
+<a class="hero-textlink" href="#tryon" data-venera-module="design-studio">Примерить маникюр <span aria-hidden="true">↓</span></a><a class="hero-textlink" href="raboty.html#gallery-photos" data-venera-fallback="design-studio">Смотреть работы студии<svg class="ideas-entry-icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="hero-textlink" href="nail-studio.html">Подбор под образ<svg class="ideas-entry-icon" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 </div>
 </div></section>
 
 <div class="wrap venera-module-fallback" data-venera-fallback="ideas" id="venera-fallback-ideas"><p>Коллекции отключены. <a href="raboty.html">Открыть фотографии студии</a>.</p></div><section class="section alt" id="catalog" data-venera-module="ideas"><div class="wrap">
 <div class="section-head ideas-entry-heading"><h2>Каталог идей</h2><a href="#collections">Темы и пары <span aria-hidden="true">↓</span></a><p class="muted"><span class="ideas-catalog-hint-full">Сохраняйте, сравнивайте и добавляйте идеи к расчёту.</span><span class="ideas-catalog-hint-short">Сравните и добавьте к расчёту.</span></p></div>
-<details class="ideas-collection-fold" open><summary>Подборки идей</summary><nav class="ideas-collections-switch" aria-label="Подборки идей"><button type="button" data-idea-collection="all" aria-pressed="true">Все идеи</button><button type="button" data-idea-collection="classic" aria-pressed="false">На каждый день</button><button type="button" data-idea-collection="graphic" aria-pressed="false">Графика и цветы</button><button type="button" data-idea-collection="color" aria-pressed="false">Цвет как акцент</button><button type="button" data-idea-collection="shine" aria-pressed="false">Перламутр и сияние</button></nav></details><details class="ideas-filter-panel"><summary>Фильтры идей</summary><div class="ideas-controls">
+<details class="ideas-collection-fold" open><summary><span class="ideas-fold-icon" aria-hidden="true"></span>Подборки идей</summary><nav class="ideas-collections-switch" aria-label="Подборки идей"><button type="button" data-idea-collection="all" aria-pressed="true">Все идеи</button><button type="button" data-idea-collection="classic" aria-pressed="false">На каждый день</button><button type="button" data-idea-collection="graphic" aria-pressed="false">Графика и цветы</button><button type="button" data-idea-collection="color" aria-pressed="false">Цвет как акцент</button><button type="button" data-idea-collection="shine" aria-pressed="false">Перламутр и сияние</button></nav></details><details class="ideas-filter-panel"><summary><span class="ideas-fold-icon" aria-hidden="true"></span>Фильтры идей</summary><div class="ideas-controls">
 <div class="ideas-control"><label for="tone">Палитра</label><select id="tone"><option value="all">Все оттенки</option><option value="neutral">Нюд и молочный</option><option value="red">Красный и ягодный</option><option value="dark">Тёмные</option><option value="soft">Нежные</option><option value="bright">Яркие</option></select></div>
 <div class="ideas-control"><label for="shape">Форма</label><select id="shape"><option value="all">Любая</option><option value="almond">Миндаль</option><option value="square">Квадрат</option><option value="oval">Овал</option></select></div>
 <div class="ideas-control"><label for="length">Длина</label><select id="length"><option value="all">Любая</option><option value="short">Короткая</option><option value="medium">Средняя</option><option value="long">Длинная</option></select></div>
